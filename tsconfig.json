@@ -1,0 +1,28 @@
+{
+  "include": [
+    "app/**/*",
+    "tests/**/*",
+    "e2e/**/*",
+    ".react-router/types/**/*",
+    "*.ts"
+  ],
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "types": ["node", "vite/client", "vitest/globals"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "rootDirs": [".", "./.react-router/types"],
+    "paths": { "@/*": ["./app/*"] }
+  }
+}

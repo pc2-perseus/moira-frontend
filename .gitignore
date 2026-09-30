@@ -1,0 +1,11 @@
+node_modules/
+.react-router/
+build/
+coverage/
+playwright-report/
+test-results/
+openapi-ts-error-*.log
+.env
+.env.local
+.env.*.local
+!.env.example
