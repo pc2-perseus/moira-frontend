@@ -26,6 +26,9 @@ export default [
         window: 'readonly',
         process: 'readonly',
         setTimeout: 'readonly',
+        structuredClone: 'readonly',
+        HTMLFormElement: 'readonly',
+        KeyboardEvent: 'readonly',
       },
     },
     plugins: {

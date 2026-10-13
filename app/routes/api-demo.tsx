@@ -7,7 +7,7 @@ export function meta() {
 
 export default function ApiDemo() {
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
       <div className="space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight">API demo</h1>
         <p className="text-muted-foreground">

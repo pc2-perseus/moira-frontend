@@ -10,7 +10,6 @@ import {
   ScrollRestoration,
 } from 'react-router'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import { createQueryClient } from '@/lib/query-client'
 import './app.css'
 
@@ -22,6 +21,11 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: 'window.env = { VITE_API_URL: "$VITE_API_URL" };',
+          }}
+        />
       </head>
       <body>
         {children}
@@ -34,7 +38,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
 export function HydrateFallback() {
   return (
-    <div className="text-muted-foreground mx-auto max-w-5xl p-8 text-sm">
+    <div className="text-muted-foreground w-full p-8 text-sm">
       Loading application…
     </div>
   )
@@ -44,28 +48,9 @@ export default function App() {
   const [queryClient] = useState(createQueryClient)
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen">
-        <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5 sm:px-8">
-          <Link
-            to="/"
-            className="focus-visible:outline-ring font-semibold tracking-tight focus-visible:rounded focus-visible:outline-2"
-          >
-            Moira
-          </Link>
-          <nav aria-label="Main navigation" className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/">Home</Link>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link to="/api-demo">API demo</Link>
-            </Button>
-          </nav>
-        </header>
-        <Separator />
-        <main className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
-          <Outlet />
-        </main>
-      </div>
+      <main className="min-h-screen">
+        <Outlet />
+      </main>
     </QueryClientProvider>
   )
 }
@@ -79,9 +64,7 @@ export function ErrorBoundary({ error }: { error: unknown }) {
     <main className="mx-auto max-w-xl space-y-4 px-5 py-20">
       <h1 className="text-2xl font-semibold">{title}</h1>
       <p className="text-muted-foreground">Please return home and try again.</p>
-      <Button asChild>
-        <Link to="/">Go home</Link>
-      </Button>
+      <Button render={<Link to="/" />}>Go home</Button>
     </main>
   )
 }

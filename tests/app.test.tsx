@@ -6,7 +6,7 @@ import Home from '@/routes/home'
 import { createQueryClient } from '@/lib/query-client'
 
 describe('application', () => {
-  it('renders the home screen', () => {
+  it('renders the contingent workspace in mock mode', async () => {
     render(
       <MemoryRouter>
         <QueryClientProvider client={createQueryClient()}>
@@ -14,9 +14,13 @@ describe('application', () => {
         </QueryClientProvider>
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     expect(
-      screen.getByRole('link', { name: 'Explore API architecture' }),
-    ).toHaveAttribute('href', '/api-demo')
+      await screen.findByRole('table', {
+        name: 'Allocations and usage for Example University',
+      }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('list', { name: 'Organization hierarchy' }),
+    ).toBeInTheDocument()
   })
 })
