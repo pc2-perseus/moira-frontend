@@ -14,8 +14,8 @@ cp .env.example .env
 npm run dev
 ```
 
-Open http://localhost:5173. Set `VITE_API_BASE_URL` in `.env` to use a different API URL. `VITE_API_URL` can be injected
-at container startup with `GATEWAY_URL`.
+Open http://localhost:5173. Set `VITE_API_BASE_URL` in `.env` to use a different API URL. `API_URL` can be injected
+at container startup by setting the `API_URL` environment variable.
 
 ## Commands
 
@@ -31,5 +31,3 @@ at container startup with `GATEWAY_URL`.
 
 OpenAPI types and an SDK are generated from the backend contract. Never put secrets in `VITE_` variables; they are
 exposed to the browser.
-
-For deployment, serve `build/client` and route unknown URLs to `index.html`.

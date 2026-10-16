@@ -13,7 +13,6 @@ import { useIsLoggedIn } from '@/hooks/useIsLoggedIn.ts'
 import { createQueryClient } from '@/lib/query-client'
 import './app.css'
 import axios from 'axios'
-import { client } from '@/lib/api/client.gen.ts'
 import { Button } from '@/components/ui/button.tsx'
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -27,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
         <script
           dangerouslySetInnerHTML={{
-            __html: 'window.env = { VITE_API_URL: "$VITE_API_URL" };',
+            __html: 'window.env = { API_URL: "$API_URL" };',
           }}
         />
       </head>

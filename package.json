@@ -10,9 +10,7 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:e2e": "playwright test",
-    "api:generate": "openapi-ts",
-    "api:generate:backend": "OPENAPI_URL=http://127.0.0.1:9090/openapi.json npm run api:generate"
+    "api:generate": "openapi-ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
