@@ -8,7 +8,6 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-ENV VITE_USE_MOCK_API=false
 RUN npm run build
 
 # ---- Runtime stage ----

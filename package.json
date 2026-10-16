@@ -12,7 +12,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "api:generate": "openapi-ts",
-    "api:generate:backend": "OPENAPI_URL=http://localhost:8000/openapi.json npm run api:generate"
+    "api:generate:backend": "OPENAPI_URL=http://127.0.0.1:9090/openapi.json npm run api:generate"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
