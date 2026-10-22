@@ -1,14 +1,18 @@
-import { QueryClient } from '@tanstack/react-query'
-import { client } from './api/client.gen'
-
-client.setConfig({
-  baseURL: 'http://localhost:9090',
-})
+import axios from 'axios'
+import { QueryCache, QueryClient } from '@tanstack/react-query'
 
 export function createQueryClient() {
-  return new QueryClient({
+  const queryClient = new QueryClient({
+    queryCache: new QueryCache({
+      onError: (error) => {
+        if (axios.isAxiosError(error) && error.response?.status === 401) {
+          queryClient.setQueryData(['current-user'], null)
+        }
+      },
+    }),
     defaultOptions: {
       queries: { staleTime: 30_000, retry: 1, refetchOnWindowFocus: false },
     },
   })
+  return queryClient
 }

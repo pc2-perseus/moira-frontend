@@ -12,7 +12,7 @@ export default [
       'coverage/**',
       'playwright-report/**',
       'test-results/**',
-      'app/lib/api/generated/**',
+      'app/lib/api/**',
     ],
   },
   eslint.configs.recommended,
@@ -29,6 +29,9 @@ export default [
         structuredClone: 'readonly',
         HTMLFormElement: 'readonly',
         KeyboardEvent: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        sessionStorage: 'readonly',
       },
     },
     plugins: {

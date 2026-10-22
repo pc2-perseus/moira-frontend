@@ -4,5 +4,7 @@ build
 coverage
 playwright-report
 test-results
-app/lib/api/generated
+app/lib/api
+.gitlab-ci.yml
+AGENTS.md
 package-lock.json
