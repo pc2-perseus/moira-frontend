@@ -1,11 +1,15 @@
 import { createContext } from 'react'
-import type { NbsRead, OrgUnitRead, ResearchUnitRead } from '@/lib/api'
+import type {
+  Site as SiteNode,
+  Organization as OrganizationNode,
+} from '@/features/workspace/lib/units'
+import type { ResearchUnitRead } from '@/lib/api'
 
 type State = {
-  units: NbsRead[]
-  ancestors: (NbsRead | OrgUnitRead)[]
-  selected: NbsRead | OrgUnitRead | ResearchUnitRead | undefined
-  selectUnit: (unit: NbsRead | OrgUnitRead | ResearchUnitRead) => void
+  units: SiteNode[]
+  ancestors: (SiteNode | OrganizationNode)[]
+  selected: SiteNode | OrganizationNode | ResearchUnitRead | undefined
+  selectUnit: (unit: SiteNode | OrganizationNode | ResearchUnitRead) => void
   isPending: boolean
   error: Error | null
   refetch: () => Promise<unknown>

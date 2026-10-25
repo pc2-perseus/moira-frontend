@@ -1,18 +1,31 @@
-import type { NbsRead, OrgUnitRead, ResearchUnitRead } from '@/lib/api'
+import type {
+  BetreiberStandortRead,
+  NbsRead,
+  OrgUnitRead,
+  ResearchUnitRead,
+} from '@/lib/api'
 
-export function isSite(
-  unit: NbsRead | OrgUnitRead | ResearchUnitRead,
-): unit is NbsRead {
+export type Site = NbsRead & {
+  org_units: Organization[]
+  betreiberstandorte: BetreiberStandortRead[]
+}
+
+export type Organization = OrgUnitRead & {
+  org_units: Organization[]
+  research_units: ResearchUnitRead[]
+}
+
+export type Unit = Site | Organization | ResearchUnitRead
+
+export function isSite(unit: Unit): unit is Site {
   return 'betreiberstandorte' in unit
 }
 
-export function isOrganization(
-  unit: NbsRead | OrgUnitRead | ResearchUnitRead,
-): unit is OrgUnitRead {
+export function isOrganization(unit: Unit): unit is Organization {
   return 'research_units' in unit
 }
 
-export function key(unit: NbsRead | OrgUnitRead | ResearchUnitRead) {
+export function key(unit: Unit) {
   const kind = isSite(unit)
     ? 'site'
     : isOrganization(unit)
@@ -21,9 +34,7 @@ export function key(unit: NbsRead | OrgUnitRead | ResearchUnitRead) {
   return `${kind}:${unit.id}`
 }
 
-export function children(
-  unit: NbsRead | OrgUnitRead | ResearchUnitRead,
-): (OrgUnitRead | ResearchUnitRead)[] {
+export function children(unit: Unit): (Organization | ResearchUnitRead)[] {
   if (isSite(unit)) return unit.org_units
   if (isOrganization(unit)) return [...unit.org_units, ...unit.research_units]
   return []

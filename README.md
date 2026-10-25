@@ -35,17 +35,85 @@ exposed to the browser.
 
 API generation reads `/openapi.json` from `VITE_API_URL` in the environment or `.env`.
 The generated client reads its configuration from `app/lib/config.ts` and does not embed a backend address.
+To generate from an exported schema file, use `npm run api:generate -- --input /path/to/openapi.json`.
 
-The workspace loads its complete hierarchy and providers from `/nbs` as `{"nbs": [...]}`.
-Each site contains `org_units` and `betreiberstandorte`; organizations recursively contain
-`org_units` and `research_units`. Research units are leaves and always have a parent organization.
-Read models omit `parent_id`, while backend research write requests require it.
-The generated types describe the nested data; the frontend only walks it for selection,
-breadcrumbs, and filtering. Site, organization, and research tree items use the generated
-models directly, with structural field checks for shared details and selection code.
-There is no frontend node wrapper or runtime model class.
-The session hook unwraps `{"user": {...}}` from
-`/security/me`. Provider API-key endpoints use `/admin/nbs`; login and logout remain browser redirects.
+## Deployment
+
+The Ansible playbook updates the existing development service on `dev.mirach.pc2.uni-paderborn.de`.
+Every deployment stops `container-moira-frontend-dev.service`, pulls
+`registry.git.uni-paderborn.de/pc2/services/moira/moira-frontend:development`, and starts the service again.
+This also happens when the image has not changed. Wait for the GitLab container build to finish before deploying.
+
+Prerequisites:
+
+- Install `ansible-core` locally, including the `ansible-playbook` and `ansible-inventory` commands.
+  With uv installed, run:
+
+  ```bash
+  uv tool install ansible-core
+  ```
+
+  This installs Ansible in an isolated Python environment and exposes its commands on your PATH.
+  If the commands are unavailable afterward, run `uv tool update-shell` and restart your shell.
+
+- Your own account must have SSH access to the host and sudo permission to run commands as `svc-moira`.
+  Sudo must allow execution without a TTY for Ansible's SSH pipelining.
+- The host must have a Python version supported by your Ansible installation and `/usr/bin/podman` installed.
+- The service must already be installed in `svc-moira`'s systemd user manager. Its user manager and D-Bus
+  must be running, including between logins (normally configured by an administrator using lingering).
+- Podman must already be authenticated to `registry.git.uni-paderborn.de` as `svc-moira` when authentication
+  is required. The playbook uses that account's existing credentials and rootless image storage.
+
+Run from this repository's root using your own SSH username:
+
+```bash
+ssh-add
+ansible-playbook -i ansible/inventory.yml ansible/deploy.yml -u YOUR_USERNAME
+```
+
+You can omit `-u` when your SSH configuration already selects the correct user. Add `--ask-become-pass`
+if sudo requires your password. Keep credentials out of the inventory and command-line variables.
+
+The host, service account, service name, and image are configured in `ansible/inventory.yml`.
+The image must match the reference in the existing unit. The playbook preserves its port `9401:80`,
+`API_URL`, and other settings; installing or changing the unit is a separate administration task.
+
+The service stays stopped if pulling fails. A stop failure prevents pulling, and any startup failure
+fails the deployment. After resolving a pull failure, rerun the playbook to pull and start the service.
+To inspect status and logs manually:
+
+```bash
+ssh YOUR_USERNAME@dev.mirach.pc2.uni-paderborn.de
+sudo -iu svc-moira
+systemctl --user status container-moira-frontend-dev.service
+journalctl --user -u container-moira-frontend-dev.service -n 100 --no-pager
+```
+
+Validate the inventory and playbook locally, then check remote prerequisites without deploying:
+
+```bash
+ansible-inventory -i ansible/inventory.yml --graph
+ansible-playbook -i ansible/inventory.yml ansible/deploy.yml --syntax-check
+ansible-playbook -i ansible/inventory.yml ansible/deploy.yml -u YOUR_USERNAME --check
+```
+
+Check mode only runs read-only prerequisite checks; it skips stopping, pulling, starting, and the
+post-start check. A successful check does not verify that a subsequent registry pull will succeed.
+
+## Workspace
+
+The workspace loads flat NBS metadata from `/nbs` as `{"nbs": [...]}`.
+For each accessible NBS, `useHierarchy` fetches `/org-unit`, `/research-unit`, and
+`/betreiberstandorte` in parallel with the `nbs_id` query parameter. These return
+`{"org-units": [...]}`, `{"research-units": [...]}`, and `{"betreiberstandorte": [...]}`.
+Unit records include `nbs_id` and `parent_id`; organization parents may be null,
+while research parents are required. The hook builds the display hierarchy locally.
+Client display types extend the generated flat types with child arrays, without
+copying API field definitions or introducing runtime model classes.
+The session hook unwraps `{"user": {...}}` from `/security/me`.
+API-key clients use flat `/admin/nbs`, `/admin/org-unit`, and `/admin/research-unit`
+responses. Login and logout remain browser redirects. Deploy frontend and backend
+together when changing this contract; no database migration is required.
 
 The home route renders the workspace from `app/features/workspace/`. The sidebar tree lists all NBS covered by
 the user's staff entitlements as selectable roots, with their organization and research units underneath.
@@ -54,10 +122,13 @@ clicking a unit opens its details. Branches start expanded, and selection preser
 On mobile, selecting a site or unit closes the drawer; expanding a branch leaves it open.
 Selection, filtering, and expansion stay in React state and reset on refresh, without URL or browser-storage persistence.
 
-One hierarchy request loads all accessible site trees so the sidebar can filter names and short codes across
-every site, keeping matching ancestors visible. The tree has a shared loading/error/retry state.
-Providers are rendered directly from the selected site's embedded array, already filtered by the backend for
-that NBS's user grants. There are no standalone provider or unit requests and no separate provider loading state.
+One aggregate query loads all accessible sites and their scoped resource lists so
+filtering works across every site. The hook sorts names case-insensitively, breaking
+ties by ID. It roots cyclic, orphaned, and cross-NBS organization parent chains without
+duplicating or losing records. Invalid research-parent references surface as loading errors.
+The tree stays pending until every list completes; failures use one error/retry state,
+and retry reloads the complete workspace. Providers are attached to their NBS locally
+from the separate response, which the backend already filters by that NBS's staff grants.
 The account menu and logout action remain in the sidebar footer.
 The sidebar shows skeleton rows while the complete hierarchy loads.
 Site, organization, and research details share their heading and overview, with kind-specific sections.

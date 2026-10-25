@@ -1,0 +1,81 @@
+- name: Deploy the Moira frontend
+  hosts: moira
+  gather_facts: false
+  become: true
+  become_method: sudo
+  become_user: '{{ service_user }}'
+  become_flags: '-H -S -n -i'
+
+  tasks:
+    - name: Discover the service account UID
+      ansible.builtin.command:
+        argv:
+          - id
+          - -u
+      register: uid
+      changed_when: false
+      check_mode: false
+
+    - name: Use the service account runtime environment
+      environment:
+        XDG_RUNTIME_DIR: '/run/user/{{ uid.stdout | trim }}'
+        DBUS_SESSION_BUS_ADDRESS: 'unix:path=/run/user/{{ uid.stdout | trim }}/bus'
+      block:
+        - name: Check that Podman is available
+          ansible.builtin.command:
+            argv:
+              - /usr/bin/podman
+              - --version
+          changed_when: false
+          check_mode: false
+
+        - name: Check that the existing user service is loaded
+          ansible.builtin.command:
+            argv:
+              - systemctl
+              - --user
+              - show
+              - '{{ service_name }}'
+              - --property=LoadState
+              - --value
+          register: unit
+          changed_when: false
+          failed_when: unit.rc != 0 or unit.stdout | trim != 'loaded'
+          check_mode: false
+
+        - name: Deploy after prerequisite checks
+          when: not ansible_check_mode
+          block:
+            - name: Stop the frontend service
+              ansible.builtin.systemd_service:
+                name: '{{ service_name }}'
+                scope: user
+                state: stopped
+
+            - name: Pull the frontend image from the registry
+              ansible.builtin.command:
+                argv:
+                  - /usr/bin/podman
+                  - pull
+                  - '{{ image }}'
+              changed_when: true
+
+            - name: Start the frontend service
+              ansible.builtin.systemd_service:
+                name: '{{ service_name }}'
+                scope: user
+                state: started
+
+            - name: Verify that the frontend service is active
+              ansible.builtin.command:
+                argv:
+                  - systemctl
+                  - --user
+                  - is-active
+                  - '{{ service_name }}'
+              changed_when: false
+
+    - name: Explain check mode behavior
+      ansible.builtin.debug:
+        msg: Prerequisites checked. Check mode skips stopping, pulling, and starting the service.
+      when: ansible_check_mode

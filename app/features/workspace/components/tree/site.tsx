@@ -2,10 +2,10 @@ import { Landmark } from 'lucide-react'
 import Item from '@/features/workspace/components/tree/item'
 import Organization from '@/features/workspace/components/tree/organization'
 import { key } from '@/features/workspace/lib/units'
-import type { NbsRead } from '@/lib/api'
+import type { Site as SiteNode } from '@/features/workspace/lib/units'
 
 type Props = {
-  unit: NbsRead
+  unit: SiteNode
   visible: ReadonlySet<string>
   filtering: boolean
 }

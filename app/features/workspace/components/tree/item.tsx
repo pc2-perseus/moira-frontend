@@ -3,11 +3,15 @@ import { ChevronDown, ChevronRight, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import useNbs from '@/features/workspace/hooks/useNbs'
 import useSelect from '@/features/workspace/hooks/useSelect'
-import type { NbsRead, OrgUnitRead, ResearchUnitRead } from '@/lib/api'
+import type {
+  Site as SiteNode,
+  Organization as OrganizationNode,
+} from '@/features/workspace/lib/units'
+import type { ResearchUnitRead } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 type Props = {
-  unit: NbsRead | OrgUnitRead | ResearchUnitRead
+  unit: SiteNode | OrganizationNode | ResearchUnitRead
   icon: LucideIcon
   filtering?: boolean
   children?: ReactNode

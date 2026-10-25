@@ -1,8 +1,8 @@
 import Site from '@/features/workspace/components/tree/site'
-import type { NbsRead } from '@/lib/api'
+import type { Site as SiteNode } from '@/features/workspace/lib/units'
 
 type Props = {
-  units: NbsRead[]
+  units: SiteNode[]
   visible: ReadonlySet<string>
   filtering: boolean
 }

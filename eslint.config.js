@@ -7,6 +7,7 @@ export default [
   {
     ignores: [
       'node_modules/**',
+      '.gitlab-ci-local/**',
       '.react-router/**',
       'build/**',
       'coverage/**',

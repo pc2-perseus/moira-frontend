@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, GetNbsAdminNbsGetData, GetNbsAdminNbsGetResponses, GetNbsByIdAdminNbsIdGetData, GetNbsByIdAdminNbsIdGetErrors, GetNbsByIdAdminNbsIdGetResponses, GetNbsForUserNbsGetData, GetNbsForUserNbsGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, ReadRootGetData, ReadRootGetResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses } from './types.gen';
+import type { CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, GetBetreiberstandorteGetData, GetBetreiberstandorteGetErrors, GetBetreiberstandorteGetResponses, GetNbsGetData, GetNbsGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -33,6 +33,11 @@ export const loginCallbackSecurityCallbackGet = <ThrowOnError extends boolean = 
  */
 export const meSecurityMeGet = <ThrowOnError extends boolean = false>(options?: Options<MeSecurityMeGetData, ThrowOnError>): RequestResult<MeSecurityMeGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MeSecurityMeGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/security/me',
     ...options
 });
@@ -48,11 +53,30 @@ export const logoutSecurityLogoutGet = <ThrowOnError extends boolean = false>(op
 export const logoutSecurityLogoutPost = <ThrowOnError extends boolean = false>(options?: Options<LogoutSecurityLogoutPostData, ThrowOnError>): RequestResult<unknown, unknown, ThrowOnError> => (options?.client ?? client).post<unknown, unknown, ThrowOnError>({ url: '/security/logout', ...options });
 
 /**
- * Get Nbs For User
+ * Get
  */
-export const getNbsForUserNbsGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsForUserNbsGetData, ThrowOnError>): RequestResult<GetNbsForUserNbsGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetNbsForUserNbsGetResponses, unknown, ThrowOnError>({
+export const getNbsGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsGetData, ThrowOnError>): RequestResult<GetNbsGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetNbsGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/nbs',
+    ...options
+});
+
+/**
+ * Get
+ */
+export const getBetreiberstandorteGet = <ThrowOnError extends boolean = false>(options: Options<GetBetreiberstandorteGetData, ThrowOnError>): RequestResult<GetBetreiberstandorteGetResponses, GetBetreiberstandorteGetErrors, ThrowOnError> => (options.client ?? client).get<GetBetreiberstandorteGetResponses, GetBetreiberstandorteGetErrors, ThrowOnError>({
+    responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
+    url: '/betreiberstandorte',
     ...options
 });
 
@@ -61,6 +85,11 @@ export const getNbsForUserNbsGet = <ThrowOnError extends boolean = false>(option
  */
 export const getOrgUnitsForNbsOfUserOrgUnitGet = <ThrowOnError extends boolean = false>(options: Options<GetOrgUnitsForNbsOfUserOrgUnitGetData, ThrowOnError>): RequestResult<GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, ThrowOnError> => (options.client ?? client).get<GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/org-unit',
     ...options
 });
@@ -70,6 +99,11 @@ export const getOrgUnitsForNbsOfUserOrgUnitGet = <ThrowOnError extends boolean =
  */
 export const createOrgunitOrgUnitPost = <ThrowOnError extends boolean = false>(options: Options<CreateOrgunitOrgUnitPostData, ThrowOnError>): RequestResult<CreateOrgunitOrgUnitPostResponses, CreateOrgunitOrgUnitPostErrors, ThrowOnError> => (options.client ?? client).post<CreateOrgunitOrgUnitPostResponses, CreateOrgunitOrgUnitPostErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/org-unit',
     ...options,
     headers: {
@@ -83,6 +117,11 @@ export const createOrgunitOrgUnitPost = <ThrowOnError extends boolean = false>(o
  */
 export const getResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, ThrowOnError>): RequestResult<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/org-unit/{id}/research-units',
     ...options
 });
@@ -92,6 +131,11 @@ export const getResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGet = <ThrowOnError
  */
 export const updateOrgUnitOrgUnitIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateOrgUnitOrgUnitIdPutData, ThrowOnError>): RequestResult<UpdateOrgUnitOrgUnitIdPutResponses, UpdateOrgUnitOrgUnitIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateOrgUnitOrgUnitIdPutResponses, UpdateOrgUnitOrgUnitIdPutErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/org-unit/{id}',
     ...options,
     headers: {
@@ -105,6 +149,11 @@ export const updateOrgUnitOrgUnitIdPut = <ThrowOnError extends boolean = false>(
  */
 export const getResearchUnitsForNbsOfUserResearchUnitGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForNbsOfUserResearchUnitGetData, ThrowOnError>): RequestResult<GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/research-unit',
     ...options
 });
@@ -114,6 +163,11 @@ export const getResearchUnitsForNbsOfUserResearchUnitGet = <ThrowOnError extends
  */
 export const createResearchUnitResearchUnitPost = <ThrowOnError extends boolean = false>(options: Options<CreateResearchUnitResearchUnitPostData, ThrowOnError>): RequestResult<CreateResearchUnitResearchUnitPostResponses, CreateResearchUnitResearchUnitPostErrors, ThrowOnError> => (options.client ?? client).post<CreateResearchUnitResearchUnitPostResponses, CreateResearchUnitResearchUnitPostErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/research-unit',
     ...options,
     headers: {
@@ -127,39 +181,15 @@ export const createResearchUnitResearchUnitPost = <ThrowOnError extends boolean 
  */
 export const updateResearchUnitResearchUnitIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateResearchUnitResearchUnitIdPutData, ThrowOnError>): RequestResult<UpdateResearchUnitResearchUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateResearchUnitResearchUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutErrors, ThrowOnError>({
     responseType: 'json',
+    security: [{ scheme: 'bearer', type: 'http' }, {
+            in: 'cookie',
+            name: 'jwt_data',
+            type: 'apiKey'
+        }],
     url: '/research-unit/{id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
         ...options.headers
     }
-});
-
-/**
- * Get Nbs
- */
-export const getNbsAdminNbsGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsAdminNbsGetData, ThrowOnError>): RequestResult<GetNbsAdminNbsGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetNbsAdminNbsGetResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    security: [{ name: 'X-API-Key', type: 'apiKey' }],
-    url: '/admin/nbs',
-    ...options
-});
-
-/**
- * Get Nbs By Id
- */
-export const getNbsByIdAdminNbsIdGet = <ThrowOnError extends boolean = false>(options: Options<GetNbsByIdAdminNbsIdGetData, ThrowOnError>): RequestResult<GetNbsByIdAdminNbsIdGetResponses, GetNbsByIdAdminNbsIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetNbsByIdAdminNbsIdGetResponses, GetNbsByIdAdminNbsIdGetErrors, ThrowOnError>({
-    responseType: 'json',
-    security: [{ name: 'X-API-Key', type: 'apiKey' }],
-    url: '/admin/nbs/{id}',
-    ...options
-});
-
-/**
- * Read Root
- */
-export const readRootGet = <ThrowOnError extends boolean = false>(options?: Options<ReadRootGetData, ThrowOnError>): RequestResult<ReadRootGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ReadRootGetResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/',
-    ...options
 });

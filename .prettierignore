@@ -1,4 +1,5 @@
 node_modules
+.gitlab-ci-local
 build
 .react-router
 coverage

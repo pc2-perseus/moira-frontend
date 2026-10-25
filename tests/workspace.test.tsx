@@ -10,11 +10,15 @@ import {
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import {
-  getNbsForUserNbsGet,
+  getNbsGet,
+  getBetreiberstandorteGet,
   getOrgUnitsForNbsOfUserOrgUnitGet,
   getResearchUnitsForNbsOfUserResearchUnitGet,
   meSecurityMeGet,
   type NbsRead,
+  type OrgUnitRead,
+  type ResearchUnitRead,
+  type BetreiberStandortRead,
 } from '@/lib/api'
 import App from '@/root'
 import Workspace from '@/routes/workspace'
@@ -22,7 +26,8 @@ import Login from '@/routes/login'
 
 vi.mock('@/lib/api', () => ({
   meSecurityMeGet: vi.fn(),
-  getNbsForUserNbsGet: vi.fn(),
+  getNbsGet: vi.fn(),
+  getBetreiberstandorteGet: vi.fn(),
   getOrgUnitsForNbsOfUserOrgUnitGet: vi.fn(),
   getResearchUnitsForNbsOfUserResearchUnitGet: vi.fn(),
 }))
@@ -32,72 +37,74 @@ const site: NbsRead = {
   name: 'Universität Bonn',
   short_code: 'UNI-BN',
   id_for_cid: '01',
-  org_units: [
-    {
-      id: 12,
-      name: 'Fakultät Biologie',
-      short_code: 'BIO',
-      nbs_id: 1,
-      org_units: [],
-      research_units: [],
-    },
-    {
-      id: 10,
-      name: 'Fakultät Physik',
-      short_code: 'PHYS',
-      nbs_id: 1,
-      org_units: [
-        {
-          id: 11,
-          name: 'Institut Teilchenphysik',
-          short_code: 'ITP',
-          nbs_id: 1,
-          org_units: [],
-          research_units: [
-            { id: 100, name: 'AG Müller', short_code: 'MUELLER', nbs_id: 1 },
-          ],
-        },
-      ],
-      research_units: [
-        {
-          id: 101,
-          name: 'Fakultätsweite Forschung',
-          short_code: 'FF',
-          nbs_id: 1,
-        },
-        { id: 102, name: 'SFB XYZ', short_code: 'XYZ', nbs_id: 1 },
-      ],
-    },
-  ],
-  betreiberstandorte: [
-    { id: 1, name: 'Paderborn', short_code: 'PC2', id_for_cid: '01' },
-  ],
 }
-
 const secondSite: NbsRead = {
   id: 2,
   name: 'Universität Köln',
   short_code: 'UNI-K',
   id_for_cid: '02',
-  org_units: [
-    {
-      id: 20,
-      name: 'Fachbereich Chemie',
-      short_code: 'CHEM',
-      nbs_id: 2,
-      org_units: [],
-      research_units: [
-        { id: 200, name: 'AG Schmidt', short_code: 'SCHMIDT', nbs_id: 2 },
-      ],
-    },
-  ],
-  betreiberstandorte: [
-    { id: 2, name: 'Cologne Cluster', short_code: 'HPC', id_for_cid: '02' },
-  ],
+}
+const organizations: OrgUnitRead[] = [
+  {
+    id: 11,
+    name: 'Institut Teilchenphysik',
+    short_code: 'ITP',
+    nbs_id: 1,
+    parent_id: 10,
+  },
+  {
+    id: 10,
+    name: 'Fakultät Physik',
+    short_code: 'PHYS',
+    nbs_id: 1,
+    parent_id: null,
+  },
+  {
+    id: 12,
+    name: 'Fakultät Biologie',
+    short_code: 'BIO',
+    nbs_id: 1,
+    parent_id: null,
+  },
+  {
+    id: 20,
+    name: 'Fachbereich Chemie',
+    short_code: 'CHEM',
+    nbs_id: 2,
+    parent_id: null,
+  },
+]
+const research: ResearchUnitRead[] = [
+  {
+    id: 100,
+    name: 'AG Müller',
+    short_code: 'MUELLER',
+    nbs_id: 1,
+    parent_id: 11,
+  },
+  {
+    id: 101,
+    name: 'Fakultätsweite Forschung',
+    short_code: 'FF',
+    nbs_id: 1,
+    parent_id: 10,
+  },
+  { id: 102, name: 'SFB XYZ', short_code: 'XYZ', nbs_id: 1, parent_id: 10 },
+  {
+    id: 200,
+    name: 'AG Schmidt',
+    short_code: 'SCHMIDT',
+    nbs_id: 2,
+    parent_id: 20,
+  },
+]
+const providerRecords: Record<number, BetreiberStandortRead[]> = {
+  1: [{ id: 1, name: 'Paderborn', short_code: 'PC2', id_for_cid: '01' }],
+  2: [{ id: 2, name: 'Cologne Cluster', short_code: 'HPC', id_for_cid: '02' }],
 }
 
 function multipleNbs() {
-  vi.mocked(getNbsForUserNbsGet).mockResolvedValue({
+  vi.mocked(getNbsGet).mockResolvedValue({
     data: { nbs: [site, secondSite] },
   } as never)
 }
@@ -156,21 +163,51 @@ beforeEach(() => {
         },
       },
     } as never)
-  vi.mocked(getNbsForUserNbsGet)
+  vi.mocked(getNbsGet)
     .mockReset()
     .mockResolvedValue({ data: { nbs: [site] } } as never)
-  vi.mocked(getOrgUnitsForNbsOfUserOrgUnitGet).mockReset()
-  vi.mocked(getResearchUnitsForNbsOfUserResearchUnitGet).mockReset()
+  vi.mocked(getOrgUnitsForNbsOfUserOrgUnitGet)
+    .mockReset()
+    .mockImplementation(
+      async (options) =>
+        ({
+          data: {
+            'org-units': organizations.filter(
+              (org) => org.nbs_id === options.query.nbs_id,
+            ),
+          },
+        }) as never,
+    )
+  vi.mocked(getResearchUnitsForNbsOfUserResearchUnitGet)
+    .mockReset()
+    .mockImplementation(
+      async (options) =>
+        ({
+          data: {
+            'research-units': research.filter(
+              (unit) => unit.nbs_id === options.query.nbs_id,
+            ),
+          },
+        }) as never,
+    )
+  vi.mocked(getBetreiberstandorteGet)
+    .mockReset()
+    .mockImplementation(
+      async (options) =>
+        ({
+          data: {
+            betreiberstandorte: providerRecords[options.query.nbs_id] ?? [],
+          },
+        }) as never,
+    )
 })
 
 afterEach(() => {
-  expect(getOrgUnitsForNbsOfUserOrgUnitGet).not.toHaveBeenCalled()
-  expect(getResearchUnitsForNbsOfUserResearchUnitGet).not.toHaveBeenCalled()
   vi.restoreAllMocks()
   vi.unstubAllEnvs()
 })
 
-it('loads the nested hierarchy and puts the current user in the sidebar footer', async () => {
+it('builds the hierarchy from flat records and puts the current user in the sidebar footer', async () => {
   renderAt()
   await screen.findByRole('button', { name: 'AG Müller' })
   const nav = screen.getByRole('navigation')
@@ -281,7 +318,7 @@ it.each([
     ).toBeInTheDocument()
     expect(within(usage).queryByRole('textbox')).not.toBeInTheDocument()
     expect(within(usage).queryByRole('button')).not.toBeInTheDocument()
-    expect(getNbsForUserNbsGet).toHaveBeenCalledTimes(1)
+    expect(getNbsGet).toHaveBeenCalledTimes(1)
   },
 )
 
@@ -393,8 +430,11 @@ it('opens the account menu with a credential logout navigation', async () => {
 })
 
 it('shows an empty site without inserting example units', async () => {
-  vi.mocked(getNbsForUserNbsGet).mockResolvedValue({
-    data: { nbs: [{ ...site, org_units: [] }] },
+  vi.mocked(getOrgUnitsForNbsOfUserOrgUnitGet).mockResolvedValue({
+    data: { 'org-units': [] },
+  } as never)
+  vi.mocked(getResearchUnitsForNbsOfUserResearchUnitGet).mockResolvedValue({
+    data: { 'research-units': [] },
   } as never)
   renderAt()
   await screen.findByRole('heading', { name: 'Universität Bonn' })
@@ -407,7 +447,7 @@ it('shows an empty site without inserting example units', async () => {
 })
 
 it('keeps the account available and retries workspace loading failures', async () => {
-  vi.mocked(getNbsForUserNbsGet)
+  vi.mocked(getNbsGet)
     .mockRejectedValueOnce(new Error('Unavailable'))
     .mockResolvedValue({ data: { nbs: [site] } } as never)
   renderAt()
@@ -433,7 +473,7 @@ it('keeps the account available and retries workspace loading failures', async (
 })
 
 it('returns an expired session to login without a redirect loop', async () => {
-  vi.mocked(getNbsForUserNbsGet).mockRejectedValue(
+  vi.mocked(getNbsGet).mockRejectedValue(
     Object.assign(new Error('Unauthorized'), {
       isAxiosError: true,
       response: { status: 401 },
@@ -537,17 +577,16 @@ it('loads all site trees, preserves filtering and expansion when selecting sites
   ).toBeInTheDocument()
   expect(await providers().findByText('Paderborn')).toBeInTheDocument()
   expect(providers().queryByText('Cologne Cluster')).not.toBeInTheDocument()
-  expect(getNbsForUserNbsGet).toHaveBeenCalledTimes(1)
+  expect(getNbsGet).toHaveBeenCalledTimes(1)
 })
 
-it('uses API sibling order and distinguishes overlapping site, organization, and research IDs', async () => {
+it('sorts siblings locally and distinguishes overlapping site, organization, and research IDs', async () => {
   const first = {
     id: 7,
     name: 'Z Organization',
     short_code: 'Z',
     nbs_id: 7,
-    org_units: [],
-    research_units: [],
+    parent_id: null,
   }
   const second = { ...first, id: 8, name: 'A Organization', short_code: 'A' }
   const leaf = {
@@ -555,17 +594,23 @@ it('uses API sibling order and distinguishes overlapping site, organization, and
     name: 'Research with same ID',
     short_code: 'R',
     nbs_id: 7,
+    parent_id: 7,
   }
-  vi.mocked(getNbsForUserNbsGet).mockResolvedValue({
+  vi.mocked(getNbsGet).mockResolvedValue({
     data: {
       nbs: [
         {
           ...site,
           id: 7,
-          org_units: [{ ...first, research_units: [leaf] }, second],
         },
       ],
     },
+  } as never)
+  vi.mocked(getOrgUnitsForNbsOfUserOrgUnitGet).mockResolvedValue({
+    data: { 'org-units': [first, second] },
+  } as never)
+  vi.mocked(getResearchUnitsForNbsOfUserResearchUnitGet).mockResolvedValue({
+    data: { 'research-units': [leaf] },
   } as never)
   renderAt()
   await screen.findByRole('button', { name: leaf.name })
@@ -574,7 +619,7 @@ it('uses API sibling order and distinguishes overlapping site, organization, and
     .getAllByRole('button')
     .map((button) => button.textContent)
     .filter(Boolean)
-  expect(labels).toEqual([site.name, first.name, leaf.name, second.name])
+  expect(labels).toEqual([site.name, second.name, first.name, leaf.name])
   fireEvent.click(within(nav).getByRole('button', { name: first.name }))
   expect(
     await screen.findByRole('heading', { name: first.name }),
@@ -654,9 +699,9 @@ it('filters every site hierarchy and shows all descendants when a site matches',
   ).not.toBeInTheDocument()
 })
 
-it('keeps the overview and tree usable with an empty embedded provider list', async () => {
-  vi.mocked(getNbsForUserNbsGet).mockResolvedValue({
-    data: { nbs: [{ ...site, betreiberstandorte: [] }] },
+it('keeps the overview and tree usable with an empty provider list', async () => {
+  vi.mocked(getBetreiberstandorteGet).mockResolvedValue({
+    data: { betreiberstandorte: [] },
   } as never)
   renderAt()
   await screen.findByText('No providers are available for your account.')
@@ -666,12 +711,12 @@ it('keeps the overview and tree usable with an empty embedded provider list', as
   ).toBeInTheDocument()
   expect(providers().queryByText('Paderborn')).not.toBeInTheDocument()
   expect(screen.queryByText('Loading providers…')).not.toBeInTheDocument()
-  expect(getNbsForUserNbsGet).toHaveBeenCalledTimes(1)
+  expect(getNbsGet).toHaveBeenCalledTimes(1)
 })
 
 it('does not request resource data before NBS loading completes or interrupt the profile menu', async () => {
   let finish!: (response: never) => void
-  vi.mocked(getNbsForUserNbsGet).mockReturnValue(
+  vi.mocked(getNbsGet).mockReturnValue(
     new Promise<never>((resolve) => {
       finish = resolve
     }),
@@ -684,14 +729,14 @@ it('does not request resource data before NBS loading completes or interrupt the
   await userEvent.click(screen.getByRole('button', { name: /Max Mustermann/ }))
   await screen.findByRole('menuitem', { name: 'Log out' })
   await act(async () => finish({ data: { nbs: [site] } } as never))
-  expect(getNbsForUserNbsGet).toHaveBeenCalledWith({ throwOnError: true })
+  expect(getNbsGet).toHaveBeenCalledWith({ throwOnError: true })
   await screen.findByRole('button', { name: 'AG Müller' })
   expect(nav.querySelector('[data-slot="skeleton"]')).not.toBeInTheDocument()
   expect(screen.getByRole('menuitem', { name: 'Log out' })).toBeInTheDocument()
 })
 
 it('retries loading the NBS list and keeps the account available', async () => {
-  vi.mocked(getNbsForUserNbsGet)
+  vi.mocked(getNbsGet)
     .mockRejectedValueOnce(new Error('Unavailable'))
     .mockResolvedValue({ data: { nbs: [site] } } as never)
   renderAt()
@@ -710,7 +755,7 @@ it('retries loading the NBS list and keeps the account available', async () => {
 })
 
 it('shows no NBS access without requesting unscoped resource data', async () => {
-  vi.mocked(getNbsForUserNbsGet).mockResolvedValue({
+  vi.mocked(getNbsGet).mockResolvedValue({
     data: { nbs: [] },
   } as never)
   renderAt()

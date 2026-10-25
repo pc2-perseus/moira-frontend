@@ -10,7 +10,11 @@ import Tree from '@/features/workspace/components/tree'
 import Skeleton from '@/features/workspace/components/tree/skeleton'
 import useNbs from '@/features/workspace/hooks/useNbs'
 import { children, key } from '@/features/workspace/lib/units'
-import type { NbsRead, OrgUnitRead, ResearchUnitRead } from '@/lib/api'
+import type {
+  Site as SiteNode,
+  Organization as OrganizationNode,
+} from '@/features/workspace/lib/units'
+import type { ResearchUnitRead } from '@/lib/api'
 
 export default function Units() {
   const [filter, setFilter] = useState('')
@@ -21,7 +25,7 @@ export default function Units() {
   const visible = new Set<string>()
 
   function match(
-    unit: NbsRead | OrgUnitRead | ResearchUnitRead,
+    unit: SiteNode | OrganizationNode | ResearchUnitRead,
     include = false,
   ): boolean {
     const self =

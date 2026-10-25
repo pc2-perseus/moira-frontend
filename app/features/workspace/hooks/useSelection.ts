@@ -1,5 +1,9 @@
 import { useMemo } from 'react'
-import type { NbsRead, OrgUnitRead, ResearchUnitRead } from '@/lib/api'
+import type {
+  Site as SiteNode,
+  Organization as OrganizationNode,
+} from '@/features/workspace/lib/units'
+import type { ResearchUnitRead } from '@/lib/api'
 import {
   children,
   key,
@@ -8,17 +12,17 @@ import {
 } from '@/features/workspace/lib/units'
 
 export default function useSelection(
-  sites: NbsRead[],
+  sites: SiteNode[],
   selection: string | null,
 ) {
   return useMemo(() => {
     function find(
-      unit: NbsRead | OrgUnitRead | ResearchUnitRead,
-      ancestors: (NbsRead | OrgUnitRead)[],
+      unit: SiteNode | OrganizationNode | ResearchUnitRead,
+      ancestors: (SiteNode | OrganizationNode)[],
     ):
       | {
-          selected: NbsRead | OrgUnitRead | ResearchUnitRead
-          ancestors: (NbsRead | OrgUnitRead)[]
+          selected: SiteNode | OrganizationNode | ResearchUnitRead
+          ancestors: (SiteNode | OrganizationNode)[]
         }
       | undefined {
       if (key(unit) === selection) return { selected: unit, ancestors }
