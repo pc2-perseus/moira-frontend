@@ -17,12 +17,15 @@ import useSelectStore from '@/features/workspace/hooks/useSelectStore'
 import useEditorStore from '@/features/workspace/hooks/useEditorStore'
 import useFilterStore from '@/features/workspace/hooks/useFilterStore'
 import useCollapseStore from '@/features/workspace/hooks/useCollapseStore'
+import { store as contingentStore } from '@/features/workspace/store/contingents'
+import { indexUnits } from '@/features/workspace/lib/allocations'
 
 export type Values = Pick<OrgUnitRequestModel, 'name' | 'short_code'> & {
   kind: 'organization' | 'research'
 }
 
 export default function useUnitMutation(action: Editor) {
+  const nbsId = isSite(action.parent) ? action.parent.id : action.parent.nbs_id
   const queryClient = useQueryClient()
   const selectKey = useSelectStore((state) => state.selectKey)
   const getSelection = useSelectStore((state) => state.getSelection)
@@ -39,9 +42,6 @@ export default function useUnitMutation(action: Editor) {
   }, [])
   const mutation = useMutation({
     mutationFn: async (values: Values | undefined) => {
-      const nbsId = isSite(action.parent)
-        ? action.parent.id
-        : action.parent.nbs_id
       const options = { query: { nbs_id: nbsId }, throwOnError: true } as const
       const organization =
         action.mode === 'create'
@@ -90,9 +90,24 @@ export default function useUnitMutation(action: Editor) {
       return `research:${data['research-unit'].id}`
     },
     onSuccess: async (selection) => {
+      if (action.mode === 'delete') {
+        await queryClient.invalidateQueries({
+          queryKey: ['workspace', 'contingents', nbsId],
+        })
+      }
       await queryClient.invalidateQueries({ queryKey: ['workspace', 'nbs'] })
       if (!mounted.current) {
         return
+      }
+      if (action.mode === 'delete') {
+        const sites =
+          queryClient.getQueryData<Site[]>(['workspace', 'nbs']) ?? []
+        const site = sites.find((site) => site.id === nbsId)
+        if (site) {
+          contingentStore
+            .getState()
+            .prune(nbsId, new Set(indexUnits(site).keys()))
+        }
       }
       if (action.mode === 'create') {
         const units =

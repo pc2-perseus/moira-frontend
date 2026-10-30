@@ -17,6 +17,9 @@ import {
   deleteResearchUnitResearchUnitIdDelete,
   getNbsGet,
   getBetreiberstandorteGet,
+  getContingentsContingentGet,
+  getNbsContingentsNbsContingentGet,
+  getResourcesResourceGet,
   getOrgUnitsForNbsOfUserOrgUnitGet,
   getResearchUnitsForNbsOfUserResearchUnitGet,
   meSecurityMeGet,
@@ -36,6 +39,9 @@ vi.mock('@/lib/api', () => ({
   meSecurityMeGet: vi.fn(),
   getNbsGet: vi.fn(),
   getBetreiberstandorteGet: vi.fn(),
+  getContingentsContingentGet: vi.fn(),
+  getNbsContingentsNbsContingentGet: vi.fn(),
+  getResourcesResourceGet: vi.fn(),
   getOrgUnitsForNbsOfUserOrgUnitGet: vi.fn(),
   getResearchUnitsForNbsOfUserResearchUnitGet: vi.fn(),
   createOrgunitOrgUnitPost: vi.fn(),
@@ -157,6 +163,15 @@ beforeEach(() => {
   } as never)
   vi.mocked(getBetreiberstandorteGet).mockResolvedValue({
     data: { betreiberstandorte: [] },
+  } as never)
+  vi.mocked(getContingentsContingentGet).mockResolvedValue({
+    data: { contingents: [] },
+  } as never)
+  vi.mocked(getNbsContingentsNbsContingentGet).mockResolvedValue({
+    data: { nbs_contingents: [] },
+  } as never)
+  vi.mocked(getResourcesResourceGet).mockResolvedValue({
+    data: { resources: [] },
   } as never)
   vi.mocked(getOrgUnitsForNbsOfUserOrgUnitGet).mockImplementation(
     async (options) =>

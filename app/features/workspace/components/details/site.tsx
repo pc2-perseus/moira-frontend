@@ -1,12 +1,12 @@
 import Layout from '@/features/workspace/components/details/layout'
 import Subunits from '@/features/workspace/components/details/subunits'
 import Providers from '@/features/workspace/components/details/providers'
-import Usage from '@/features/workspace/components/details/usage'
+import Contingents from '@/features/workspace/components/contingents'
 
 export default function Site() {
   return (
     <Layout>
-      <Usage />
+      <Contingents />
       <Subunits />
       <Providers />
     </Layout>

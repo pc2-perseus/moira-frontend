@@ -1,10 +1,10 @@
 import Layout from '@/features/workspace/components/details/layout'
-import Usage from '@/features/workspace/components/details/usage'
+import Contingents from '@/features/workspace/components/contingents'
 
 export default function Research() {
   return (
     <Layout>
-      <Usage />
+      <Contingents />
     </Layout>
   )
 }
