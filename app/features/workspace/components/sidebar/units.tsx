@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { Search } from 'lucide-react'
+import { useShallow } from 'zustand/react/shallow'
 import { Button } from '@/components/ui/button'
 import {
   SidebarContent,
@@ -8,18 +8,24 @@ import {
 } from '@/components/ui/sidebar'
 import Tree from '@/features/workspace/components/tree'
 import Skeleton from '@/features/workspace/components/tree/skeleton'
-import useNbs from '@/features/workspace/hooks/useNbs'
+import useFilterStore from '@/features/workspace/hooks/useFilterStore'
+import useHierarchy from '@/features/workspace/hooks/useHierarchy'
 import { children, key } from '@/features/workspace/lib/units'
 import type {
   Site as SiteNode,
   Organization as OrganizationNode,
-} from '@/features/workspace/lib/units'
+} from '@/features/workspace/types/units'
 import type { ResearchUnitRead } from '@/lib/api'
 
 export default function Units() {
-  const [filter, setFilter] = useState('')
-  const nbs = useNbs()
-  const { units } = nbs
+  const nbs = useHierarchy()
+  const units = nbs.data ?? []
+  const { filter, setFilter } = useFilterStore(
+    useShallow((state) => ({
+      filter: state.filter,
+      setFilter: state.setFilter,
+    })),
+  )
   const query = filter.trim().toLocaleLowerCase()
 
   const visible = new Set<string>()
@@ -37,6 +43,7 @@ export default function Units() {
       if (match(child, self)) found = true
     }
     if (found) visible.add(key(unit))
+
     return found
   }
 

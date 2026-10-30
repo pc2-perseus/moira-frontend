@@ -6,9 +6,9 @@ import Usage from '@/features/workspace/components/details/usage'
 export default function Site() {
   return (
     <Layout>
+      <Usage />
       <Subunits />
       <Providers />
-      <Usage />
     </Layout>
   )
 }

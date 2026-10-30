@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -32,17 +32,13 @@ export default function Login() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Button
-            className="w-full"
-            render={
-              <a
-                href={`${getApiBaseUrl()}/security/login`}
-                onClick={saveReturnPath}
-              />
-            }
+          <a
+            className={buttonVariants({ className: 'w-full' })}
+            href={`${getApiBaseUrl()}/security/login`}
+            onClick={saveReturnPath}
           >
             Login using CAAI
-          </Button>
+          </a>
         </CardContent>
       </Card>
     </main>

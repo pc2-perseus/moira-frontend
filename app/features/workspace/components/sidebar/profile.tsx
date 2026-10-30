@@ -6,7 +6,9 @@ import { getApiBaseUrl } from '@/lib/config'
 
 export default function Profile() {
   const { data: user } = useCurrentUser()
-  if (!user) return null
+  if (!user) {
+    return null
+  }
 
   const initials = user.name
     .trim()

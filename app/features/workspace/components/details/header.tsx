@@ -1,9 +1,12 @@
 import { Building2, ChevronRight, Landmark, UsersRound } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import useEditorStore from '@/features/workspace/hooks/useEditorStore'
 import useDetails from '@/features/workspace/hooks/useDetails'
 import { key, isSite, isOrganization } from '@/features/workspace/lib/units'
 
 export default function Header() {
+  const setEditor = useEditorStore((state) => state.setEditor)
   const { unit, ancestors, select } = useDetails()
   const Icon = isSite(unit)
     ? Landmark
@@ -32,7 +35,7 @@ export default function Header() {
           </ol>
         </nav>
       )}
-      <div className="flex items-start gap-4">
+      <div className="flex flex-wrap items-start gap-4">
         <div className="bg-secondary text-primary flex size-12 shrink-0 items-center justify-center rounded-xl">
           <Icon className="size-6" />
         </div>
@@ -42,6 +45,34 @@ export default function Header() {
           </h1>
           <Badge variant="outline">{unit.short_code}</Badge>
         </div>
+        {!isSite(unit) && (
+          <div className="ml-auto flex shrink-0 gap-2">
+            <Button
+              variant="outline"
+              onClick={() =>
+                setEditor({
+                  mode: 'edit',
+                  unit,
+                  parent: ancestors[ancestors.length - 1]!,
+                })
+              }
+            >
+              Edit
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={() =>
+                setEditor({
+                  mode: 'delete',
+                  unit,
+                  parent: ancestors[ancestors.length - 1]!,
+                })
+              }
+            >
+              Delete
+            </Button>
+          </div>
+        )}
       </div>
     </>
   )

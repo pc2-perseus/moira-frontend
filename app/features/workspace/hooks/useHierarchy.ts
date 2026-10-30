@@ -11,7 +11,7 @@ import type {
   OrgUnitRead,
   ResearchUnitRead,
 } from '@/lib/api'
-import type { Organization, Site } from '@/features/workspace/lib/units'
+import type { Organization, Site } from '@/features/workspace/types/units'
 
 function compare(
   left: { name: string; id: number },
@@ -32,6 +32,7 @@ function buildSite(
   const root: Site = {
     ...site,
     org_units: [],
+    research_units: [],
     betreiberstandorte: [...providers].sort(compare),
   }
   const records = new Map(organizations.map((org) => [org.id, org]))
@@ -64,6 +65,10 @@ function buildSite(
   }
 
   for (const unit of research) {
+    if (unit.parent_id === null) {
+      root.research_units.push({ ...unit })
+      continue
+    }
     const parent = nodes.get(unit.parent_id)
     if (!parent || parent.nbs_id !== unit.nbs_id) {
       throw new Error(`Research unit ${unit.id} requires a parent in its NBS`)
@@ -71,10 +76,12 @@ function buildSite(
     parent.research_units.push({ ...unit })
   }
   root.org_units.sort(compare)
+  root.research_units.sort(compare)
   for (const org of nodes.values()) {
     org.org_units.sort(compare)
     org.research_units.sort(compare)
   }
+
   return root
 }
 
@@ -94,6 +101,7 @@ export default function useHierarchy() {
             getResearchUnitsForNbsOfUserResearchUnitGet(options),
             getBetreiberstandorteGet(options),
           ])
+
           return buildSite(
             site,
             orgs.data['org-units'],
@@ -102,6 +110,7 @@ export default function useHierarchy() {
           )
         }),
       )
+
       return sites.sort(compare)
     },
     retry: false,

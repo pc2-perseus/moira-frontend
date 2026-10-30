@@ -10,6 +10,7 @@ export { default as ErrorBoundary } from '@/components/shell/boundary'
 
 export default function App() {
   const [queryClient] = useState(createQueryClient)
+
   return (
     <QueryClientProvider client={queryClient}>
       <Auth />

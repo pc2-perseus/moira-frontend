@@ -1,35 +1,56 @@
-import { useState, type ReactNode } from 'react'
-import { ChevronDown, ChevronRight, type LucideIcon } from 'lucide-react'
+import { type ReactNode } from 'react'
+import { useShallow } from 'zustand/react/shallow'
+import { ChevronDown, ChevronRight, Plus, type LucideIcon } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import useNbs from '@/features/workspace/hooks/useNbs'
+import useSelectStore from '@/features/workspace/hooks/useSelectStore'
+import useEditorStore from '@/features/workspace/hooks/useEditorStore'
+import useCollapseStore from '@/features/workspace/hooks/useCollapseStore'
 import useSelect from '@/features/workspace/hooks/useSelect'
 import type {
   Site as SiteNode,
   Organization as OrganizationNode,
-} from '@/features/workspace/lib/units'
+} from '@/features/workspace/types/units'
 import type { ResearchUnitRead } from '@/lib/api'
 import { cn } from '@/lib/utils'
+import { isSite, isOrganization, key } from '@/features/workspace/lib/units'
+import { useSidebar } from '@/components/ui/sidebar'
 
 type Props = {
   unit: SiteNode | OrganizationNode | ResearchUnitRead
   icon: LucideIcon
   filtering?: boolean
+  defaultSelected?: boolean
   children?: ReactNode
 }
 
-export default function Item({ unit, icon: Icon, filtering, children }: Props) {
-  const { selected } = useNbs()
+export default function Item({
+  unit,
+  icon: Icon,
+  filtering,
+  defaultSelected = false,
+  children,
+}: Props) {
+  const id = key(unit)
+  const selected = useSelectStore((state) =>
+    state.selection === null ? defaultSelected : state.selection === id,
+  )
+  const setEditor = useEditorStore((state) => state.setEditor)
+  const { collapsed, toggleUnit } = useCollapseStore(
+    useShallow((state) => ({
+      collapsed: state.collapsed.has(id),
+      toggleUnit: state.toggleUnit,
+    })),
+  )
+  const { setOpenMobile } = useSidebar()
   const select = useSelect()
-  const [expanded, setExpanded] = useState(true)
-  const open = filtering || expanded
+  const open = filtering || !collapsed
 
   return (
     <li>
       <div
         className={cn(
           'hover:bg-sidebar-accent flex items-center rounded-lg',
-          selected === unit &&
-            'bg-sidebar-accent text-sidebar-accent-foreground',
+          selected && 'bg-sidebar-accent text-sidebar-accent-foreground',
         )}
       >
         <button
@@ -42,15 +63,32 @@ export default function Item({ unit, icon: Icon, filtering, children }: Props) {
             {unit.name}
           </span>
         </button>
+        {(isSite(unit) || isOrganization(unit)) && (
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            className="mr-1 shrink-0"
+            onClick={() => {
+              setEditor({ mode: 'create', parent: unit })
+              setOpenMobile(false)
+            }}
+          >
+            <Plus />
+            <span className="sr-only">Add unit to {unit.name}</span>
+          </Button>
+        )}
         {children && (
           <Button
             variant="ghost"
             size="icon-xs"
             disabled={filtering}
-            onClick={() => setExpanded(!open)}
+            onClick={() => toggleUnit(unit)}
             className="mr-1 shrink-0"
           >
             {open ? <ChevronDown /> : <ChevronRight />}
+            <span className="sr-only">
+              {open ? 'Collapse' : 'Expand'} {unit.name}
+            </span>
           </Button>
         )}
       </div>

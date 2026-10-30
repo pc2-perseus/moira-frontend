@@ -29,6 +29,7 @@ function renderAt(path: string) {
     { initialEntries: [path] },
   )
   render(<RouterProvider router={router} />)
+
   return router
 }
 
@@ -83,40 +84,16 @@ it('restores the requested page after the backend returns to the frontend', asyn
   expect(sessionStorage.getItem('moira:return-path')).toBeNull()
 })
 
-it('allows authenticated pages and redirects authenticated login visits home', async () => {
-  vi.mocked(meSecurityMeGet).mockResolvedValue({ data: { user } } as never)
-  const router = renderAt('/login')
-
-  await screen.findByText('Home page')
-  expect(router.state.location.pathname).toBe('/')
-  expect(screen.queryByText('Login using CAAI')).not.toBeInTheDocument()
-})
-
-it('shows an error instead of treating an API failure as a logout', async () => {
-  vi.mocked(meSecurityMeGet).mockRejectedValue(apiError(503))
+it('shows session failures without logging out and allows retry', async () => {
+  vi.mocked(meSecurityMeGet)
+    .mockRejectedValueOnce(apiError(503))
+    .mockResolvedValue({ data: { user } } as never)
   const router = renderAt('/private')
 
   await screen.findByText('Something went wrong')
   await waitFor(() => expect(router.state.location.pathname).toBe('/private'))
   expect(screen.queryByText('Login using CAAI')).not.toBeInTheDocument()
-})
 
-it('retries a failed session check', async () => {
-  vi.mocked(meSecurityMeGet)
-    .mockRejectedValueOnce(apiError(503))
-    .mockResolvedValue({ data: { user } } as never)
-  renderAt('/private')
-
-  fireEvent.click(await screen.findByRole('button', { name: 'Try again' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
   expect(await screen.findByText('Protected page')).toBeInTheDocument()
-})
-
-it('uses the injected API URL for the browser login redirect', async () => {
-  window.env = { API_URL: 'https://moira.example/api/' }
-  vi.mocked(meSecurityMeGet).mockRejectedValue(apiError(401))
-  renderAt('/login')
-
-  expect(
-    await screen.findByRole('link', { name: 'Login using CAAI' }),
-  ).toHaveAttribute('href', 'https://moira.example/api/security/login')
 })

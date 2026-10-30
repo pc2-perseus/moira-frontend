@@ -4,7 +4,9 @@ import { isSite } from '@/features/workspace/lib/units'
 
 export default function Providers() {
   const site = useDetails().unit
-  if (!isSite(site)) return null
+  if (!isSite(site)) {
+    return null
+  }
   const data = site.betreiberstandorte
 
   return (

@@ -81,4 +81,13 @@
   body {
     @apply bg-background text-foreground antialiased;
   }
+  :where(
+      a[href],
+      button,
+      [role='button'],
+      [role='radio'],
+      [role='menuitem']
+    ):not(:disabled):not([data-disabled]) {
+    @apply cursor-pointer;
+  }
 }

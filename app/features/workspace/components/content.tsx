@@ -3,14 +3,16 @@ import Sidebar from '@/features/workspace/components/sidebar'
 import Details from '@/features/workspace/components/details'
 import Empty from '@/features/workspace/components/empty'
 import Toggle from '@/features/workspace/components/toggle'
-import useNbs from '@/features/workspace/hooks/useNbs'
+import useWorkspace from '@/features/workspace/hooks/useWorkspace'
+import Editor from '@/features/workspace/components/editor'
 
 export default function Content() {
-  const nbs = useNbs()
+  const nbs = useWorkspace()
   const { selected } = nbs
 
   return (
     <SidebarProvider>
+      <Editor />
       <Sidebar />
       <SidebarInset>
         <Toggle />

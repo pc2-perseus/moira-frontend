@@ -11,6 +11,7 @@ export default function useCurrentUser() {
         if (!response.data) {
           throw new Error('The current-user response was empty')
         }
+
         return response.data.user
       } catch (error) {
         if (axios.isAxiosError(error) && error.response?.status === 401) {

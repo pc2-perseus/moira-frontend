@@ -2,7 +2,7 @@ import { Building2 } from 'lucide-react'
 import Item from '@/features/workspace/components/tree/item'
 import Research from '@/features/workspace/components/tree/research'
 import { key } from '@/features/workspace/lib/units'
-import type { Organization as OrganizationNode } from '@/features/workspace/lib/units'
+import type { Organization as OrganizationNode } from '@/features/workspace/types/units'
 
 type Props = {
   unit: OrganizationNode

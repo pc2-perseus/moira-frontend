@@ -5,8 +5,8 @@ import Usage from '@/features/workspace/components/details/usage'
 export default function Organization() {
   return (
     <Layout>
-      <Subunits />
       <Usage />
+      <Subunits />
     </Layout>
   )
 }

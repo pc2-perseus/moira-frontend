@@ -1,5 +1,6 @@
 import Site from '@/features/workspace/components/tree/site'
-import type { Site as SiteNode } from '@/features/workspace/lib/units'
+import type { Site as SiteNode } from '@/features/workspace/types/units'
+import useHierarchy from '@/features/workspace/hooks/useHierarchy'
 
 type Props = {
   units: SiteNode[]
@@ -8,6 +9,8 @@ type Props = {
 }
 
 export default function Tree({ units, visible, filtering }: Props) {
+  const { data } = useHierarchy()
+
   return (
     <ul className="space-y-0.5">
       {units.map((unit) => (
@@ -16,6 +19,7 @@ export default function Tree({ units, visible, filtering }: Props) {
           unit={unit}
           visible={visible}
           filtering={filtering}
+          defaultSelected={unit.id === data?.[0]?.id}
         />
       ))}
     </ul>

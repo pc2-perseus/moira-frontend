@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 
 export default function Error({ onRetry }: { onRetry?: () => void }) {
   return (
@@ -9,7 +9,9 @@ export default function Error({ onRetry }: { onRetry?: () => void }) {
       {onRetry ? (
         <Button onClick={onRetry}>Try again</Button>
       ) : (
-        <Button render={<Link to="/" />}>Go home</Button>
+        <Link className={buttonVariants()} to="/">
+          Go home
+        </Link>
       )}
     </main>
   )

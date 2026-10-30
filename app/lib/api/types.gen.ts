@@ -162,7 +162,7 @@ export type ResearchUnitRead = {
     /**
      * Parent Id
      */
-    parent_id: number;
+    parent_id: number | null;
 };
 
 /**
@@ -180,7 +180,7 @@ export type ResearchUnitRequestModel = {
     /**
      * Parent Id
      */
-    parent_id: number;
+    parent_id?: number | null;
 };
 
 /**
@@ -480,6 +480,41 @@ export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses = {
 
 export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponse = GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses[keyof GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses];
 
+export type DeleteOrgUnitOrgUnitIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query: {
+        /**
+         * Nbs Id
+         */
+        nbs_id: number;
+    };
+    url: '/org-unit/{id}';
+};
+
+export type DeleteOrgUnitOrgUnitIdDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteOrgUnitOrgUnitIdDeleteError = DeleteOrgUnitOrgUnitIdDeleteErrors[keyof DeleteOrgUnitOrgUnitIdDeleteErrors];
+
+export type DeleteOrgUnitOrgUnitIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteOrgUnitOrgUnitIdDeleteResponse = DeleteOrgUnitOrgUnitIdDeleteResponses[keyof DeleteOrgUnitOrgUnitIdDeleteResponses];
+
 export type UpdateOrgUnitOrgUnitIdPutData = {
     body: OrgUnitRequestModel;
     path: {
@@ -574,6 +609,41 @@ export type CreateResearchUnitResearchUnitPostResponses = {
 };
 
 export type CreateResearchUnitResearchUnitPostResponse = CreateResearchUnitResearchUnitPostResponses[keyof CreateResearchUnitResearchUnitPostResponses];
+
+export type DeleteResearchUnitResearchUnitIdDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query: {
+        /**
+         * Nbs Id
+         */
+        nbs_id: number;
+    };
+    url: '/research-unit/{id}';
+};
+
+export type DeleteResearchUnitResearchUnitIdDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteResearchUnitResearchUnitIdDeleteError = DeleteResearchUnitResearchUnitIdDeleteErrors[keyof DeleteResearchUnitResearchUnitIdDeleteErrors];
+
+export type DeleteResearchUnitResearchUnitIdDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteResearchUnitResearchUnitIdDeleteResponse = DeleteResearchUnitResearchUnitIdDeleteResponses[keyof DeleteResearchUnitResearchUnitIdDeleteResponses];
 
 export type UpdateResearchUnitResearchUnitIdPutData = {
     body: ResearchUnitRequestModel;
