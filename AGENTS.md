@@ -92,11 +92,11 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
     if (isSite(unit)) {
       return `site:${unit.id}`
     }
-    if (isOrganization(unit)) {
-      return `organization:${unit.id}`
+    if (isOrganizationUnit(unit)) {
+      return `organization-unit:${unit.id}`
     }
 
-    return `research:${unit.id}`
+    return `research-unit:${unit.id}`
   }
   ```
 

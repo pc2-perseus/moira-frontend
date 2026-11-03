@@ -4,7 +4,7 @@ export default function Home() {
   return (
     <Empty
       title="Select a unit"
-      description="Choose a site, organization, or research unit from the sidebar."
+      description="Choose a site, organization unit, or research unit from the sidebar."
     />
   )
 }

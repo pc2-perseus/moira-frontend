@@ -1,1 +1,4 @@
-export type Node = { type: 'site' | 'organization' | 'research'; id: number }
+export type Node = {
+  type: 'site' | 'organization-unit' | 'research-unit'
+  id: number
+}

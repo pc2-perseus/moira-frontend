@@ -1,15 +1,15 @@
-import type { OrgUnitRead } from '@/lib/api'
+import type { OrgUnitRead as OrganizationUnitRead } from '@/lib/api'
 
 export function getAncestors(
   parentId: number | null,
-  organizations: OrgUnitRead[],
+  organizationUnits: OrganizationUnitRead[],
 ) {
-  const ancestors: OrgUnitRead[] = []
+  const ancestors: OrganizationUnitRead[] = []
   const visited = new Set<number>()
   let id = parentId
   while (id !== null && !visited.has(id)) {
     visited.add(id)
-    const parent = organizations.find((unit) => unit.id === id)
+    const parent = organizationUnits.find((unit) => unit.id === id)
     if (!parent) {
       break
     }

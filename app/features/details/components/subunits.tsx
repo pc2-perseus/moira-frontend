@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import useOrgUnits from '@/hooks/query/useOrgUnits'
+import useOrganizationUnits from '@/hooks/query/useOrganizationUnits'
 import useResearchUnits from '@/hooks/query/useResearchUnits'
 
 export default function Subunits({
@@ -13,24 +13,24 @@ export default function Subunits({
   siteId: number
   parentId: number | null
 }) {
-  const organizations = useOrgUnits(siteId)
-  const research = useResearchUnits(siteId)
-  if (organizations.isPending || research.isPending) {
+  const organizationUnits = useOrganizationUnits(siteId)
+  const researchUnits = useResearchUnits(siteId)
+  if (organizationUnits.isPending || researchUnits.isPending) {
     return (
       <p className="text-muted-foreground flex items-center gap-2 text-sm">
         <Spinner /> Loading subunits
       </p>
     )
   }
-  if (organizations.isError || research.isError) {
+  if (organizationUnits.isError || researchUnits.isError) {
     return (
       <div className="space-y-2">
         <p>Unable to load subunits.</p>
         <Button
           variant="outline"
           onClick={() => {
-            void organizations.refetch()
-            void research.refetch()
+            void organizationUnits.refetch()
+            void researchUnits.refetch()
           }}
         >
           Retry
@@ -39,14 +39,18 @@ export default function Subunits({
     )
   }
   const entries = [
-    ...organizations.data
-      .filter((child) => child.parent_id === parentId)
-      .map((record) => ({ record, to: '/org/' + record.id, icon: Building2 })),
-    ...research.data
+    ...organizationUnits.data
       .filter((child) => child.parent_id === parentId)
       .map((record) => ({
         record,
-        to: '/research/' + record.id,
+        to: '/organization-unit/' + record.id,
+        icon: Building2,
+      })),
+    ...researchUnits.data
+      .filter((child) => child.parent_id === parentId)
+      .map((record) => ({
+        record,
+        to: '/research-unit/' + record.id,
         icon: UsersRound,
       })),
   ].sort(

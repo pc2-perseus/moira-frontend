@@ -1,5 +1,5 @@
 import Breadcrumb from '@/features/details/components/breadcrumb'
-import type { NbsRead, OrgUnitRead } from '@/lib/api'
+import type { NbsRead, OrgUnitRead as OrganizationUnitRead } from '@/lib/api'
 
 export default function Breadcrumbs({
   site,
@@ -7,7 +7,7 @@ export default function Breadcrumbs({
   name,
 }: {
   site: NbsRead
-  ancestors: OrgUnitRead[]
+  ancestors: OrganizationUnitRead[]
   name: string
 }) {
   return (
@@ -18,7 +18,7 @@ export default function Breadcrumbs({
           <Breadcrumb
             key={ancestor.id}
             name={ancestor.name}
-            to={'/org/' + ancestor.id}
+            to={'/organization-unit/' + ancestor.id}
           />
         ))}
         <li>{name}</li>

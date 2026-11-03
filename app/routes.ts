@@ -10,8 +10,8 @@ export default [
   layout('routes/layout.tsx', [
     index('routes/home.tsx'),
     route('site/:id', 'routes/site.tsx'),
-    route('org/:id', 'routes/organization.tsx'),
-    route('research/:id', 'routes/research.tsx'),
+    route('organization-unit/:id', 'routes/organization-unit.tsx'),
+    route('research-unit/:id', 'routes/research-unit.tsx'),
     route('*', 'routes/not-found.tsx'),
   ]),
 ] satisfies RouteConfig

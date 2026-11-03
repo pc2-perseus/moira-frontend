@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
-import type { ContingentRead, OrgUnitRead } from '@/lib/api'
+import type {
+  ContingentRead,
+  OrgUnitRead as OrganizationUnitRead,
+} from '@/lib/api'
 import Editor from '@/features/contingents/components/editor'
 import Timeline from '@/features/contingents/components/timeline'
 import Action from '@/features/contingents/components/timeline/action'
@@ -23,7 +26,7 @@ export default function Phases({
   target: Target
   data: Data
   allocations: ContingentRead[]
-  ancestors: OrgUnitRead[]
+  ancestors: OrganizationUnitRead[]
   now: number
 }) {
   const { phases, fields } = getAllocations(data, allocations, ancestors, now)

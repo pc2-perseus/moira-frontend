@@ -1,5 +1,5 @@
 import type { ContingentRead, NbsContingentRead, ResourceRead } from '@/lib/api'
-import type { OrgUnitRead } from '@/lib/api'
+import type { OrgUnitRead as OrganizationUnitRead } from '@/lib/api'
 
 export type Data = {
   resources: ResourceRead[]
@@ -14,7 +14,7 @@ export type AllocationRow = {
   weight: number
   // Display amount: base units per day for cumulative resources, base units for snapshots.
   value: number
-  missing?: OrgUnitRead[]
+  missing?: OrganizationUnitRead[]
 }
 
 export type AllocationPhase = Pick<

@@ -8,8 +8,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import useCreateOrganization from '@/features/editor/hooks/organization/useCreateStore'
-import useCreateResearch from '@/features/editor/hooks/research/useCreateStore'
+import useCreateOrganizationUnit from '@/features/editor/hooks/organization-unit/useCreateStore'
+import useCreateResearchUnit from '@/features/editor/hooks/research-unit/useCreateStore'
 
 export default function CreateMenu({
   name,
@@ -20,8 +20,8 @@ export default function CreateMenu({
   siteId: number
   parentId?: number | null
 }) {
-  const organization = useCreateOrganization((state) => state.setEditor)
-  const research = useCreateResearch((state) => state.setEditor)
+  const organizationUnit = useCreateOrganizationUnit((state) => state.setEditor)
+  const researchUnit = useCreateResearchUnit((state) => state.setEditor)
   const { setOpenMobile } = useSidebar()
 
   return (
@@ -38,15 +38,15 @@ export default function CreateMenu({
         <DropdownMenuGroup>
           <DropdownMenuItem
             onClick={() => {
-              organization({ siteId, parentId })
+              organizationUnit({ siteId, parentId })
               setOpenMobile(false)
             }}
           >
-            <Building2 /> Org unit
+            <Building2 /> Organization unit
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => {
-              research({ siteId, parentId })
+              researchUnit({ siteId, parentId })
               setOpenMobile(false)
             }}
           >

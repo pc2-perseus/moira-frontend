@@ -4,38 +4,41 @@ import userEvent from '@testing-library/user-event'
 import { QueryClient } from '@tanstack/react-query'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import {
-  createOrgunitOrgUnitPost,
+  createOrgunitOrgUnitPost as createOrganizationUnit,
   createResearchUnitResearchUnitPost,
-  deleteOrgUnitOrgUnitIdDelete,
+  deleteOrgUnitOrgUnitIdDelete as deleteOrganizationUnit,
   deleteResearchUnitResearchUnitIdDelete,
   getNbsGet,
   getNbsNbsIdGet,
-  getOrgUnitOrgUnitIdGet,
+  getOrgUnitOrgUnitIdGet as getOrganizationUnit,
   getResearchUnitResearchUnitIdGet,
   getBetreiberstandorteGet,
   getContingentsContingentGet,
   getNbsContingentsNbsContingentGet,
   getResourcesResourceGet,
-  getOrgUnitsForNbsOfUserOrgUnitGet,
+  getOrgUnitsForNbsOfUserOrgUnitGet as getOrganizationUnits,
   getResearchUnitsForNbsOfUserResearchUnitGet,
   meSecurityMeGet,
-  updateOrgUnitOrgUnitIdPut,
+  updateOrgUnitOrgUnitIdPut as updateOrganizationUnit,
   updateResearchUnitResearchUnitIdPut,
 } from '@/lib/api'
-import type { OrgUnitRead, ResearchUnitRead } from '@/lib/api'
+import type {
+  OrgUnitRead as OrganizationUnitRead,
+  ResearchUnitRead,
+} from '@/lib/api'
 import App from '@/root'
 import Layout from '@/components/layout'
 import Home from '@/routes/home'
 import Site from '@/routes/site'
-import Organization from '@/routes/organization'
-import Research from '@/routes/research'
+import OrganizationUnit from '@/routes/organization-unit'
+import ResearchUnit from '@/routes/research-unit'
 import Login from '@/routes/login'
-import { store as editorStore } from '@/features/editor/store/organization/update'
-import { store as createStore } from '@/features/editor/store/organization/create'
-import { store as deleteStore } from '@/features/editor/store/organization/delete'
-import { store as researchCreateStore } from '@/features/editor/store/research/create'
-import { store as researchUpdateStore } from '@/features/editor/store/research/update'
-import { store as researchDeleteStore } from '@/features/editor/store/research/delete'
+import { store as editorStore } from '@/features/editor/store/organization-unit/update'
+import { store as createStore } from '@/features/editor/store/organization-unit/create'
+import { store as deleteStore } from '@/features/editor/store/organization-unit/delete'
+import { store as researchUnitCreateStore } from '@/features/editor/store/research-unit/create'
+import { store as researchUnitUpdateStore } from '@/features/editor/store/research-unit/update'
+import { store as researchUnitDeleteStore } from '@/features/editor/store/research-unit/delete'
 import { store as collapseStore } from '@/features/tree/store/collapse.ts'
 
 vi.mock('@/lib/api', () => ({
@@ -65,8 +68,8 @@ const otherSite = {
   short_code: 'OTHER',
   id_for_cid: '02',
 }
-let organizations: OrgUnitRead[]
-let research: ResearchUnitRead[]
+let organizationUnits: OrganizationUnitRead[]
+let researchUnits: ResearchUnitRead[]
 
 function renderApp(initialEntry = '/') {
   const router = createMemoryRouter(
@@ -80,8 +83,8 @@ function renderApp(initialEntry = '/') {
             children: [
               { index: true, element: <Home /> },
               { path: 'site/:id', element: <Site /> },
-              { path: 'org/:id', element: <Organization /> },
-              { path: 'research/:id', element: <Research /> },
+              { path: 'organization-unit/:id', element: <OrganizationUnit /> },
+              { path: 'research-unit/:id', element: <ResearchUnit /> },
             ],
           },
           { path: 'login', element: <Login /> },
@@ -101,7 +104,7 @@ async function choose(name: string) {
   await screen.findByRole('heading', { name })
 }
 
-async function add(parent = site.name, kind = 'Org unit') {
+async function add(parent = site.name, kind = 'Organization unit') {
   await userEvent.click(
     await screen.findByRole('button', { name: `Add unit to ${parent}` }),
   )
@@ -135,7 +138,7 @@ beforeEach(() => {
     dispatchEvent: vi.fn(),
   }))
   vi.stubEnv('VITE_API_URL', 'https://api.moira.test')
-  organizations = [
+  organizationUnits = [
     {
       id: 10,
       name: 'Institute',
@@ -152,7 +155,7 @@ beforeEach(() => {
       parent_id: null,
     },
   ]
-  research = [
+  researchUnits = [
     {
       id: 100,
       name: 'Nested research',
@@ -188,11 +191,13 @@ beforeEach(() => {
         },
       }) as never,
   )
-  vi.mocked(getOrgUnitOrgUnitIdGet).mockImplementation(
+  vi.mocked(getOrganizationUnit).mockImplementation(
     async (options) =>
       ({
         data: {
-          'org-unit': organizations.find((unit) => unit.id === options.path.id),
+          'org-unit': organizationUnits.find(
+            (unit) => unit.id === options.path.id,
+          ),
         },
       }) as never,
   )
@@ -200,7 +205,9 @@ beforeEach(() => {
     async (options) =>
       ({
         data: {
-          'research-unit': research.find((unit) => unit.id === options.path.id),
+          'research-unit': researchUnits.find(
+            (unit) => unit.id === options.path.id,
+          ),
         },
       }) as never,
   )
@@ -216,11 +223,11 @@ beforeEach(() => {
   vi.mocked(getResourcesResourceGet).mockResolvedValue({
     data: { resources: [] },
   } as never)
-  vi.mocked(getOrgUnitsForNbsOfUserOrgUnitGet).mockImplementation(
+  vi.mocked(getOrganizationUnits).mockImplementation(
     async (options) =>
       ({
         data: {
-          'org-units': organizations.filter(
+          'org-units': organizationUnits.filter(
             (unit) => unit.nbs_id === options.query.nbs_id,
           ),
         },
@@ -230,20 +237,20 @@ beforeEach(() => {
     async (options) =>
       ({
         data: {
-          'research-units': research.filter(
+          'research-units': researchUnits.filter(
             (unit) => unit.nbs_id === options.query.nbs_id,
           ),
         },
       }) as never,
   )
-  vi.mocked(createOrgunitOrgUnitPost).mockImplementation(async (options) => {
+  vi.mocked(createOrganizationUnit).mockImplementation(async (options) => {
     const unit = {
       ...options.body,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,
     }
-    organizations.push(unit)
+    organizationUnits.push(unit)
 
     return { data: { 'org-unit': unit } } as never
   })
@@ -255,17 +262,17 @@ beforeEach(() => {
         id: 90,
         nbs_id: options.query.nbs_id,
       }
-      research.push(unit)
+      researchUnits.push(unit)
 
       return { data: { 'research-unit': unit } } as never
     },
   )
-  vi.mocked(updateOrgUnitOrgUnitIdPut).mockImplementation(async (options) => {
+  vi.mocked(updateOrganizationUnit).mockImplementation(async (options) => {
     const unit = {
-      ...organizations.find((unit) => unit.id === options.path.id)!,
+      ...organizationUnits.find((unit) => unit.id === options.path.id)!,
       ...options.body,
     }
-    organizations = organizations.map((entry) =>
+    organizationUnits = organizationUnits.map((entry) =>
       entry.id === unit.id ? unit : entry,
     )
 
@@ -274,28 +281,32 @@ beforeEach(() => {
   vi.mocked(updateResearchUnitResearchUnitIdPut).mockImplementation(
     async (options) => {
       const unit = {
-        ...research.find((unit) => unit.id === options.path.id)!,
+        ...researchUnits.find((unit) => unit.id === options.path.id)!,
         ...options.body,
       }
-      research = research.map((entry) => (entry.id === unit.id ? unit : entry))
+      researchUnits = researchUnits.map((entry) =>
+        entry.id === unit.id ? unit : entry,
+      )
 
       return { data: { 'research-unit': unit } } as never
     },
   )
-  vi.mocked(deleteOrgUnitOrgUnitIdDelete).mockImplementation(
-    async (options) => {
-      const removed = options.path.id === 10 ? [10, 11] : [options.path.id]
-      organizations = organizations.filter((unit) => !removed.includes(unit.id))
-      research = research.filter(
-        (unit) => unit.parent_id === null || !removed.includes(unit.parent_id),
-      )
+  vi.mocked(deleteOrganizationUnit).mockImplementation(async (options) => {
+    const removed = options.path.id === 10 ? [10, 11] : [options.path.id]
+    organizationUnits = organizationUnits.filter(
+      (unit) => !removed.includes(unit.id),
+    )
+    researchUnits = researchUnits.filter(
+      (unit) => unit.parent_id === null || !removed.includes(unit.parent_id),
+    )
 
-      return { data: undefined } as never
-    },
-  )
+    return { data: undefined } as never
+  })
   vi.mocked(deleteResearchUnitResearchUnitIdDelete).mockImplementation(
     async (options) => {
-      research = research.filter((unit) => unit.id !== options.path.id)
+      researchUnits = researchUnits.filter(
+        (unit) => unit.id !== options.path.id,
+      )
 
       return { data: undefined } as never
     },
@@ -308,7 +319,7 @@ afterEach(() => {
 })
 
 it.each([
-  { parent: 'Department', parentId: 11, kind: 'Org unit' },
+  { parent: 'Department', parentId: 11, kind: 'Organization unit' },
   { parent: otherSite.name, parentId: null, kind: 'Research unit' },
 ])(
   'creates a $kind under $parent, reveals it, and selects the refreshed record',
@@ -317,7 +328,7 @@ it.each([
     await screen.findByRole('link', { name: 'Nested research' })
     const dialog = await add(parent, kind)
     if (parent === 'Department') {
-      act(() => collapseStore.getState().toggle('organization:10'))
+      act(() => collapseStore.getState().toggle('organization-unit:10'))
     }
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
@@ -336,8 +347,8 @@ it.each([
       }),
     ).toBeInTheDocument()
     const request =
-      kind === 'Org unit'
-        ? createOrgunitOrgUnitPost
+      kind === 'Organization unit'
+        ? createOrganizationUnit
         : createResearchUnitResearchUnitPost
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: parent === otherSite.name ? 2 : 1 },
@@ -350,23 +361,37 @@ it.each([
       ).not.toBeInTheDocument()
     }
     expect(router.state.location.pathname).toBe(
-      kind === 'Org unit' ? '/org/90' : '/research/90',
+      kind === 'Organization unit'
+        ? '/organization-unit/90'
+        : '/research-unit/90',
     )
   },
 )
 
 it.each([
-  { name: 'Department', id: 11, kind: 'org', parentId: 10 },
-  { name: 'Root research', id: 1, kind: 'research', parentId: null },
+  {
+    name: 'Department',
+    id: 11,
+    kind: 'organization-unit',
+    title: 'Edit organization unit',
+    parentId: 10,
+  },
+  {
+    name: 'Root research',
+    id: 1,
+    kind: 'research-unit',
+    title: 'Edit research unit',
+    parentId: null,
+  },
 ])(
   'edits $name without changing its type or parent',
-  async ({ name, id, kind, parentId }) => {
+  async ({ name, id, kind, title, parentId }) => {
     const { router } = renderApp('/' + kind + '/' + id)
     await screen.findByRole('heading', { name })
     expect(router.state.location.pathname).toBe('/' + kind + '/' + id)
     await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
     const dialog = await screen.findByRole('dialog', {
-      name: `Edit ${kind} unit`,
+      name: title,
     })
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
@@ -375,8 +400,8 @@ it.each([
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await screen.findByRole('heading', { name: 'Renamed' })
     const request =
-      kind === 'org'
-        ? updateOrgUnitOrgUnitIdPut
+      kind === 'organization-unit'
+        ? updateOrganizationUnit
         : updateResearchUnitResearchUnitIdPut
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: 1 },
@@ -388,8 +413,13 @@ it.each([
 )
 
 it.each([
-  { name: 'Institute', id: 10, kind: 'org', parent: site.name },
-  { name: 'Nested research', id: 100, kind: 'research', parent: 'Department' },
+  { name: 'Institute', id: 10, kind: 'organization-unit', parent: site.name },
+  {
+    name: 'Nested research',
+    id: 100,
+    kind: 'research-unit',
+    parent: 'Department',
+  },
 ])(
   'confirms deletion of $name and selects its surviving parent',
   async ({ name, id, kind, parent }) => {
@@ -403,8 +433,8 @@ it.each([
       within(dialog).getByRole('button', { name: 'Cancel' }),
     )
     const request =
-      kind === 'org'
-        ? deleteOrgUnitOrgUnitIdDelete
+      kind === 'organization-unit'
+        ? deleteOrganizationUnit
         : deleteResearchUnitResearchUnitIdDelete
     expect(request).not.toHaveBeenCalled()
     await userEvent.click(screen.getByRole('button', { name: 'Delete' }))
@@ -419,7 +449,7 @@ it.each([
       throwOnError: true,
     })
     expect(screen.queryByRole('link', { name })).not.toBeInTheDocument()
-    if (kind === 'org') {
+    if (kind === 'organization-unit') {
       expect(
         screen.queryByRole('link', { name: 'Nested research' }),
       ).not.toBeInTheDocument()
@@ -438,7 +468,7 @@ it.each([
 )
 
 it('preserves entered values and allows retry after a server validation error', async () => {
-  vi.mocked(createOrgunitOrgUnitPost).mockRejectedValueOnce(
+  vi.mocked(createOrganizationUnit).mockRejectedValueOnce(
     Object.assign(new Error('Invalid'), {
       isAxiosError: true,
       response: { status: 422, data: { detail: 'Name rejected' } },
@@ -454,11 +484,11 @@ it('preserves entered values and allows retry after a server validation error', 
   expect(within(dialog).getByLabelText('Name')).toHaveValue('New unit')
   await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
   await screen.findByRole('heading', { name: 'New unit' })
-  expect(createOrgunitOrgUnitPost).toHaveBeenCalledTimes(2)
+  expect(createOrganizationUnit).toHaveBeenCalledTimes(2)
 })
 
 it('redirects an expired mutation session to login', async () => {
-  vi.mocked(createOrgunitOrgUnitPost).mockRejectedValueOnce(
+  vi.mocked(createOrganizationUnit).mockRejectedValueOnce(
     Object.assign(new Error('Unauthorized'), {
       isAxiosError: true,
       response: { status: 401 },
@@ -473,31 +503,29 @@ it('redirects an expired mutation session to login', async () => {
   expect(createStore.getState().editor).toBeNull()
   expect(deleteStore.getState().editor).toBeNull()
   expect(editorStore.getState().editor).toBeNull()
-  expect(researchCreateStore.getState().editor).toBeNull()
-  expect(researchUpdateStore.getState().editor).toBeNull()
-  expect(researchDeleteStore.getState().editor).toBeNull()
+  expect(researchUnitCreateStore.getState().editor).toBeNull()
+  expect(researchUnitUpdateStore.getState().editor).toBeNull()
+  expect(researchUnitDeleteStore.getState().editor).toBeNull()
   expect(collapseStore.getState().collapsed.size).toBe(0)
 })
 
 it('ignores a completed mutation after unmount without changing the new page', async () => {
   let finish!: () => void
   const invalidate = vi.spyOn(QueryClient.prototype, 'invalidateQueries')
-  vi.mocked(createOrgunitOrgUnitPost).mockImplementationOnce(
-    async (options) => {
-      await new Promise<void>((resolve) => {
-        finish = resolve
-      })
-      const unit = {
-        ...options.body,
-        parent_id: options.body.parent_id ?? null,
-        id: 90,
-        nbs_id: options.query.nbs_id,
-      }
-      organizations.push(unit)
+  vi.mocked(createOrganizationUnit).mockImplementationOnce(async (options) => {
+    await new Promise<void>((resolve) => {
+      finish = resolve
+    })
+    const unit = {
+      ...options.body,
+      parent_id: options.body.parent_id ?? null,
+      id: 90,
+      nbs_id: options.query.nbs_id,
+    }
+    organizationUnits.push(unit)
 
-      return { data: { 'org-unit': unit } } as never
-    },
-  )
+    return { data: { 'org-unit': unit } } as never
+  })
 
   const { unmount } = renderApp()
   const oldDialog = await add()

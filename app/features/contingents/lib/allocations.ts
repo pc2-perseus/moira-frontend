@@ -6,12 +6,15 @@ import type {
   Data,
 } from '@/features/contingents/types/contingents'
 import { getEntries } from '@/features/contingents/lib/entries'
-import type { ContingentRead, OrgUnitRead } from '@/lib/api'
+import type {
+  ContingentRead,
+  OrgUnitRead as OrganizationUnitRead,
+} from '@/lib/api'
 
 export function getAllocations(
   data: Data,
   selected: ContingentRead[],
-  ancestors: OrgUnitRead[],
+  ancestors: OrganizationUnitRead[],
   now: number,
 ) {
   const phases: AllocationPhase[] = []

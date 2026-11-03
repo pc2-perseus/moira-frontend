@@ -1,11 +1,11 @@
-import Organization from '@/features/editor/components/organization'
-import Research from '@/features/editor/components/research'
+import OrganizationUnit from '@/features/editor/components/organization-unit'
+import ResearchUnit from '@/features/editor/components/research-unit'
 
 export default function Dialogs() {
   return (
     <>
-      <Organization />
-      <Research />
+      <OrganizationUnit />
+      <ResearchUnit />
     </>
   )
 }
