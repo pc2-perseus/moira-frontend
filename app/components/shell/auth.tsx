@@ -3,10 +3,10 @@ import { Navigate, Outlet, useLocation, useNavigate } from 'react-router'
 import Error from '@/components/shell/error'
 import Loading from '@/components/shell/loading'
 import { RETURN_PATH_KEY, safeReturnPath } from '@/features/login/lib/redirect'
-import useCurrentUser from '@/hooks/useCurrentUser'
+import useMe from '@/hooks/query/useMe.ts'
 
 export default function Auth() {
-  const { data: user, isPending, error, refetch } = useCurrentUser()
+  const { data: user, isPending, error, refetch } = useMe()
   const location = useLocation()
   const navigate = useNavigate()
 

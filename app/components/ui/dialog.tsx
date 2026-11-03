@@ -3,9 +3,12 @@ import { Dialog as Primitive } from '@base-ui/react/dialog'
 
 type Props = {
   title: string
-  description: string
+  description?: string
   pending: boolean
+
+  isOpen: boolean
   onClose: () => void
+
   children: ReactNode
 }
 
@@ -13,14 +16,19 @@ export default function Dialog({
   title,
   description,
   pending,
+
+  isOpen,
   onClose,
+
   children,
 }: Props) {
   return (
     <Primitive.Root
-      open
+      open={isOpen}
       onOpenChange={(open) => {
-        if (!open && !pending) onClose()
+        if (!open && !pending) {
+          onClose()
+        }
       }}
     >
       <Primitive.Portal>
@@ -30,9 +38,11 @@ export default function Dialog({
             <Primitive.Title className="text-lg font-semibold">
               {title}
             </Primitive.Title>
-            <Primitive.Description className="text-muted-foreground text-sm">
-              {description}
-            </Primitive.Description>
+            {description && (
+              <Primitive.Description className="text-muted-foreground text-sm">
+                {description}
+              </Primitive.Description>
+            )}
           </div>
           {children}
         </Primitive.Popup>

@@ -233,6 +233,13 @@ export type NbsRead = {
 };
 
 /**
+ * NBSResponse
+ */
+export type NbsResponse = {
+    nbs: NbsRead;
+};
+
+/**
  * OrgUnitRead
  */
 export type OrgUnitRead = {
@@ -589,6 +596,36 @@ export type GetNbsGetResponses = {
 
 export type GetNbsGetResponse = GetNbsGetResponses[keyof GetNbsGetResponses];
 
+export type GetNbsNbsIdGetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/nbs/{id}';
+};
+
+export type GetNbsNbsIdGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetNbsNbsIdGetError = GetNbsNbsIdGetErrors[keyof GetNbsNbsIdGetErrors];
+
+export type GetNbsNbsIdGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: NbsResponse;
+};
+
+export type GetNbsNbsIdGetResponse = GetNbsNbsIdGetResponses[keyof GetNbsNbsIdGetResponses];
+
 export type GetBetreiberstandorteGetData = {
     body?: never;
     path?: never;
@@ -679,41 +716,6 @@ export type CreateOrgunitOrgUnitPostResponses = {
 
 export type CreateOrgunitOrgUnitPostResponse = CreateOrgunitOrgUnitPostResponses[keyof CreateOrgunitOrgUnitPostResponses];
 
-export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData = {
-    body?: never;
-    path: {
-        /**
-         * Id
-         */
-        id: number;
-    };
-    query: {
-        /**
-         * Nbs Id
-         */
-        nbs_id: number;
-    };
-    url: '/org-unit/{id}/research-units';
-};
-
-export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors = {
-    /**
-     * Validation Error
-     */
-    422: HttpValidationError;
-};
-
-export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetError = GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors[keyof GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors];
-
-export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses = {
-    /**
-     * Successful Response
-     */
-    200: ResearchUnitsResponse;
-};
-
-export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponse = GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses[keyof GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses];
-
 export type DeleteOrgUnitOrgUnitIdDeleteData = {
     body?: never;
     path: {
@@ -749,6 +751,36 @@ export type DeleteOrgUnitOrgUnitIdDeleteResponses = {
 
 export type DeleteOrgUnitOrgUnitIdDeleteResponse = DeleteOrgUnitOrgUnitIdDeleteResponses[keyof DeleteOrgUnitOrgUnitIdDeleteResponses];
 
+export type GetOrgUnitOrgUnitIdGetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/org-unit/{id}';
+};
+
+export type GetOrgUnitOrgUnitIdGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetOrgUnitOrgUnitIdGetError = GetOrgUnitOrgUnitIdGetErrors[keyof GetOrgUnitOrgUnitIdGetErrors];
+
+export type GetOrgUnitOrgUnitIdGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: OrgUnitResponse;
+};
+
+export type GetOrgUnitOrgUnitIdGetResponse = GetOrgUnitOrgUnitIdGetResponses[keyof GetOrgUnitOrgUnitIdGetResponses];
+
 export type UpdateOrgUnitOrgUnitIdPutData = {
     body: OrgUnitRequestModel;
     path: {
@@ -783,6 +815,41 @@ export type UpdateOrgUnitOrgUnitIdPutResponses = {
 };
 
 export type UpdateOrgUnitOrgUnitIdPutResponse = UpdateOrgUnitOrgUnitIdPutResponses[keyof UpdateOrgUnitOrgUnitIdPutResponses];
+
+export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query: {
+        /**
+         * Nbs Id
+         */
+        nbs_id: number;
+    };
+    url: '/org-unit/{id}/research-units';
+};
+
+export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetError = GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors[keyof GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors];
+
+export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResearchUnitsResponse;
+};
+
+export type GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponse = GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses[keyof GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses];
 
 export type GetResearchUnitsForNbsOfUserResearchUnitGetData = {
     body?: never;
@@ -878,6 +945,36 @@ export type DeleteResearchUnitResearchUnitIdDeleteResponses = {
 };
 
 export type DeleteResearchUnitResearchUnitIdDeleteResponse = DeleteResearchUnitResearchUnitIdDeleteResponses[keyof DeleteResearchUnitResearchUnitIdDeleteResponses];
+
+export type GetResearchUnitResearchUnitIdGetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/research-unit/{id}';
+};
+
+export type GetResearchUnitResearchUnitIdGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetResearchUnitResearchUnitIdGetError = GetResearchUnitResearchUnitIdGetErrors[keyof GetResearchUnitResearchUnitIdGetErrors];
+
+export type GetResearchUnitResearchUnitIdGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResearchUnitResponse;
+};
+
+export type GetResearchUnitResearchUnitIdGetResponse = GetResearchUnitResearchUnitIdGetResponses[keyof GetResearchUnitResearchUnitIdGetResponses];
 
 export type UpdateResearchUnitResearchUnitIdPutData = {
     body: ResearchUnitRequestModel;
@@ -1153,6 +1250,48 @@ export type UpdateNbsContingentNbsContingentIdPutResponses = {
 };
 
 export type UpdateNbsContingentNbsContingentIdPutResponse = UpdateNbsContingentNbsContingentIdPutResponses[keyof UpdateNbsContingentNbsContingentIdPutResponses];
+
+export type DeleteContingentContingentDeleteData = {
+    body?: never;
+    path?: never;
+    query: {
+        /**
+         * Nbs Id
+         */
+        nbs_id: number;
+        /**
+         * Nbs Contingent Id
+         */
+        nbs_contingent_id: number;
+        /**
+         * Org Unit Id
+         */
+        org_unit_id?: number | null;
+        /**
+         * Research Unit Id
+         */
+        research_unit_id?: number | null;
+    };
+    url: '/contingent';
+};
+
+export type DeleteContingentContingentDeleteErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type DeleteContingentContingentDeleteError = DeleteContingentContingentDeleteErrors[keyof DeleteContingentContingentDeleteErrors];
+
+export type DeleteContingentContingentDeleteResponses = {
+    /**
+     * Successful Response
+     */
+    204: void;
+};
+
+export type DeleteContingentContingentDeleteResponse = DeleteContingentContingentDeleteResponses[keyof DeleteContingentContingentDeleteResponses];
 
 export type GetContingentsContingentGetData = {
     body?: never;

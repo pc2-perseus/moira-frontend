@@ -1,0 +1,39 @@
+import type { ContingentRead, NbsContingentRead, ResourceRead } from '@/lib/api'
+import type { OrgUnitRead } from '@/lib/api'
+
+export type Data = {
+  resources: ResourceRead[]
+  budgets: NbsContingentRead[]
+  phases: ContingentRead[]
+}
+
+export type AllocationRow = {
+  budget: NbsContingentRead
+  resource: ResourceRead
+  duplicate: boolean
+  weight: number
+  // Display amount: base units per day for cumulative resources, base units for snapshots.
+  value: number
+  missing?: OrgUnitRead[]
+}
+
+export type AllocationPhase = Pick<
+  ContingentRead,
+  'start_date' | 'end_date'
+> & {
+  rows: AllocationRow[]
+}
+
+export type AllocationField = Pick<
+  AllocationRow,
+  'budget' | 'resource' | 'duplicate' | 'weight'
+> & { start_date: string | null }
+
+export type Change = {
+  field: AllocationField
+  share: number
+}
+
+export type Target =
+  | { org_unit_id: number; research_unit_id?: never }
+  | { research_unit_id: number; org_unit_id?: never }

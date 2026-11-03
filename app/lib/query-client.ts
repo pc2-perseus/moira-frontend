@@ -4,7 +4,7 @@ import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
 export function createQueryClient() {
   function onError(error: unknown) {
     if (axios.isAxiosError(error) && error.response?.status === 401) {
-      queryClient.setQueryData(['current-user'], null)
+      queryClient.setQueryData(['me'], null)
     }
   }
   const queryClient = new QueryClient({

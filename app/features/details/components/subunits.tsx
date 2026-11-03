@@ -1,0 +1,93 @@
+import { Building2, ChevronRight, UsersRound } from 'lucide-react'
+import { Link } from 'react-router'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
+import useOrgUnits from '@/hooks/query/useOrgUnits'
+import useResearchUnits from '@/hooks/query/useResearchUnits'
+
+export default function Subunits({
+  siteId,
+  parentId,
+}: {
+  siteId: number
+  parentId: number | null
+}) {
+  const organizations = useOrgUnits(siteId)
+  const research = useResearchUnits(siteId)
+  if (organizations.isPending || research.isPending) {
+    return (
+      <p className="text-muted-foreground flex items-center gap-2 text-sm">
+        <Spinner /> Loading subunits
+      </p>
+    )
+  }
+  if (organizations.isError || research.isError) {
+    return (
+      <div className="space-y-2">
+        <p>Unable to load subunits.</p>
+        <Button
+          variant="outline"
+          onClick={() => {
+            void organizations.refetch()
+            void research.refetch()
+          }}
+        >
+          Retry
+        </Button>
+      </div>
+    )
+  }
+  const entries = [
+    ...organizations.data
+      .filter((child) => child.parent_id === parentId)
+      .map((record) => ({ record, to: '/org/' + record.id, icon: Building2 })),
+    ...research.data
+      .filter((child) => child.parent_id === parentId)
+      .map((record) => ({
+        record,
+        to: '/research/' + record.id,
+        icon: UsersRound,
+      })),
+  ].sort(
+    (a, b) =>
+      a.record.name.localeCompare(b.record.name) || a.record.id - b.record.id,
+  )
+
+  return (
+    <section className="space-y-4">
+      <div className="flex items-center gap-2">
+        <h2 className="text-sm font-semibold">Subunits</h2>
+        <Badge variant="outline" className="bg-secondary border-0">
+          {entries.length}
+        </Badge>
+      </div>
+      {entries.length ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {entries.map((child) => (
+            <Link
+              key={child.to}
+              to={child.to}
+              className="bg-card hover:bg-accent focus-visible:ring-ring flex items-center gap-3 rounded-xl border p-4 text-left outline-none focus-visible:ring-2"
+            >
+              <child.icon className="text-muted-foreground size-4 shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium">
+                  {child.record.name}
+                </span>
+                <span className="text-muted-foreground mt-1 block text-xs">
+                  {child.record.short_code}
+                </span>
+              </span>
+              <ChevronRight className="text-muted-foreground size-4" />
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p className="text-muted-foreground rounded-xl border border-dashed p-6 text-sm">
+          No subunits have been added yet.
+        </p>
+      )}
+    </section>
+  )
+}

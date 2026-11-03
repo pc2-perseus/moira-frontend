@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateContingentContingentPostData, CreateContingentContingentPostErrors, CreateContingentContingentPostResponses, CreateNbsContingentNbsContingentPostData, CreateNbsContingentNbsContingentPostErrors, CreateNbsContingentNbsContingentPostResponses, CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, CreateResourceResourcePostData, CreateResourceResourcePostErrors, CreateResourceResourcePostResponses, DeleteOrgUnitOrgUnitIdDeleteData, DeleteOrgUnitOrgUnitIdDeleteErrors, DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteData, DeleteResearchUnitResearchUnitIdDeleteErrors, DeleteResearchUnitResearchUnitIdDeleteResponses, GetBetreiberstandorteGetData, GetBetreiberstandorteGetErrors, GetBetreiberstandorteGetResponses, GetContingentContingentIdGetData, GetContingentContingentIdGetErrors, GetContingentContingentIdGetResponses, GetContingentsContingentGetData, GetContingentsContingentGetErrors, GetContingentsContingentGetResponses, GetNbsContingentNbsContingentIdGetData, GetNbsContingentNbsContingentIdGetErrors, GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentsNbsContingentGetData, GetNbsContingentsNbsContingentGetErrors, GetNbsContingentsNbsContingentGetResponses, GetNbsGetData, GetNbsGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResourceResourceIdGetData, GetResourceResourceIdGetErrors, GetResourceResourceIdGetResponses, GetResourcesResourceGetData, GetResourcesResourceGetErrors, GetResourcesResourceGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, UpdateNbsContingentNbsContingentIdPutData, UpdateNbsContingentNbsContingentIdPutErrors, UpdateNbsContingentNbsContingentIdPutResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses, UpdateResourceResourceIdPutData, UpdateResourceResourceIdPutErrors, UpdateResourceResourceIdPutResponses } from './types.gen';
+import type { CreateContingentContingentPostData, CreateContingentContingentPostErrors, CreateContingentContingentPostResponses, CreateNbsContingentNbsContingentPostData, CreateNbsContingentNbsContingentPostErrors, CreateNbsContingentNbsContingentPostResponses, CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, CreateResourceResourcePostData, CreateResourceResourcePostErrors, CreateResourceResourcePostResponses, DeleteContingentContingentDeleteData, DeleteContingentContingentDeleteErrors, DeleteContingentContingentDeleteResponses, DeleteOrgUnitOrgUnitIdDeleteData, DeleteOrgUnitOrgUnitIdDeleteErrors, DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteData, DeleteResearchUnitResearchUnitIdDeleteErrors, DeleteResearchUnitResearchUnitIdDeleteResponses, GetBetreiberstandorteGetData, GetBetreiberstandorteGetErrors, GetBetreiberstandorteGetResponses, GetContingentContingentIdGetData, GetContingentContingentIdGetErrors, GetContingentContingentIdGetResponses, GetContingentsContingentGetData, GetContingentsContingentGetErrors, GetContingentsContingentGetResponses, GetNbsContingentNbsContingentIdGetData, GetNbsContingentNbsContingentIdGetErrors, GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentsNbsContingentGetData, GetNbsContingentsNbsContingentGetErrors, GetNbsContingentsNbsContingentGetResponses, GetNbsGetData, GetNbsGetResponses, GetNbsNbsIdGetData, GetNbsNbsIdGetErrors, GetNbsNbsIdGetResponses, GetOrgUnitOrgUnitIdGetData, GetOrgUnitOrgUnitIdGetErrors, GetOrgUnitOrgUnitIdGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitResearchUnitIdGetData, GetResearchUnitResearchUnitIdGetErrors, GetResearchUnitResearchUnitIdGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResourceResourceIdGetData, GetResourceResourceIdGetErrors, GetResourceResourceIdGetResponses, GetResourcesResourceGetData, GetResourcesResourceGetErrors, GetResourcesResourceGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, UpdateNbsContingentNbsContingentIdPutData, UpdateNbsContingentNbsContingentIdPutErrors, UpdateNbsContingentNbsContingentIdPutResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses, UpdateResourceResourceIdPutData, UpdateResourceResourceIdPutErrors, UpdateResourceResourceIdPutResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -57,6 +57,15 @@ export const getNbsGet = <ThrowOnError extends boolean = false>(options?: Option
 });
 
 /**
+ * Get Nbs
+ */
+export const getNbsNbsIdGet = <ThrowOnError extends boolean = false>(options: Options<GetNbsNbsIdGetData, ThrowOnError>): RequestResult<GetNbsNbsIdGetResponses, GetNbsNbsIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetNbsNbsIdGetResponses, GetNbsNbsIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs/{id}',
+    ...options
+});
+
+/**
  * Get
  */
 export const getBetreiberstandorteGet = <ThrowOnError extends boolean = false>(options: Options<GetBetreiberstandorteGetData, ThrowOnError>): RequestResult<GetBetreiberstandorteGetResponses, GetBetreiberstandorteGetErrors, ThrowOnError> => (options.client ?? client).get<GetBetreiberstandorteGetResponses, GetBetreiberstandorteGetErrors, ThrowOnError>({
@@ -88,18 +97,18 @@ export const createOrgunitOrgUnitPost = <ThrowOnError extends boolean = false>(o
 });
 
 /**
- * Get Research Units For Org Unit
- */
-export const getResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, ThrowOnError>): RequestResult<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/org-unit/{id}/research-units',
-    ...options
-});
-
-/**
  * Delete Org Unit
  */
 export const deleteOrgUnitOrgUnitIdDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteOrgUnitOrgUnitIdDeleteData, ThrowOnError>): RequestResult<DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteOrgUnitOrgUnitIdDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteOrgUnitOrgUnitIdDeleteErrors, ThrowOnError>({ url: '/org-unit/{id}', ...options });
+
+/**
+ * Get Org Unit
+ */
+export const getOrgUnitOrgUnitIdGet = <ThrowOnError extends boolean = false>(options: Options<GetOrgUnitOrgUnitIdGetData, ThrowOnError>): RequestResult<GetOrgUnitOrgUnitIdGetResponses, GetOrgUnitOrgUnitIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetOrgUnitOrgUnitIdGetResponses, GetOrgUnitOrgUnitIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/org-unit/{id}',
+    ...options
+});
 
 /**
  * Update Org Unit
@@ -112,6 +121,15 @@ export const updateOrgUnitOrgUnitIdPut = <ThrowOnError extends boolean = false>(
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * Get Research Units For Org Unit
+ */
+export const getResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, ThrowOnError>): RequestResult<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/org-unit/{id}/research-units',
+    ...options
 });
 
 /**
@@ -140,6 +158,15 @@ export const createResearchUnitResearchUnitPost = <ThrowOnError extends boolean 
  * Delete Research Unit
  */
 export const deleteResearchUnitResearchUnitIdDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteResearchUnitResearchUnitIdDeleteData, ThrowOnError>): RequestResult<DeleteResearchUnitResearchUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteResearchUnitResearchUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteErrors, ThrowOnError>({ url: '/research-unit/{id}', ...options });
+
+/**
+ * Get Research Unit
+ */
+export const getResearchUnitResearchUnitIdGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitResearchUnitIdGetData, ThrowOnError>): RequestResult<GetResearchUnitResearchUnitIdGetResponses, GetResearchUnitResearchUnitIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitResearchUnitIdGetResponses, GetResearchUnitResearchUnitIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/research-unit/{id}',
+    ...options
+});
 
 /**
  * Update Research Unit
@@ -241,6 +268,11 @@ export const updateNbsContingentNbsContingentIdPut = <ThrowOnError extends boole
         ...options.headers
     }
 });
+
+/**
+ * Delete Contingent
+ */
+export const deleteContingentContingentDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteContingentContingentDeleteData, ThrowOnError>): RequestResult<DeleteContingentContingentDeleteResponses, DeleteContingentContingentDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteContingentContingentDeleteResponses, DeleteContingentContingentDeleteErrors, ThrowOnError>({ url: '/contingent', ...options });
 
 /**
  * Get Contingents

@@ -29,11 +29,13 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
 - `app/components/ui/`: shared UI primitives, including buttons, inputs, cards, sheets, sidebars, and tooltips.
   `components.json` records their conventions.
 - `app/components/`: shared UI components
-- `app/features/`: feature specific code, components and hooks, for example login or workspace. Each feature should have
-  an `index.tsx` which can be used by the corresponding route. A feature should replicate the root structure, for
-  example a component should be under `components/` and a hook under `hooks/`. Keep store definitions, actions, and
-  getters in the feature's `store/` directory, React hooks in `hooks/`, and shared feature types in `types/`.
-- `app/hooks/`: shared hooks, including current-user queries and login state.
+- `app/features/`: organize features by responsibility. Keep each feature's components, hooks, stores, schemas, and
+  types together in matching subdirectories. Feature entry components can live in `components/index.tsx`; page
+  composition can live at the feature root. Keep store definitions, actions, and getters in `store/`, and React hooks
+  in `hooks/`.
+- `app/hooks/`: shared hooks. Group server queries under `query/` and mutations under `mutation/`.
+- `app/types/`: application types shared across features. Promote code from feature directories to shared directories
+  when it is used across features.
 - `app/lib/query-client.ts`: shared TanStack Query defaults and generated API client configuration.
 - `app/lib/api/`: generated API client, SDK functions, and request/response types.
 - `app/app.css`: Tailwind imports, theme tokens, and global base styles.
@@ -43,6 +45,7 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
 ## Implementation conventions
 
 - Use functional React components and TypeScript. Keep strict typing, including `noUncheckedIndexedAccess`, enabled.
+- Keep page-level components focused on composing features with clear responsibilities.
 - Avoid putting multiple components into a single `.tsx` file
 - If a component requires multiple subcomponents, split it into subfolders. For example, `list/index.tsx` and
   `list/item.tsx`
@@ -53,9 +56,13 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
   `text-muted-foreground`. Use `cn()` for conditional or overridable class names.
 - Put shared server data access in hooks using TanStack Query. Reuse the query client from the root provider, use stable
   query keys, and invalidate affected queries after mutations. Keep loading, empty, and error states explicit.
+- Prefer focused query and mutation hooks with one clear responsibility. Separate mutations by resource and operation
+  when a combined hook would branch across unrelated behaviors.
 - Use TanStack Query for server data, small Zustand stores for shared UI state, and local React state for temporary
-  form values. Prefer multiple smaller stores over one big store. Derive values instead of storing duplicate state;
-  use store getters for state-dependent derivations where appropriate.
+  form values. Use separate stores for independent UI concerns. Expose focused state and action hooks; a
+  `[value, action]`
+  tuple is appropriate for a simple control. Derive values instead of storing duplicate state; use store getters for
+  state-dependent derivations where appropriate.
 - Follow `.prettierrc.json`: single quotes, no semicolons, and the Tailwind class-ordering plugin. Keep changes scoped
   to the requested behavior.
 - Keep component names simple where possible. Avoid unnecessary prefixes and suffixes. Example: instead of
@@ -66,12 +73,16 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
 - Extract helpers and hooks when they have a clear responsibility or actual reuse. Avoid wrappers that only rename
   another function. Prefer hooks for React, query, or store-dependent behavior; keep pure data transformations as
   functions.
+- Prefer straightforward composition and limited repetition over abstractions that make the flow harder to follow.
 - Prefer type inference and generated API types. Add custom types only for application-specific structure. Avoid
   pass-through aliases that merely rename API types.
+- Work directly with API records where practical. Derive the relationships a component needs from query data close to
+  where they are used. Build a shared intermediate data model only when it serves a clear need across consumers.
 - Trust generated types and established invariants. Avoid repeated checks for assumed configuration, such as required
   environment variables. Handle expected loading, empty, and request-error states explicitly.
-- Read shared feature state through hooks inside components. Use props for reusable presentation components and
-  item-specific data. For example, use `useCurrentUser` inside a nested component that needs the current user.
+- Keep reusable presentation components controlled through data, state, and callback props. Connect queries and shared
+  state in the composing components or focused hooks. Components that own feature behavior can read shared state
+  directly through hooks.
 - The application is not yet accessibility friendly, therefore no `aria-` attributes or anything like that.
 - Prefer named intermediate values and straightforward loops when they make several decisions easier to follow.
   Prefer early returns over deeply nested conditionals, and avoid nested ternaries or dense chains. For example:
@@ -101,6 +112,7 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
   }
   ```
 - Do not write new tests unless instructed. You may adjust or remove existing tests.
+- Do not implement features unless the user asked you to. If you feel the need to add a feature, ask first.
 
 ## Backend contract and authentication
 
@@ -132,8 +144,8 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
   Mock API responses for unit tests.
 - For now, test only important functionality, such as store logic. Keep the test count low and prioritize meaningful
   behavior over exhaustive coverage.
-- Mirror the `app/` directory layout under `tests/`. For example, test `app/features/workspace/store/select.ts` in
-  `tests/features/workspace/store/select.test.ts`.
+- Mirror the `app/` directory layout under `tests/`. For example, test `app/features/<feature>/store/select.ts` in
+  `tests/features/<feature>/store/select.test.ts`.
 - `playwright.config.ts` targets `e2e/` and starts the development server. No end-to-end tests are currently present,
   and `npm test` runs only Vitest.
 - Do not edit generated React Router types, build output, or dependencies in place. Report the checks run and any
