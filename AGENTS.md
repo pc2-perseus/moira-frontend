@@ -111,12 +111,9 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
 - Import SDK functions and types from `@/lib/api`. Keep application configuration and wrappers outside the generated
   directory.
 - Do not hand-edit `app/lib/api/`. For contract changes, update the backend schema and regenerate with
-  `npm run api:generate`. The generator reads `http://127.0.0.1:9090/openapi.json` by default; use
-  `OPENAPI_URL=<schema-url-or-path> npm run api:generate` for another schema. Review the generated diff and update
-  consumers together.
-- Generated API code is written directly under `app/lib/api/`, although the lint and formatting ignore files currently
-  refer to `app/lib/api/generated/`. Check the actual output path when changing generation or tooling; avoid manually
-  reformatting generated files to fix this mismatch.
+  `npm run api:generate`. The generator reads `${VITE_API_URL}/openapi.json` and fails without `VITE_API_URL`; copy
+  `.env.example` to `.env` (local backend: `http://localhost:9090`). Review the generated diff and update consumers
+  together. ESLint and Prettier ignore `app/lib/api/`.
 
 ## API URL and deployment
 
@@ -129,7 +126,7 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
 ## Validation
 
 - For application changes, run `npm run typecheck`, `npm run lint`, relevant Vitest tests, and `npm run build` as
-  appropriate. CI currently runs tests and the build; those do not replace the separate TypeScript and lint checks.
+  appropriate. CI runs the same checks (`check`, `test` and `build` jobs).
 - Vitest runs `tests/**/*.test.{ts,tsx}` in jsdom. `tests/setup.ts` installs jest-dom matchers, mocks `matchMedia`, and
   cleans up rendered components. Use Testing Library for behavior tests and provide router/query contexts when needed.
   Mock API responses for unit tests.
