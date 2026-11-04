@@ -1,4 +1,11 @@
+import { useId } from 'react'
+import { InfoIcon } from 'lucide-react'
 import { Input } from '@/components/ui/input'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 import type { Values } from '@/features/workspace/hooks/useUnitMutation'
 
 type FieldValues = Omit<Values, 'kind'>
@@ -12,6 +19,8 @@ export default function Fields({
   value: FieldValues
   onChange: (value: FieldValues) => void
 }) {
+  const projectId = useId()
+
   return (
     <>
       <label className="block space-y-2 text-sm font-medium">
@@ -33,9 +42,26 @@ export default function Fields({
         />
       </label>
       {kind === 'organization' && (
-        <label className="block space-y-2 text-sm font-medium">
-          <span>Authorised project ID</span>
+        <div className="space-y-2">
+          <div className="flex items-center gap-1.5 text-sm font-medium">
+            <label htmlFor={projectId}>Authorised project ID</label>
+            <Tooltip>
+              <TooltipTrigger
+                type="button"
+                className="text-muted-foreground hover:text-foreground cursor-help"
+              >
+                <InfoIcon className="size-4" />
+              </TooltipTrigger>
+              <TooltipContent side="right">
+                PIs and PCs with an entitlement for this project ID may edit the
+                contingents of this unit and all its child units. It is the
+                third part of the context ID, for example 123456 in
+                01-02-123456.
+              </TooltipContent>
+            </Tooltip>
+          </div>
           <Input
+            id={projectId}
             inputMode="numeric"
             pattern="\d{6}"
             maxLength={6}
@@ -46,7 +72,7 @@ export default function Fields({
               onChange({ ...value, authorised_project_id: event.target.value })
             }
           />
-        </label>
+        </div>
       )}
     </>
   )
