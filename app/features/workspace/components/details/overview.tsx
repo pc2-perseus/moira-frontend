@@ -1,9 +1,13 @@
+import { Pencil } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import useEditorStore from '@/features/workspace/hooks/useEditorStore'
 import useDetails from '@/features/workspace/hooks/useDetails'
-import { isOrganization } from '@/features/workspace/lib/units'
+import { isOrganization, isSite } from '@/features/workspace/lib/units'
 
 export default function Overview() {
   const { unit, kind } = useDetails()
+  const setEditor = useEditorStore((state) => state.setEditor)
 
   return (
     <Card>
@@ -24,13 +28,25 @@ export default function Overview() {
             <dt className="text-muted-foreground text-xs">Type</dt>
             <dd className="mt-1 text-sm font-medium">{kind}</dd>
           </div>
-          {isOrganization(unit) && (
+          {(isSite(unit) || isOrganization(unit)) && (
             <div>
               <dt className="text-muted-foreground text-xs">
                 Authorised project ID
               </dt>
-              <dd className="mt-1 text-sm font-medium">
+              <dd className="mt-1 flex items-center gap-2 text-sm font-medium">
                 {unit.authorised_project_id ?? '-'}
+                {isSite(unit) && (
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    onClick={() =>
+                      setEditor({ mode: 'authorisation', site: unit })
+                    }
+                  >
+                    <Pencil />
+                    {unit.authorised_project_id ? 'Change' : 'Set'}
+                  </Button>
+                )}
               </dd>
             </div>
           )}

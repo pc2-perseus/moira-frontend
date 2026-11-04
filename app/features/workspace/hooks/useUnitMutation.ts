@@ -19,11 +19,13 @@ import useFilterStore from '@/features/workspace/hooks/useFilterStore'
 import useCollapseStore from '@/features/workspace/hooks/useCollapseStore'
 
 export type Values = Pick<OrgUnitRequestModel, 'name' | 'short_code'> & {
-  authorised_project_id: string
+  authorisation_id: string
   kind: 'organization' | 'research'
 }
 
-export default function useUnitMutation(action: Editor) {
+export default function useUnitMutation(
+  action: Exclude<Editor, { mode: 'authorisation' }>,
+) {
   const queryClient = useQueryClient()
   const selectKey = useSelectStore((state) => state.selectKey)
   const getSelection = useSelectStore((state) => state.getSelection)
@@ -70,7 +72,8 @@ export default function useUnitMutation(action: Editor) {
       if (organization) {
         const orgBody = {
           ...body,
-          authorised_project_id: values!.authorised_project_id.trim() || null,
+          // The backend calls the authorisation ID "authorised_project_id".
+          authorised_project_id: values!.authorisation_id.trim() || null,
         }
         const { data } =
           action.mode === 'create'

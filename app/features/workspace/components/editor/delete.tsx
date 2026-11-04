@@ -11,7 +11,7 @@ import { isOrganization } from '@/features/workspace/lib/units'
 export default function Delete({
   action,
 }: {
-  action: Exclude<Editor, { mode: 'create' }>
+  action: Extract<Editor, { mode: 'edit' | 'delete' }>
 }) {
   const setEditor = useEditorStore((state) => state.setEditor)
   const mutation = useUnitMutation(action)

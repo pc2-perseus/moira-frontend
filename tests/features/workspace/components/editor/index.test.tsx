@@ -20,6 +20,7 @@ import {
   getOrgUnitsForNbsOfUserOrgUnitGet,
   getResearchUnitsForNbsOfUserResearchUnitGet,
   meSecurityMeGet,
+  setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut,
   updateOrgUnitOrgUnitIdPut,
   updateResearchUnitResearchUnitIdPut,
 } from '@/lib/api'
@@ -44,14 +45,22 @@ vi.mock('@/lib/api', () => ({
   updateResearchUnitResearchUnitIdPut: vi.fn(),
   deleteOrgUnitOrgUnitIdDelete: vi.fn(),
   deleteResearchUnitResearchUnitIdDelete: vi.fn(),
+  setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut: vi.fn(),
 }))
 
-const site = { id: 1, name: 'Main site', short_code: 'MAIN', id_for_cid: '01' }
+let site = {
+  id: 1,
+  name: 'Main site',
+  short_code: 'MAIN',
+  id_for_cid: '01',
+  authorised_project_id: null as string | null,
+}
 const otherSite = {
   id: 2,
   name: 'Other site',
   short_code: 'OTHER',
   id_for_cid: '02',
+  authorised_project_id: null,
 }
 let organizations: OrgUnitRead[]
 let research: ResearchUnitRead[]
@@ -99,6 +108,7 @@ async function fill(
 
 beforeEach(() => {
   vi.resetAllMocks()
+  site = { ...site, authorised_project_id: null }
   vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
     matches: false,
     media: query,
@@ -161,9 +171,9 @@ beforeEach(() => {
       },
     },
   } as never)
-  vi.mocked(getNbsGet).mockResolvedValue({
-    data: { nbs: [site, otherSite] },
-  } as never)
+  vi.mocked(getNbsGet).mockImplementation(
+    async () => ({ data: { nbs: [site, otherSite] } }) as never,
+  )
   vi.mocked(getBetreiberstandorteGet).mockResolvedValue({
     data: { betreiberstandorte: [] },
   } as never)
@@ -222,6 +232,13 @@ beforeEach(() => {
     )
 
     return { data: { 'org-unit': unit } } as never
+  })
+  vi.mocked(
+    setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut,
+  ).mockImplementation(async (options) => {
+    site = { ...site, ...options.body }
+
+    return { data: { nbs: site } } as never
   })
   vi.mocked(updateResearchUnitResearchUnitIdPut).mockImplementation(
     async (options) => {
@@ -282,11 +299,13 @@ it.each([
     ).toBeDisabled()
     await userEvent.click(within(dialog).getByText(kind))
     await fill(dialog, '  New unit  ', '  NEW  ')
-    const projectId = within(dialog).queryByLabelText('Authorised project ID')
+    const authorisationId = within(dialog).queryByLabelText(
+      'Authorised project ID',
+    )
     if (kind === 'Org unit') {
-      await userEvent.type(projectId!, '654321')
+      await userEvent.type(authorisationId!, '654321')
     } else {
-      expect(projectId).not.toBeInTheDocument()
+      expect(authorisationId).not.toBeInTheDocument()
     }
     await userEvent.click(
       within(dialog).getByRole('button', { name: 'Create' }),
@@ -333,18 +352,18 @@ it.each([
     id: 11,
     kind: 'org',
     parentId: 10,
-    projectId: '123456',
+    authorisationId: '123456',
   },
   { name: 'Root research', id: 1, kind: 'research', parentId: null },
 ])(
   'edits $name without changing its type or parent',
-  async ({ name, id, kind, parentId, projectId }) => {
+  async ({ name, id, kind, parentId, authorisationId }) => {
     renderWorkspace()
     await screen.findByRole('button', { name })
     await choose(name)
     if (kind === 'org') {
       expect(screen.getByText('Authorised project ID')).toBeInTheDocument()
-      expect(screen.getByText(projectId!)).toBeInTheDocument()
+      expect(screen.getByText(authorisationId!)).toBeInTheDocument()
     } else {
       expect(
         screen.queryByText('Authorised project ID'),
@@ -357,7 +376,7 @@ it.each([
     if (kind === 'org') {
       expect(
         within(dialog).getByLabelText('Authorised project ID'),
-      ).toHaveValue(projectId)
+      ).toHaveValue(authorisationId)
     } else {
       expect(
         within(dialog).queryByLabelText('Authorised project ID'),
@@ -378,7 +397,7 @@ it.each([
           ? {
               name: 'Renamed',
               short_code: 'REN',
-              authorised_project_id: projectId,
+              authorised_project_id: authorisationId,
               parent_id: parentId,
             }
           : { name: 'Renamed', short_code: 'REN', parent_id: parentId },
@@ -386,6 +405,33 @@ it.each([
     })
   },
 )
+
+it('sets only the authorised project ID of a site', async () => {
+  renderWorkspace()
+  await screen.findByRole('button', { name: 'Root research' })
+  await choose(site.name)
+  expect(
+    screen.queryByRole('button', { name: 'Delete' }),
+  ).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Set' }))
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Authorised project ID',
+  })
+  await userEvent.type(
+    within(dialog).getByLabelText('Authorised project ID'),
+    '123456',
+  )
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(
+    setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut,
+  ).toHaveBeenCalledExactlyOnceWith({
+    path: { id: 1 },
+    body: { authorised_project_id: '123456' },
+    throwOnError: true,
+  })
+  expect(await screen.findByText('123456')).toBeInTheDocument()
+})
 
 it.each([
   { name: 'Institute', id: 10, kind: 'org', parent: site.name },

@@ -70,6 +70,10 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
   pass-through aliases that merely rename API types.
 - Trust generated types and established invariants. Avoid repeated checks for assumed configuration, such as required
   environment variables. Handle expected loading, empty, and request-error states explicitly.
+- The backend field `authorised_project_id` is the project part of the context ID, but the application uses it for
+  authorisation. The UI keeps the user-facing term "Authorised project ID". In our own code (file, component, hook,
+  editor mode and form value names) call it `authorisation` / `authorisation_id`, and map to `authorised_project_id` only
+  where the API request is built. Keep generated API names unchanged.
 - Read shared feature state through hooks inside components. Use props for reusable presentation components and
   item-specific data. For example, use `useCurrentUser` inside a nested component that needs the current user.
 - The application is not yet accessibility friendly, therefore no `aria-` attributes or anything like that.

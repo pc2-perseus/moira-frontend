@@ -13,14 +13,14 @@ import useUnitMutation from '@/features/workspace/hooks/useUnitMutation'
 export default function Edit({
   action,
 }: {
-  action: Exclude<Editor, { mode: 'create' }>
+  action: Extract<Editor, { mode: 'edit' | 'delete' }>
 }) {
   const setEditor = useEditorStore((state) => state.setEditor)
   const mutation = useUnitMutation(action)
   const [values, setValues] = useState({
     name: action.unit.name,
     short_code: action.unit.short_code,
-    authorised_project_id: isOrganization(action.unit)
+    authorisation_id: isOrganization(action.unit)
       ? (action.unit.authorised_project_id ?? '')
       : '',
   })
