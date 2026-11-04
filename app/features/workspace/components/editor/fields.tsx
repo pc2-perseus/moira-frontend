@@ -1,12 +1,17 @@
 import { Input } from '@/components/ui/input'
-import type { OrgUnitRequestModel } from '@/lib/api'
+import AuthorisationId from '@/features/workspace/components/editor/authorisation-id'
+import type { Values } from '@/features/workspace/hooks/useUnitMutation'
+
+type FieldValues = Omit<Values, 'kind'>
 
 export default function Fields({
+  kind,
   value,
   onChange,
 }: {
-  value: Pick<OrgUnitRequestModel, 'name' | 'short_code'>
-  onChange: (value: Pick<OrgUnitRequestModel, 'name' | 'short_code'>) => void
+  kind: Values['kind']
+  value: FieldValues
+  onChange: (value: FieldValues) => void
 }) {
   return (
     <>
@@ -28,6 +33,14 @@ export default function Fields({
           }
         />
       </label>
+      {kind === 'organization' && (
+        <AuthorisationId
+          value={value.authorisation_id}
+          onChange={(authorisation_id) =>
+            onChange({ ...value, authorisation_id })
+          }
+        />
+      )}
     </>
   )
 }

@@ -17,6 +17,7 @@ const site: Site = {
   name: 'Site',
   short_code: 'S',
   id_for_cid: '01',
+  authorised_project_id: null,
   org_units: [],
   research_units: [],
   betreiberstandorte: [],

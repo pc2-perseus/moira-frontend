@@ -20,6 +20,7 @@ import {
   getOrgUnitsForNbsOfUserOrgUnitGet,
   getResearchUnitsForNbsOfUserResearchUnitGet,
   meSecurityMeGet,
+  setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut,
   updateOrgUnitOrgUnitIdPut,
   updateResearchUnitResearchUnitIdPut,
 } from '@/lib/api'
@@ -44,14 +45,22 @@ vi.mock('@/lib/api', () => ({
   updateResearchUnitResearchUnitIdPut: vi.fn(),
   deleteOrgUnitOrgUnitIdDelete: vi.fn(),
   deleteResearchUnitResearchUnitIdDelete: vi.fn(),
+  setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut: vi.fn(),
 }))
 
-const site = { id: 1, name: 'Main site', short_code: 'MAIN', id_for_cid: '01' }
+let site = {
+  id: 1,
+  name: 'Main site',
+  short_code: 'MAIN',
+  id_for_cid: '01',
+  authorised_project_id: null as string | null,
+}
 const otherSite = {
   id: 2,
   name: 'Other site',
   short_code: 'OTHER',
   id_for_cid: '02',
+  authorised_project_id: null,
 }
 let organizations: OrgUnitRead[]
 let research: ResearchUnitRead[]
@@ -99,6 +108,7 @@ async function fill(
 
 beforeEach(() => {
   vi.resetAllMocks()
+  site = { ...site, authorised_project_id: null }
   vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
     matches: false,
     media: query,
@@ -115,14 +125,23 @@ beforeEach(() => {
       id: 10,
       name: 'Institute',
       short_code: 'INST',
+      authorised_project_id: null,
       nbs_id: 1,
       parent_id: null,
     },
-    { id: 11, name: 'Department', short_code: 'DEP', nbs_id: 1, parent_id: 10 },
+    {
+      id: 11,
+      name: 'Department',
+      short_code: 'DEP',
+      authorised_project_id: '123456',
+      nbs_id: 1,
+      parent_id: 10,
+    },
     {
       id: 20,
       name: 'Other Institute',
       short_code: 'OI',
+      authorised_project_id: null,
       nbs_id: 2,
       parent_id: null,
     },
@@ -152,9 +171,9 @@ beforeEach(() => {
       },
     },
   } as never)
-  vi.mocked(getNbsGet).mockResolvedValue({
-    data: { nbs: [site, otherSite] },
-  } as never)
+  vi.mocked(getNbsGet).mockImplementation(
+    async () => ({ data: { nbs: [site, otherSite] } }) as never,
+  )
   vi.mocked(getBetreiberstandorteGet).mockResolvedValue({
     data: { betreiberstandorte: [] },
   } as never)
@@ -181,6 +200,7 @@ beforeEach(() => {
   vi.mocked(createOrgunitOrgUnitPost).mockImplementation(async (options) => {
     const unit = {
       ...options.body,
+      authorised_project_id: options.body.authorised_project_id ?? null,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,
@@ -212,6 +232,13 @@ beforeEach(() => {
     )
 
     return { data: { 'org-unit': unit } } as never
+  })
+  vi.mocked(
+    setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut,
+  ).mockImplementation(async (options) => {
+    site = { ...site, ...options.body }
+
+    return { data: { nbs: site } } as never
   })
   vi.mocked(updateResearchUnitResearchUnitIdPut).mockImplementation(
     async (options) => {
@@ -272,6 +299,14 @@ it.each([
     ).toBeDisabled()
     await userEvent.click(within(dialog).getByText(kind))
     await fill(dialog, '  New unit  ', '  NEW  ')
+    const authorisationId = within(dialog).queryByLabelText(
+      'Authorised project ID',
+    )
+    if (kind === 'Org unit') {
+      await userEvent.type(authorisationId!, '654321')
+    } else {
+      expect(authorisationId).not.toBeInTheDocument()
+    }
     await userEvent.click(
       within(dialog).getByRole('button', { name: 'Create' }),
     )
@@ -291,7 +326,15 @@ it.each([
         : createResearchUnitResearchUnitPost
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: parent === otherSite.name ? 2 : 1 },
-      body: { name: 'New unit', short_code: 'NEW', parent_id: parentId },
+      body:
+        kind === 'Org unit'
+          ? {
+              name: 'New unit',
+              short_code: 'NEW',
+              authorised_project_id: '654321',
+              parent_id: parentId,
+            }
+          : { name: 'New unit', short_code: 'NEW', parent_id: parentId },
       throwOnError: true,
     })
     if (kind === 'Research unit') {
@@ -304,18 +347,41 @@ it.each([
 )
 
 it.each([
-  { name: 'Department', id: 11, kind: 'org', parentId: 10 },
+  {
+    name: 'Department',
+    id: 11,
+    kind: 'org',
+    parentId: 10,
+    authorisationId: '123456',
+  },
   { name: 'Root research', id: 1, kind: 'research', parentId: null },
 ])(
   'edits $name without changing its type or parent',
-  async ({ name, id, kind, parentId }) => {
+  async ({ name, id, kind, parentId, authorisationId }) => {
     renderWorkspace()
     await screen.findByRole('button', { name })
     await choose(name)
+    if (kind === 'org') {
+      expect(screen.getByText('Authorised project ID')).toBeInTheDocument()
+      expect(screen.getByText(authorisationId!)).toBeInTheDocument()
+    } else {
+      expect(
+        screen.queryByText('Authorised project ID'),
+      ).not.toBeInTheDocument()
+    }
     await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
     const dialog = await screen.findByRole('dialog', { name: 'Edit unit' })
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
+    if (kind === 'org') {
+      expect(
+        within(dialog).getByLabelText('Authorised project ID'),
+      ).toHaveValue(authorisationId)
+    } else {
+      expect(
+        within(dialog).queryByLabelText('Authorised project ID'),
+      ).not.toBeInTheDocument()
+    }
     await fill(dialog, 'Renamed', 'REN')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await screen.findByRole('heading', { name: 'Renamed' })
@@ -326,11 +392,46 @@ it.each([
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: 1 },
       path: { id },
-      body: { name: 'Renamed', short_code: 'REN', parent_id: parentId },
+      body:
+        kind === 'org'
+          ? {
+              name: 'Renamed',
+              short_code: 'REN',
+              authorised_project_id: authorisationId,
+              parent_id: parentId,
+            }
+          : { name: 'Renamed', short_code: 'REN', parent_id: parentId },
       throwOnError: true,
     })
   },
 )
+
+it('sets only the authorised project ID of a site', async () => {
+  renderWorkspace()
+  await screen.findByRole('button', { name: 'Root research' })
+  await choose(site.name)
+  expect(
+    screen.queryByRole('button', { name: 'Delete' }),
+  ).not.toBeInTheDocument()
+  await userEvent.click(screen.getByRole('button', { name: 'Set' }))
+  const dialog = await screen.findByRole('dialog', {
+    name: 'Authorised project ID',
+  })
+  await userEvent.type(
+    within(dialog).getByLabelText('Authorised project ID'),
+    '123456',
+  )
+  await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(
+    setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut,
+  ).toHaveBeenCalledExactlyOnceWith({
+    path: { id: 1 },
+    body: { authorised_project_id: '123456' },
+    throwOnError: true,
+  })
+  expect(await screen.findByText('123456')).toBeInTheDocument()
+})
 
 it.each([
   { name: 'Institute', id: 10, kind: 'org', parent: site.name },
@@ -427,6 +528,7 @@ it('ignores a completed mutation after unmount without changing the new workspac
       })
       const unit = {
         ...options.body,
+        authorised_project_id: options.body.authorised_project_id ?? null,
         parent_id: options.body.parent_id ?? null,
         id: 90,
         nbs_id: options.query.nbs_id,

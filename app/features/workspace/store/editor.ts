@@ -4,6 +4,7 @@ import type { ResearchUnitRead } from '@/lib/api'
 
 export type Editor =
   | { mode: 'create'; parent: Site | Organization }
+  | { mode: 'authorisation'; site: Site }
   | {
       mode: 'edit' | 'delete'
       unit: Organization | ResearchUnitRead

@@ -53,10 +53,38 @@ beforeEach(() => {
 
 it('attaches unordered deep records, sorts siblings with ID ties, and leaves API records unchanged', async () => {
   const orgs: OrgUnitRead[] = [
-    { id: 4, name: 'Deep', short_code: 'D', nbs_id: 1, parent_id: 3 },
-    { id: 3, name: 'Child', short_code: 'C', nbs_id: 1, parent_id: 1 },
-    { id: 2, name: 'alpha', short_code: 'A2', nbs_id: 1, parent_id: null },
-    { id: 1, name: 'Alpha', short_code: 'A1', nbs_id: 1, parent_id: null },
+    {
+      id: 4,
+      name: 'Deep',
+      short_code: 'D',
+      authorised_project_id: null,
+      nbs_id: 1,
+      parent_id: 3,
+    },
+    {
+      id: 3,
+      name: 'Child',
+      short_code: 'C',
+      authorised_project_id: null,
+      nbs_id: 1,
+      parent_id: 1,
+    },
+    {
+      id: 2,
+      name: 'alpha',
+      short_code: 'A2',
+      authorised_project_id: null,
+      nbs_id: 1,
+      parent_id: null,
+    },
+    {
+      id: 1,
+      name: 'Alpha',
+      short_code: 'A1',
+      authorised_project_id: null,
+      nbs_id: 1,
+      parent_id: null,
+    },
   ]
   const research: ResearchUnitRead[] = [
     { id: 2, name: 'same', short_code: 'R2', nbs_id: 1, parent_id: 4 },

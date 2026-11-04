@@ -19,7 +19,11 @@ export default function Create({
   const setEditor = useEditorStore((state) => state.setEditor)
   const mutation = useUnitMutation(action)
   const [kind, setKind] = useState<Values['kind']>('organization')
-  const [values, setValues] = useState({ name: '', short_code: '' })
+  const [values, setValues] = useState({
+    name: '',
+    short_code: '',
+    authorisation_id: '',
+  })
 
   return (
     <Dialog
@@ -44,7 +48,7 @@ export default function Create({
       >
         <fieldset disabled={mutation.isPending} className="space-y-4">
           <Type value={kind} onChange={setKind} disabled={mutation.isPending} />
-          <Fields value={values} onChange={setValues} />
+          <Fields kind={kind} value={values} onChange={setValues} />
         </fieldset>
         {mutation.isError && (
           <Alert variant="destructive">{mutation.errorMessage}</Alert>

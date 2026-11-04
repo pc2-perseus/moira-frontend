@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, DeleteOrgUnitOrgUnitIdDeleteData, DeleteOrgUnitOrgUnitIdDeleteErrors, DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteData, DeleteResearchUnitResearchUnitIdDeleteErrors, DeleteResearchUnitResearchUnitIdDeleteResponses, GetBetreiberstandorteGetData, GetBetreiberstandorteGetErrors, GetBetreiberstandorteGetResponses, GetNbsGetData, GetNbsGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses } from './types.gen';
+import type { CreateContingentContingentPostData, CreateContingentContingentPostErrors, CreateContingentContingentPostResponses, CreateNbsContingentNbsContingentPostData, CreateNbsContingentNbsContingentPostErrors, CreateNbsContingentNbsContingentPostResponses, CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, CreateResourceResourcePostData, CreateResourceResourcePostErrors, CreateResourceResourcePostResponses, DeleteOrgUnitOrgUnitIdDeleteData, DeleteOrgUnitOrgUnitIdDeleteErrors, DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteData, DeleteResearchUnitResearchUnitIdDeleteErrors, DeleteResearchUnitResearchUnitIdDeleteResponses, GetBetreiberstandorteGetData, GetBetreiberstandorteGetErrors, GetBetreiberstandorteGetResponses, GetContingentContingentIdGetData, GetContingentContingentIdGetErrors, GetContingentContingentIdGetResponses, GetContingentsContingentGetData, GetContingentsContingentGetErrors, GetContingentsContingentGetResponses, GetNbsContingentNbsContingentIdGetData, GetNbsContingentNbsContingentIdGetErrors, GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentsNbsContingentGetData, GetNbsContingentsNbsContingentGetErrors, GetNbsContingentsNbsContingentGetResponses, GetNbsGetData, GetNbsGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResourceResourceIdGetData, GetResourceResourceIdGetErrors, GetResourceResourceIdGetResponses, GetResourcesResourceGetData, GetResourcesResourceGetErrors, GetResourcesResourceGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutData, SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors, SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses, UpdateNbsContingentNbsContingentIdPutData, UpdateNbsContingentNbsContingentIdPutErrors, UpdateNbsContingentNbsContingentIdPutResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses, UpdateResourceResourceIdPutData, UpdateResourceResourceIdPutErrors, UpdateResourceResourceIdPutResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -54,6 +54,19 @@ export const getNbsGet = <ThrowOnError extends boolean = false>(options?: Option
     responseType: 'json',
     url: '/nbs',
     ...options
+});
+
+/**
+ * Set Authorised Project Id
+ */
+export const setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut = <ThrowOnError extends boolean = false>(options: Options<SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutData, ThrowOnError>): RequestResult<SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses, SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors, ThrowOnError> => (options.client ?? client).put<SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses, SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs/{id}/authorised-project-id',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -152,4 +165,123 @@ export const updateResearchUnitResearchUnitIdPut = <ThrowOnError extends boolean
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * Get Resources
+ */
+export const getResourcesResourceGet = <ThrowOnError extends boolean = false>(options?: Options<GetResourcesResourceGetData, ThrowOnError>): RequestResult<GetResourcesResourceGetResponses, GetResourcesResourceGetErrors, ThrowOnError> => (options?.client ?? client).get<GetResourcesResourceGetResponses, GetResourcesResourceGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource',
+    ...options
+});
+
+/**
+ * Create Resource
+ */
+export const createResourceResourcePost = <ThrowOnError extends boolean = false>(options: Options<CreateResourceResourcePostData, ThrowOnError>): RequestResult<CreateResourceResourcePostResponses, CreateResourceResourcePostErrors, ThrowOnError> => (options.client ?? client).post<CreateResourceResourcePostResponses, CreateResourceResourcePostErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Resource
+ */
+export const getResourceResourceIdGet = <ThrowOnError extends boolean = false>(options: Options<GetResourceResourceIdGetData, ThrowOnError>): RequestResult<GetResourceResourceIdGetResponses, GetResourceResourceIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetResourceResourceIdGetResponses, GetResourceResourceIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource/{id}',
+    ...options
+});
+
+/**
+ * Update Resource
+ */
+export const updateResourceResourceIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateResourceResourceIdPutData, ThrowOnError>): RequestResult<UpdateResourceResourceIdPutResponses, UpdateResourceResourceIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateResourceResourceIdPutResponses, UpdateResourceResourceIdPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Nbs Contingents
+ */
+export const getNbsContingentsNbsContingentGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsContingentsNbsContingentGetData, ThrowOnError>): RequestResult<GetNbsContingentsNbsContingentGetResponses, GetNbsContingentsNbsContingentGetErrors, ThrowOnError> => (options?.client ?? client).get<GetNbsContingentsNbsContingentGetResponses, GetNbsContingentsNbsContingentGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent',
+    ...options
+});
+
+/**
+ * Create Nbs Contingent
+ */
+export const createNbsContingentNbsContingentPost = <ThrowOnError extends boolean = false>(options: Options<CreateNbsContingentNbsContingentPostData, ThrowOnError>): RequestResult<CreateNbsContingentNbsContingentPostResponses, CreateNbsContingentNbsContingentPostErrors, ThrowOnError> => (options.client ?? client).post<CreateNbsContingentNbsContingentPostResponses, CreateNbsContingentNbsContingentPostErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Nbs Contingent
+ */
+export const getNbsContingentNbsContingentIdGet = <ThrowOnError extends boolean = false>(options: Options<GetNbsContingentNbsContingentIdGetData, ThrowOnError>): RequestResult<GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentNbsContingentIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentNbsContingentIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent/{id}',
+    ...options
+});
+
+/**
+ * Update Nbs Contingent
+ */
+export const updateNbsContingentNbsContingentIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateNbsContingentNbsContingentIdPutData, ThrowOnError>): RequestResult<UpdateNbsContingentNbsContingentIdPutResponses, UpdateNbsContingentNbsContingentIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateNbsContingentNbsContingentIdPutResponses, UpdateNbsContingentNbsContingentIdPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Contingents
+ */
+export const getContingentsContingentGet = <ThrowOnError extends boolean = false>(options?: Options<GetContingentsContingentGetData, ThrowOnError>): RequestResult<GetContingentsContingentGetResponses, GetContingentsContingentGetErrors, ThrowOnError> => (options?.client ?? client).get<GetContingentsContingentGetResponses, GetContingentsContingentGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/contingent',
+    ...options
+});
+
+/**
+ * Create Contingent
+ */
+export const createContingentContingentPost = <ThrowOnError extends boolean = false>(options: Options<CreateContingentContingentPostData, ThrowOnError>): RequestResult<CreateContingentContingentPostResponses, CreateContingentContingentPostErrors, ThrowOnError> => (options.client ?? client).post<CreateContingentContingentPostResponses, CreateContingentContingentPostErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/contingent',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Contingent
+ */
+export const getContingentContingentIdGet = <ThrowOnError extends boolean = false>(options: Options<GetContingentContingentIdGetData, ThrowOnError>): RequestResult<GetContingentContingentIdGetResponses, GetContingentContingentIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetContingentContingentIdGetResponses, GetContingentContingentIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/contingent/{id}',
+    ...options
 });
