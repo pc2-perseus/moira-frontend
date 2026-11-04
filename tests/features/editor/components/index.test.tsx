@@ -59,14 +59,22 @@ vi.mock('@/lib/api', () => ({
   updateResearchUnitResearchUnitIdPut: vi.fn(),
   deleteOrgUnitOrgUnitIdDelete: vi.fn(),
   deleteResearchUnitResearchUnitIdDelete: vi.fn(),
+  setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut: vi.fn(),
 }))
 
-const site = { id: 1, name: 'Main site', short_code: 'MAIN', id_for_cid: '01' }
+const site = {
+  id: 1,
+  name: 'Main site',
+  short_code: 'MAIN',
+  id_for_cid: '01',
+  authorised_project_id: null,
+}
 const otherSite = {
   id: 2,
   name: 'Other site',
   short_code: 'OTHER',
   id_for_cid: '02',
+  authorised_project_id: null,
 }
 let organizationUnits: OrganizationUnitRead[]
 let researchUnits: ResearchUnitRead[]
@@ -143,14 +151,23 @@ beforeEach(() => {
       id: 10,
       name: 'Institute',
       short_code: 'INST',
+      authorised_project_id: null,
       nbs_id: 1,
       parent_id: null,
     },
-    { id: 11, name: 'Department', short_code: 'DEP', nbs_id: 1, parent_id: 10 },
+    {
+      id: 11,
+      name: 'Department',
+      short_code: 'DEP',
+      nbs_id: 1,
+      parent_id: 10,
+      authorised_project_id: '000123',
+    },
     {
       id: 20,
       name: 'Other Institute',
       short_code: 'OI',
+      authorised_project_id: null,
       nbs_id: 2,
       parent_id: null,
     },
@@ -246,6 +263,7 @@ beforeEach(() => {
   vi.mocked(createOrganizationUnit).mockImplementation(async (options) => {
     const unit = {
       ...options.body,
+      authorised_project_id: options.body.authorised_project_id ?? null,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,
@@ -333,6 +351,22 @@ it.each([
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
     await fill(dialog, '  New unit  ', '  NEW  ')
+    if (kind === 'Organization unit') {
+      const field = within(dialog).getByLabelText('Authorised project ID')
+      await userEvent.type(field, '123')
+      expect(
+        within(dialog).getByRole('button', { name: 'Save' }),
+      ).toBeDisabled()
+      expect(
+        await within(dialog).findByText('Enter exactly 6 digits.'),
+      ).toBeInTheDocument()
+      await userEvent.clear(field)
+      await userEvent.type(field, '000456')
+    } else {
+      expect(
+        within(dialog).queryByLabelText('Authorised project ID'),
+      ).not.toBeInTheDocument()
+    }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue('  New unit  ')
     expect(within(dialog).getByLabelText('Short code')).toHaveValue('  NEW  ')
@@ -352,7 +386,14 @@ it.each([
         : createResearchUnitResearchUnitPost
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: parent === otherSite.name ? 2 : 1 },
-      body: { name: 'New unit', short_code: 'NEW', parent_id: parentId },
+      body: {
+        name: 'New unit',
+        short_code: 'NEW',
+        parent_id: parentId,
+        ...(kind === 'Organization unit' && {
+          authorised_project_id: '000456',
+        }),
+      },
       throwOnError: true,
     })
     if (kind === 'Research unit') {
@@ -395,6 +436,15 @@ it.each([
     })
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
+    if (kind === 'organization-unit') {
+      expect(
+        within(dialog).getByLabelText('Authorised project ID'),
+      ).toHaveValue('000123')
+    } else {
+      expect(
+        within(dialog).queryByLabelText('Authorised project ID'),
+      ).not.toBeInTheDocument()
+    }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
     await fill(dialog, 'Renamed', 'REN')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
@@ -406,9 +456,38 @@ it.each([
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: 1 },
       path: { id },
-      body: { name: 'Renamed', short_code: 'REN', parent_id: parentId },
+      body: {
+        name: 'Renamed',
+        short_code: 'REN',
+        parent_id: parentId,
+        ...(kind === 'organization-unit' && {
+          authorised_project_id: '000123',
+        }),
+      },
       throwOnError: true,
     })
+    if (kind === 'organization-unit') {
+      expect(await screen.findByText('000123')).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
+      const edit = await screen.findByRole('dialog', { name: title })
+      await userEvent.clear(
+        within(edit).getByLabelText('Authorised project ID'),
+      )
+      await userEvent.click(within(edit).getByRole('button', { name: 'Save' }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+      expect(request).toHaveBeenLastCalledWith({
+        query: { nbs_id: 1 },
+        path: { id },
+        body: {
+          name: 'Renamed',
+          short_code: 'REN',
+          parent_id: parentId,
+          authorised_project_id: null,
+        },
+        throwOnError: true,
+      })
+      expect(screen.queryByText('000123')).not.toBeInTheDocument()
+    }
   },
 )
 
@@ -518,6 +597,7 @@ it('ignores a completed mutation after unmount without changing the new page', a
     })
     const unit = {
       ...options.body,
+      authorised_project_id: options.body.authorised_project_id ?? null,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,

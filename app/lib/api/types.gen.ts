@@ -124,6 +124,16 @@ export type HttpValidationError = {
 };
 
 /**
+ * NBSAuthorisedProjectIdRequestModel
+ */
+export type NbsAuthorisedProjectIdRequestModel = {
+    /**
+     * Authorised Project Id
+     */
+    authorised_project_id: string | null;
+};
+
+/**
  * NBSContingentRead
  */
 export type NbsContingentRead = {
@@ -230,6 +240,10 @@ export type NbsRead = {
      * Id For Cid
      */
     id_for_cid: string;
+    /**
+     * Authorised Project Id
+     */
+    authorised_project_id: string | null;
 };
 
 /**
@@ -256,6 +270,10 @@ export type OrgUnitRead = {
      */
     short_code: string;
     /**
+     * Authorised Project Id
+     */
+    authorised_project_id: string | null;
+    /**
      * Nbs Id
      */
     nbs_id: number;
@@ -277,6 +295,10 @@ export type OrgUnitRequestModel = {
      * Short Code
      */
     short_code: string;
+    /**
+     * Authorised Project Id
+     */
+    authorised_project_id?: string | null;
     /**
      * Parent Id
      */
@@ -625,6 +647,36 @@ export type GetNbsNbsIdGetResponses = {
 };
 
 export type GetNbsNbsIdGetResponse = GetNbsNbsIdGetResponses[keyof GetNbsNbsIdGetResponses];
+
+export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutData = {
+    body: NbsAuthorisedProjectIdRequestModel;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/nbs/{id}/authorised-project-id';
+};
+
+export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutError = SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors[keyof SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors];
+
+export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses = {
+    /**
+     * Successful Response
+     */
+    200: NbsResponse;
+};
+
+export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponse = SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses[keyof SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses];
 
 export type GetBetreiberstandorteGetData = {
     body?: never;

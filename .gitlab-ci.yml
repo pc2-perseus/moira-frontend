@@ -3,9 +3,18 @@ default:
     - pc2-services
 
 stages:
+  - check
   - test
   - build
   - build-container-image
+
+check:
+  image: docker.io/library/node:26-alpine
+  stage: check
+  script:
+    - npm ci
+    - npm run typecheck
+    - npm run lint
 
 test:
   image: docker.io/library/node:26-alpine

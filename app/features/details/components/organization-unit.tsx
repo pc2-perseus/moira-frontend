@@ -12,6 +12,7 @@ import Loading from '@/features/details/components/loading'
 import Actions from '@/features/editor/components/organization-unit/actions'
 import Contingents from '@/features/contingents/components/organization-unit'
 import Subunits from '@/features/details/components/subunits'
+import Authorisation from '@/features/details/components/authorisation'
 
 export default function OrganizationUnit({
   unit,
@@ -46,7 +47,9 @@ export default function OrganizationUnit({
         name={unit.name}
         shortCode={unit.short_code}
         type="Organization unit"
-      />
+      >
+        <Authorisation value={unit.authorised_project_id} />
+      </Overview>
       <Contingents unit={unit} ancestors={ancestors} />
       <Subunits siteId={unit.nbs_id} parentId={unit.id} />
     </Layout>
