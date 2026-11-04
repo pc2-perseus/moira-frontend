@@ -19,6 +19,7 @@ import useFilterStore from '@/features/workspace/hooks/useFilterStore'
 import useCollapseStore from '@/features/workspace/hooks/useCollapseStore'
 
 export type Values = Pick<OrgUnitRequestModel, 'name' | 'short_code'> & {
+  authorised_project_id: string
   kind: 'organization' | 'research'
 }
 
@@ -67,13 +68,17 @@ export default function useUnitMutation(action: Editor) {
               : action.parent.id,
       }
       if (organization) {
+        const orgBody = {
+          ...body,
+          authorised_project_id: values!.authorised_project_id.trim() || null,
+        }
         const { data } =
           action.mode === 'create'
-            ? await createOrgunitOrgUnitPost({ ...options, body })
+            ? await createOrgunitOrgUnitPost({ ...options, body: orgBody })
             : await updateOrgUnitOrgUnitIdPut({
                 ...options,
                 path: { id: action.unit.id },
-                body,
+                body: orgBody,
               })
 
         return `organization:${data['org-unit'].id}`

@@ -20,6 +20,9 @@ export default function Edit({
   const [values, setValues] = useState({
     name: action.unit.name,
     short_code: action.unit.short_code,
+    authorised_project_id: isOrganization(action.unit)
+      ? (action.unit.authorised_project_id ?? '')
+      : '',
   })
   const kind = isOrganization(action.unit) ? 'organization' : 'research'
 
@@ -45,7 +48,7 @@ export default function Edit({
         }}
       >
         <fieldset disabled={mutation.isPending} className="space-y-4">
-          <Fields value={values} onChange={setValues} />
+          <Fields kind={kind} value={values} onChange={setValues} />
         </fieldset>
         {mutation.isError && (
           <Alert variant="destructive">{mutation.errorMessage}</Alert>

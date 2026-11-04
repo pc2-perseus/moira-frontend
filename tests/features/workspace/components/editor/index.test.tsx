@@ -115,14 +115,23 @@ beforeEach(() => {
       id: 10,
       name: 'Institute',
       short_code: 'INST',
+      authorised_project_id: null,
       nbs_id: 1,
       parent_id: null,
     },
-    { id: 11, name: 'Department', short_code: 'DEP', nbs_id: 1, parent_id: 10 },
+    {
+      id: 11,
+      name: 'Department',
+      short_code: 'DEP',
+      authorised_project_id: '123456',
+      nbs_id: 1,
+      parent_id: 10,
+    },
     {
       id: 20,
       name: 'Other Institute',
       short_code: 'OI',
+      authorised_project_id: null,
       nbs_id: 2,
       parent_id: null,
     },
@@ -181,6 +190,7 @@ beforeEach(() => {
   vi.mocked(createOrgunitOrgUnitPost).mockImplementation(async (options) => {
     const unit = {
       ...options.body,
+      authorised_project_id: options.body.authorised_project_id ?? null,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,
@@ -272,6 +282,12 @@ it.each([
     ).toBeDisabled()
     await userEvent.click(within(dialog).getByText(kind))
     await fill(dialog, '  New unit  ', '  NEW  ')
+    const projectId = within(dialog).queryByLabelText('Authorised project ID')
+    if (kind === 'Org unit') {
+      await userEvent.type(projectId!, '654321')
+    } else {
+      expect(projectId).not.toBeInTheDocument()
+    }
     await userEvent.click(
       within(dialog).getByRole('button', { name: 'Create' }),
     )
@@ -291,7 +307,15 @@ it.each([
         : createResearchUnitResearchUnitPost
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: parent === otherSite.name ? 2 : 1 },
-      body: { name: 'New unit', short_code: 'NEW', parent_id: parentId },
+      body:
+        kind === 'Org unit'
+          ? {
+              name: 'New unit',
+              short_code: 'NEW',
+              authorised_project_id: '654321',
+              parent_id: parentId,
+            }
+          : { name: 'New unit', short_code: 'NEW', parent_id: parentId },
       throwOnError: true,
     })
     if (kind === 'Research unit') {
@@ -304,18 +328,41 @@ it.each([
 )
 
 it.each([
-  { name: 'Department', id: 11, kind: 'org', parentId: 10 },
+  {
+    name: 'Department',
+    id: 11,
+    kind: 'org',
+    parentId: 10,
+    projectId: '123456',
+  },
   { name: 'Root research', id: 1, kind: 'research', parentId: null },
 ])(
   'edits $name without changing its type or parent',
-  async ({ name, id, kind, parentId }) => {
+  async ({ name, id, kind, parentId, projectId }) => {
     renderWorkspace()
     await screen.findByRole('button', { name })
     await choose(name)
+    if (kind === 'org') {
+      expect(screen.getByText('Authorised project ID')).toBeInTheDocument()
+      expect(screen.getByText(projectId!)).toBeInTheDocument()
+    } else {
+      expect(
+        screen.queryByText('Authorised project ID'),
+      ).not.toBeInTheDocument()
+    }
     await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
     const dialog = await screen.findByRole('dialog', { name: 'Edit unit' })
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
+    if (kind === 'org') {
+      expect(
+        within(dialog).getByLabelText('Authorised project ID'),
+      ).toHaveValue(projectId)
+    } else {
+      expect(
+        within(dialog).queryByLabelText('Authorised project ID'),
+      ).not.toBeInTheDocument()
+    }
     await fill(dialog, 'Renamed', 'REN')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await screen.findByRole('heading', { name: 'Renamed' })
@@ -326,7 +373,15 @@ it.each([
     expect(request).toHaveBeenCalledExactlyOnceWith({
       query: { nbs_id: 1 },
       path: { id },
-      body: { name: 'Renamed', short_code: 'REN', parent_id: parentId },
+      body:
+        kind === 'org'
+          ? {
+              name: 'Renamed',
+              short_code: 'REN',
+              authorised_project_id: projectId,
+              parent_id: parentId,
+            }
+          : { name: 'Renamed', short_code: 'REN', parent_id: parentId },
       throwOnError: true,
     })
   },
@@ -427,6 +482,7 @@ it('ignores a completed mutation after unmount without changing the new workspac
       })
       const unit = {
         ...options.body,
+        authorised_project_id: options.body.authorised_project_id ?? null,
         parent_id: options.body.parent_id ?? null,
         id: 90,
         nbs_id: options.query.nbs_id,

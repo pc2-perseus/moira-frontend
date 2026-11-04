@@ -1,12 +1,16 @@
 import { Input } from '@/components/ui/input'
-import type { OrgUnitRequestModel } from '@/lib/api'
+import type { Values } from '@/features/workspace/hooks/useUnitMutation'
+
+type FieldValues = Omit<Values, 'kind'>
 
 export default function Fields({
+  kind,
   value,
   onChange,
 }: {
-  value: Pick<OrgUnitRequestModel, 'name' | 'short_code'>
-  onChange: (value: Pick<OrgUnitRequestModel, 'name' | 'short_code'>) => void
+  kind: Values['kind']
+  value: FieldValues
+  onChange: (value: FieldValues) => void
 }) {
   return (
     <>
@@ -28,6 +32,22 @@ export default function Fields({
           }
         />
       </label>
+      {kind === 'organization' && (
+        <label className="block space-y-2 text-sm font-medium">
+          <span>Authorised project ID</span>
+          <Input
+            inputMode="numeric"
+            pattern="\d{6}"
+            maxLength={6}
+            placeholder="6 digits (optional)"
+            title="Exactly 6 digits"
+            value={value.authorised_project_id}
+            onChange={(event) =>
+              onChange({ ...value, authorised_project_id: event.target.value })
+            }
+          />
+        </label>
+      )}
     </>
   )
 }
