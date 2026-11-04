@@ -1,14 +1,18 @@
 import { Link } from 'react-router'
+import { FileQuestion } from 'lucide-react'
+import Status from '@/components/status'
 import { buttonVariants } from '@/components/ui/button'
 
 export default function NotFound() {
   return (
-    <main className="space-y-4">
-      <h1 className="text-3xl font-semibold">Page not found</h1>
-      <p className="text-muted-foreground">There is nothing at this address.</p>
+    <Status
+      icon={FileQuestion}
+      title="Page not found"
+      description="This page doesn't exist or has moved. Check the address or return home."
+    >
       <Link className={buttonVariants()} to="/">
         Go home
       </Link>
-    </main>
+    </Status>
   )
 }
