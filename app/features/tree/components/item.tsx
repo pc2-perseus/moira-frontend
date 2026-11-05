@@ -38,24 +38,25 @@ export default function Item({
           isSelected && 'bg-sidebar-accent text-sidebar-accent-foreground',
         )}
       >
+        {onToggleOpen && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-xs"
+            onClick={onToggleOpen}
+            className="ml-2 shrink-0"
+          >
+            {isOpen ? <ChevronDown /> : <ChevronRight />}
+            <span className="sr-only">
+              {isOpen ? 'Collapse' : 'Expand'} {name}
+            </span>
+          </Button>
+        )}
         <Link
           to={to}
           onClick={() => setOpenMobile(false)}
           className="focus-visible:ring-sidebar-ring flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left text-sm outline-none focus-visible:ring-2"
         >
-          {onToggleOpen && (
-            <Button
-              variant="ghost"
-              size="icon-xs"
-              onClick={onToggleOpen}
-              className="mr-0 shrink-0"
-            >
-              {isOpen ? <ChevronDown /> : <ChevronRight />}
-              <span className="sr-only">
-                {isOpen ? 'Collapse' : 'Expand'} {name}
-              </span>
-            </Button>
-          )}
           <Icon
             className={cn(
               'text-muted-foreground size-4 shrink-0',
