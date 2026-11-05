@@ -27,7 +27,7 @@ export function getSitePhases(data: Data): AllocationPhase[] {
         const days =
           (Date.parse(budget.end_date) - Date.parse(budget.start_date)) /
           86_400_000
-        value /= days
+        value = (value / days) * 365
       }
 
       return { budget, resource, duplicate, value, weight: 0 }

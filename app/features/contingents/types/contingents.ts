@@ -12,7 +12,7 @@ export type AllocationRow = {
   resource: ResourceRead
   duplicate: boolean
   weight: number
-  // Display amount: base units per day for cumulative resources, base units for snapshots.
+  // Display amount: base units per year for cumulative resources, base units for snapshots.
   value: number
   missing?: OrganizationUnitRead[]
 }

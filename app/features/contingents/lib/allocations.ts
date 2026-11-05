@@ -86,7 +86,7 @@ export function getAllocations(
         const days =
           (Date.parse(period.end_date) - Date.parse(period.start_date)) /
           86_400_000
-        value /= days
+        value = (value / days) * 365
       }
       const row: AllocationRow = {
         budget,
