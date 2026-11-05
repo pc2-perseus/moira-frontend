@@ -8,6 +8,7 @@ export default function useDeleteResearchUnit() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Research unit deleted' },
     mutationFn: async (unit: ResearchUnitRead) => {
       await deleteResearchUnitResearchUnitIdDelete({
         path: { id: unit.id },

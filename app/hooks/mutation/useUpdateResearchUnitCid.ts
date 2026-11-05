@@ -5,6 +5,7 @@ export default function useUpdateResearchUnitCid() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'CID updated' },
     mutationFn: async ({
       unitId,
       providerId,

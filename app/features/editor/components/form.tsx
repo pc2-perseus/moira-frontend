@@ -3,25 +3,21 @@ import { yupResolver } from '@hookform/resolvers/yup'
 import { Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import { Alert } from '@/components/ui/alert'
 import Dialog from '@/components/ui/dialog'
 import Fields from '@/features/editor/components/fields'
 import { unitSchema } from '@/features/editor/schema/unit'
 import type { UnitValues } from '@/features/editor/types/forms'
-import { errorMessage } from '@/lib/error'
 
 export default function Form({
   title,
   values,
   pending,
-  error,
   onSubmit,
   onClose,
 }: {
   title: string
   values: UnitValues
   pending: boolean
-  error: unknown
   onSubmit: (values: UnitValues) => void
   onClose: () => void
 }) {
@@ -46,9 +42,6 @@ export default function Form({
           <fieldset disabled={pending} className="space-y-4">
             <Fields />
           </fieldset>
-          {!!error && (
-            <Alert variant="destructive">{errorMessage(error)}</Alert>
-          )}
           <div className="flex justify-end gap-2">
             <Button
               type="button"

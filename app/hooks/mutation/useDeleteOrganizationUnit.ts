@@ -8,6 +8,7 @@ export default function useDeleteOrganizationUnit() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Organization unit deleted' },
     mutationFn: async (unit: OrganizationUnitRead) => {
       await deleteOrganizationUnit({
         path: { id: unit.id },

@@ -14,7 +14,6 @@ export default function Create({ action }: { action: Editor }) {
       title="Create research unit"
       values={{ name: '', short_code: '' }}
       pending={mutation.isPending}
-      error={mutation.error}
       onClose={close}
       onSubmit={(values) =>
         mutation.mutate(

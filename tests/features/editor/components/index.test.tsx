@@ -557,9 +557,8 @@ it('preserves entered values and allows retry after a server validation error', 
   const dialog = await add()
   await fill(dialog)
   await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
-  expect(await within(dialog).findByRole('alert')).toHaveTextContent(
-    'Name rejected',
-  )
+  expect(await screen.findByText('Name rejected')).toBeInTheDocument()
+  expect(within(dialog).queryByRole('alert')).not.toBeInTheDocument()
   expect(within(dialog).getByLabelText('Name')).toHaveValue('New unit')
   await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
   await screen.findByRole('heading', { name: 'New unit' })

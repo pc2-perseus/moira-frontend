@@ -1,10 +1,8 @@
 import { useState } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
-import { errorMessage } from '@/lib/error'
 import { FormProvider, useForm, useWatch } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import { Save, X } from 'lucide-react'
-import { Alert } from '@/components/ui/alert.tsx'
 import { Button } from '@/components/ui/button.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
 import Row from '@/features/contingents/components/editor/row.tsx'
@@ -62,17 +60,6 @@ export default function Editor({
   })
   const pending =
     useIsMutating({ mutationKey: ['contingents', siteId, 'save'] }) > 0
-  const error = mutation.error
-  let message = ''
-  if (error) {
-    message = errorMessage(
-      error,
-      'Unable to save this contingent. Please try again.',
-    )
-    if ('allocationLabel' in error) {
-      message = String(error.allocationLabel) + ': ' + message
-    }
-  }
   const editable = fields.filter((field) => field.start_date !== null)
   const first = editable[0]
   const period =
@@ -105,12 +92,6 @@ export default function Editor({
               ))}
             </Table>
           </fieldset>
-          {message && (
-            <Alert variant="destructive">
-              {message} Saved rows are kept; retry to save the remaining
-              changes.
-            </Alert>
-          )}
           <div className="flex justify-end gap-2">
             <Button
               type="button"

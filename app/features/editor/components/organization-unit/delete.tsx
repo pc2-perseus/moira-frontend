@@ -14,7 +14,6 @@ export default function Delete({ unit }: { unit: OrganizationUnitRead }) {
       name={unit.name}
       description="This permanently deletes this unit, all its descendant organization units and research units, and their provider links. Providers are retained. This action cannot be undone."
       pending={mutation.isPending}
-      error={mutation.error}
       onClose={close}
       onDelete={() =>
         mutation.mutate(unit, {

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { QueryClientProvider } from '@tanstack/react-query'
+import { Toaster } from 'sonner'
 import Auth from '@/components/shell/auth'
 import { createQueryClient } from '@/lib/query-client'
 import './app.css'
@@ -14,6 +15,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Auth />
+      <Toaster position="top-center" richColors />
     </QueryClientProvider>
   )
 }

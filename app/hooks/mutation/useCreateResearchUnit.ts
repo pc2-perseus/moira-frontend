@@ -8,6 +8,7 @@ export default function useCreateResearchUnit() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Research unit created' },
     mutationFn: async ({
       siteId,
       body,

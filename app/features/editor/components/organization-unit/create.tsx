@@ -14,7 +14,6 @@ export default function Create({ action }: { action: Editor }) {
       title="Create organization unit"
       values={{ name: '', short_code: '', authorisation_id: '' }}
       pending={mutation.isPending}
-      error={mutation.error}
       onClose={close}
       onSubmit={({ authorisation_id, ...values }) =>
         mutation.mutate(

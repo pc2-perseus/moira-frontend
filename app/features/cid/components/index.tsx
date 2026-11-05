@@ -62,7 +62,6 @@ export default function Cid({
             <Form
               cid={query.data.cid}
               pending={mutation.isPending}
-              error={mutation.error}
               onClose={() => setOpen(false)}
               onSubmit={(cid) =>
                 mutation.mutate(

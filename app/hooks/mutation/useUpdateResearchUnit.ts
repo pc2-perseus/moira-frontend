@@ -9,6 +9,7 @@ export default function useUpdateResearchUnit() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Research unit updated' },
     mutationFn: async ({
       unit,
       body,

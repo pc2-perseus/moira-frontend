@@ -4,6 +4,7 @@ import {
   deleteContingentContingentDelete,
 } from '@/lib/api'
 import type { Change, Target } from '@/features/contingents/types/contingents'
+import { errorMessage } from '@/lib/error'
 
 export default function useContingentMutation(
   siteId: number,
@@ -13,6 +14,22 @@ export default function useContingentMutation(
   const client = useQueryClient()
 
   return useMutation({
+    meta: {
+      successMessage: 'Contingents saved',
+      errorMessage: (error) => {
+        let message = errorMessage(
+          error,
+          'Unable to save this contingent. Please try again.',
+        )
+        if (error instanceof Error && 'allocationLabel' in error) {
+          message = String(error.allocationLabel) + ': ' + message
+        }
+
+        return (
+          message + ' Saved rows are kept; retry to save the remaining changes.'
+        )
+      },
+    },
     mutationKey: ['contingents', siteId, 'save'],
     mutationFn: async (changes: Change[]) => {
       try {

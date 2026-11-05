@@ -16,7 +16,6 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
         authorisation_id: unit.authorised_project_id ?? '',
       }}
       pending={mutation.isPending}
-      error={mutation.error}
       onClose={close}
       onSubmit={({ authorisation_id, ...values }) =>
         mutation.mutate(

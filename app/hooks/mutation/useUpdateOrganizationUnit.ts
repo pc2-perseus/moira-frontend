@@ -9,6 +9,7 @@ export default function useUpdateOrganizationUnit() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Organization unit updated' },
     mutationFn: async ({
       unit,
       body,

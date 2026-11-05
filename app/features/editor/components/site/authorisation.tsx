@@ -4,13 +4,11 @@ import { Save } from 'lucide-react'
 import type { NbsRead } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import { Alert } from '@/components/ui/alert'
 import Dialog from '@/components/ui/dialog'
 import AuthorisationField from '@/features/editor/components/authorisation'
 import useAuthorisationStore from '@/features/editor/hooks/site/useAuthorisationStore'
 import { authorisationSchema } from '@/features/editor/schema/authorisation'
 import useUpdateAuthorisation from '@/hooks/mutation/useUpdateAuthorisation'
-import { errorMessage } from '@/lib/error'
 
 export default function Authorisation({ site }: { site: NbsRead }) {
   const mutation = useUpdateAuthorisation()
@@ -44,9 +42,6 @@ export default function Authorisation({ site }: { site: NbsRead }) {
           <fieldset disabled={mutation.isPending}>
             <AuthorisationField site />
           </fieldset>
-          {mutation.isError && (
-            <Alert variant="destructive">{errorMessage(mutation.error)}</Alert>
-          )}
           <div className="flex justify-end gap-2">
             <Button
               type="button"

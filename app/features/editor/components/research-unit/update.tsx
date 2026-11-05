@@ -12,7 +12,6 @@ export default function Update({ unit }: { unit: ResearchUnitRead }) {
       title="Edit research unit"
       values={{ name: unit.name, short_code: unit.short_code }}
       pending={mutation.isPending}
-      error={mutation.error}
       onClose={close}
       onSubmit={(values) =>
         mutation.mutate(

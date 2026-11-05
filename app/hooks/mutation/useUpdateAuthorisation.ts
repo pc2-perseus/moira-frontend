@@ -5,6 +5,7 @@ export default function useUpdateAuthorisation() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Authorisation updated' },
     mutationFn: async ({
       siteId,
       authorisation_id,

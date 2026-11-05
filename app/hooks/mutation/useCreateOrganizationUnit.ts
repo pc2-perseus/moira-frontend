@@ -8,6 +8,7 @@ export default function useCreateOrganizationUnit() {
   const client = useQueryClient()
 
   return useMutation({
+    meta: { successMessage: 'Organization unit created' },
     mutationFn: async ({
       siteId,
       body,
