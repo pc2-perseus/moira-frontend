@@ -323,6 +323,26 @@ export type OrgUnitsResponse = {
 };
 
 /**
+ * ResearchUnitCIDRequestModel
+ */
+export type ResearchUnitCidRequestModel = {
+    /**
+     * Cid
+     */
+    cid: string | null;
+};
+
+/**
+ * ResearchUnitCIDResponse
+ */
+export type ResearchUnitCidResponse = {
+    /**
+     * Cid
+     */
+    cid: string | null;
+};
+
+/**
  * ResearchUnitRead
  */
 export type ResearchUnitRead = {
@@ -475,6 +495,12 @@ export type User = {
      * Nbs Access
      */
     nbs_access: {
+        [key: string]: Array<string>;
+    };
+    /**
+     * Authorised Project Ids
+     */
+    authorised_project_ids?: {
         [key: string]: Array<string>;
     };
     /**
@@ -1062,6 +1088,76 @@ export type UpdateResearchUnitResearchUnitIdPutResponses = {
 };
 
 export type UpdateResearchUnitResearchUnitIdPutResponse = UpdateResearchUnitResearchUnitIdPutResponses[keyof UpdateResearchUnitResearchUnitIdPutResponses];
+
+export type GetResearchUnitCidResearchUnitIdCidGetData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query: {
+        /**
+         * Betreiberstandort Id
+         */
+        betreiberstandort_id: number;
+    };
+    url: '/research-unit/{id}/cid';
+};
+
+export type GetResearchUnitCidResearchUnitIdCidGetErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type GetResearchUnitCidResearchUnitIdCidGetError = GetResearchUnitCidResearchUnitIdCidGetErrors[keyof GetResearchUnitCidResearchUnitIdCidGetErrors];
+
+export type GetResearchUnitCidResearchUnitIdCidGetResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResearchUnitCidResponse;
+};
+
+export type GetResearchUnitCidResearchUnitIdCidGetResponse = GetResearchUnitCidResearchUnitIdCidGetResponses[keyof GetResearchUnitCidResearchUnitIdCidGetResponses];
+
+export type SetResearchUnitCidResearchUnitIdCidPutData = {
+    body: ResearchUnitCidRequestModel;
+    path: {
+        /**
+         * Id
+         */
+        id: number;
+    };
+    query: {
+        /**
+         * Betreiberstandort Id
+         */
+        betreiberstandort_id: number;
+    };
+    url: '/research-unit/{id}/cid';
+};
+
+export type SetResearchUnitCidResearchUnitIdCidPutErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type SetResearchUnitCidResearchUnitIdCidPutError = SetResearchUnitCidResearchUnitIdCidPutErrors[keyof SetResearchUnitCidResearchUnitIdCidPutErrors];
+
+export type SetResearchUnitCidResearchUnitIdCidPutResponses = {
+    /**
+     * Successful Response
+     */
+    200: ResearchUnitCidResponse;
+};
+
+export type SetResearchUnitCidResearchUnitIdCidPutResponse = SetResearchUnitCidResearchUnitIdCidPutResponses[keyof SetResearchUnitCidResearchUnitIdCidPutResponses];
 
 export type GetResourcesResourceGetData = {
     body?: never;

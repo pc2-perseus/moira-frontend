@@ -11,7 +11,11 @@ export default function Providers({
   data,
 }: {
   title: string
-  children: (data: Data, now: number) => ReactNode
+  children: (
+    data: Data,
+    now: number,
+    provider: BetreiberStandortRead,
+  ) => ReactNode
   providers: BetreiberStandortRead[]
   data: Data
 }) {
@@ -55,7 +59,7 @@ export default function Providers({
             ))}
           </Tabs.List>
           <Tabs.Panel key={provider.id} value={provider.id}>
-            {children(scoped, now)}
+            {children(scoped, now, provider)}
           </Tabs.Panel>
         </Tabs.Root>
       ) : (

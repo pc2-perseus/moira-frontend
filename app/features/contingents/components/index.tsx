@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { BetreiberStandortRead } from '@/lib/api'
 import { RefreshCw } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -17,7 +18,11 @@ export default function Contingents({
 }: {
   siteId: number
   title?: string
-  children: (data: Data, now: number) => ReactNode
+  children: (
+    data: Data,
+    now: number,
+    provider: BetreiberStandortRead,
+  ) => ReactNode
 }) {
   const resources = useResources(siteId)
   const budgets = useNbsContingents(siteId)

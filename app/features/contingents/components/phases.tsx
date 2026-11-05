@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
+import { Pencil } from 'lucide-react'
 import type {
   ContingentRead,
   OrgUnitRead as OrganizationUnitRead,
 } from '@/lib/api'
+import { Button } from '@/components/ui/button'
 import Editor from '@/features/contingents/components/editor'
 import Timeline from '@/features/contingents/components/timeline'
 import Action from '@/features/contingents/components/timeline/action'
@@ -21,6 +23,7 @@ export default function Phases({
   allocations,
   ancestors,
   now,
+  actions,
 }: {
   siteId: number
   target: Target
@@ -28,25 +31,44 @@ export default function Phases({
   allocations: ContingentRead[]
   ancestors: OrganizationUnitRead[]
   now: number
+  actions?: ReactNode
 }) {
   const { phases, fields } = getAllocations(data, allocations, ancestors, now)
   const [draft, setDraft] = useState<AllocationField[] | null>(null)
   const pending =
     useIsMutating({ mutationKey: ['contingents', siteId, 'save'] }) > 0
+  const canChange = fields.some((field) => field.start_date !== null)
+  const showActions = !!actions || (!draft && canChange)
 
   return (
     <Timeline phases={phases} now={now} showWeight>
-      {draft ? (
-        <Editor
-          siteId={siteId}
-          target={target}
-          fields={draft}
-          onClose={() => setDraft(null)}
-        />
-      ) : (
-        fields.some((field) => field.start_date !== null) && (
-          <Action disabled={pending} onClick={() => setDraft(fields)} />
-        )
+      {(showActions || draft !== null) && (
+        <>
+          {showActions && (
+            <Action>
+              {!draft && canChange && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={pending}
+                  onClick={() => setDraft(fields)}
+                >
+                  <Pencil /> Change contingents
+                </Button>
+              )}
+              {actions}
+            </Action>
+          )}
+          {draft && (
+            <Editor
+              siteId={siteId}
+              target={target}
+              fields={draft}
+              onClose={() => setDraft(null)}
+            />
+          )}
+        </>
       )}
     </Timeline>
   )
