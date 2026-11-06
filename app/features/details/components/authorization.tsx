@@ -9,7 +9,7 @@ export default function Authorization({
 }) {
   return (
     <div>
-      <dt className="text-muted-foreground text-xs">Authorized project ID</dt>
+      <dt className="text-muted-foreground text-xs">Authorized group ID</dt>
       <dd className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium">
         {value ?? '–'}
         {children}

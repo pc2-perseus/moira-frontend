@@ -17,10 +17,10 @@ export default function Site({ site }: { site: NbsRead }) {
     <Layout>
       <Header name={site.name} shortCode={site.short_code} icon={Landmark} />
       <Overview name={site.name} shortCode={site.short_code} type="Site">
-        <Authorization value={site.authorised_project_id}>
+        <Authorization value={site.authorized_group_id}>
           <Button variant="outline" size="xs" onClick={() => edit(site)}>
             <Pencil />
-            {site.authorised_project_id ? 'Change' : 'Set'}
+            {site.authorized_group_id ? 'Change' : 'Set'}
           </Button>
         </Authorization>
       </Overview>

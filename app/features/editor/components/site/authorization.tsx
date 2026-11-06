@@ -15,13 +15,13 @@ export default function Authorization({ site }: { site: NbsRead }) {
   const close = useAuthorizationStore((state) => state.reset)
   const form = useForm({
     resolver: yupResolver(authorizationSchema),
-    defaultValues: { authorization_id: site.authorised_project_id ?? '' },
+    defaultValues: { authorization_id: site.authorized_group_id ?? '' },
     mode: 'onChange',
   })
 
   return (
     <Dialog
-      title="Authorized project ID"
+      title="Authorized group ID"
       pending={mutation.isPending}
       isOpen
       onClose={close}

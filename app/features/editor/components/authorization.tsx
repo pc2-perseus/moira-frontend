@@ -20,7 +20,7 @@ export default function Authorization({ site = false }: { site?: boolean }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-1.5 text-sm font-medium">
-        <label htmlFor={id}>Authorized project ID</label>
+        <label htmlFor={id}>Authorized group ID</label>
         <Tooltip>
           <TooltipTrigger
             type="button"
@@ -29,7 +29,7 @@ export default function Authorization({ site = false }: { site?: boolean }) {
             <Info className="size-4" />
           </TooltipTrigger>
           <TooltipContent side="right" className="max-w-xs">
-            PIs and PCs with an entitlement for this project ID may edit the
+            PIs and PCs with an entitlement for this group ID may edit the
             contingents of{' '}
             {site
               ? 'all organization units and research units of this site'

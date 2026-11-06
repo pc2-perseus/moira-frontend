@@ -59,7 +59,7 @@ vi.mock('@/lib/api', () => ({
   updateResearchUnitResearchUnitIdPut: vi.fn(),
   deleteOrgUnitOrgUnitIdDelete: vi.fn(),
   deleteResearchUnitResearchUnitIdDelete: vi.fn(),
-  setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut: vi.fn(),
+  setAuthorizedGroupIdNbsIdAuthorizedGroupIdPut: vi.fn(),
 }))
 
 const site = {
@@ -67,14 +67,14 @@ const site = {
   name: 'Main site',
   short_code: 'MAIN',
   id_for_cid: '01',
-  authorised_project_id: null,
+  authorized_group_id: null,
 }
 const otherSite = {
   id: 2,
   name: 'Other site',
   short_code: 'OTHER',
   id_for_cid: '02',
-  authorised_project_id: null,
+  authorized_group_id: null,
 }
 let organizationUnits: OrganizationUnitRead[]
 let researchUnits: ResearchUnitRead[]
@@ -151,7 +151,7 @@ beforeEach(() => {
       id: 10,
       name: 'Institute',
       short_code: 'INST',
-      authorised_project_id: null,
+      authorized_group_id: null,
       nbs_id: 1,
       parent_id: null,
     },
@@ -161,13 +161,13 @@ beforeEach(() => {
       short_code: 'DEP',
       nbs_id: 1,
       parent_id: 10,
-      authorised_project_id: '000123',
+      authorized_group_id: '000123',
     },
     {
       id: 20,
       name: 'Other Institute',
       short_code: 'OI',
-      authorised_project_id: null,
+      authorized_group_id: null,
       nbs_id: 2,
       parent_id: null,
     },
@@ -263,7 +263,7 @@ beforeEach(() => {
   vi.mocked(createOrganizationUnit).mockImplementation(async (options) => {
     const unit = {
       ...options.body,
-      authorised_project_id: options.body.authorised_project_id ?? null,
+      authorized_group_id: options.body.authorized_group_id ?? null,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,
@@ -352,7 +352,7 @@ it.each([
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
     await fill(dialog, '  New unit  ', '  NEW  ')
     if (kind === 'Organization unit') {
-      const field = within(dialog).getByLabelText('Authorized project ID')
+      const field = within(dialog).getByLabelText('Authorized group ID')
       await userEvent.type(field, '123')
       expect(
         within(dialog).getByRole('button', { name: 'Save' }),
@@ -364,7 +364,7 @@ it.each([
       await userEvent.type(field, '000456')
     } else {
       expect(
-        within(dialog).queryByLabelText('Authorized project ID'),
+        within(dialog).queryByLabelText('Authorized group ID'),
       ).not.toBeInTheDocument()
     }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
@@ -391,7 +391,7 @@ it.each([
         short_code: 'NEW',
         parent_id: parentId,
         ...(kind === 'Organization unit' && {
-          authorised_project_id: '000456',
+          authorized_group_id: '000456',
         }),
       },
       throwOnError: true,
@@ -437,12 +437,12 @@ it.each([
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
     if (kind === 'organization-unit') {
-      expect(
-        within(dialog).getByLabelText('Authorized project ID'),
-      ).toHaveValue('000123')
+      expect(within(dialog).getByLabelText('Authorized group ID')).toHaveValue(
+        '000123',
+      )
     } else {
       expect(
-        within(dialog).queryByLabelText('Authorized project ID'),
+        within(dialog).queryByLabelText('Authorized group ID'),
       ).not.toBeInTheDocument()
     }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
@@ -461,7 +461,7 @@ it.each([
         short_code: 'REN',
         parent_id: parentId,
         ...(kind === 'organization-unit' && {
-          authorised_project_id: '000123',
+          authorized_group_id: '000123',
         }),
       },
       throwOnError: true,
@@ -470,9 +470,7 @@ it.each([
       expect(await screen.findByText('000123')).toBeInTheDocument()
       await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
       const edit = await screen.findByRole('dialog', { name: title })
-      await userEvent.clear(
-        within(edit).getByLabelText('Authorized project ID'),
-      )
+      await userEvent.clear(within(edit).getByLabelText('Authorized group ID'))
       await userEvent.click(within(edit).getByRole('button', { name: 'Save' }))
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
       expect(request).toHaveBeenLastCalledWith({
@@ -482,7 +480,7 @@ it.each([
           name: 'Renamed',
           short_code: 'REN',
           parent_id: parentId,
-          authorised_project_id: null,
+          authorized_group_id: null,
         },
         throwOnError: true,
       })
@@ -596,7 +594,7 @@ it('ignores a completed mutation after unmount without changing the new page', a
     })
     const unit = {
       ...options.body,
-      authorised_project_id: options.body.authorised_project_id ?? null,
+      authorized_group_id: options.body.authorized_group_id ?? null,
       parent_id: options.body.parent_id ?? null,
       id: 90,
       nbs_id: options.query.nbs_id,

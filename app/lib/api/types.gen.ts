@@ -124,13 +124,13 @@ export type HttpValidationError = {
 };
 
 /**
- * NBSAuthorisedProjectIdRequestModel
+ * NBSAuthorizedGroupIdRequestModel
  */
-export type NbsAuthorisedProjectIdRequestModel = {
+export type NbsAuthorizedGroupIdRequestModel = {
     /**
-     * Authorised Project Id
+     * Authorized Group Id
      */
-    authorised_project_id: string | null;
+    authorized_group_id: string | null;
 };
 
 /**
@@ -241,9 +241,9 @@ export type NbsRead = {
      */
     id_for_cid: string;
     /**
-     * Authorised Project Id
+     * Authorized Group Id
      */
-    authorised_project_id: string | null;
+    authorized_group_id: string | null;
 };
 
 /**
@@ -270,9 +270,9 @@ export type OrgUnitRead = {
      */
     short_code: string;
     /**
-     * Authorised Project Id
+     * Authorized Group Id
      */
-    authorised_project_id: string | null;
+    authorized_group_id: string | null;
     /**
      * Nbs Id
      */
@@ -296,9 +296,9 @@ export type OrgUnitRequestModel = {
      */
     short_code: string;
     /**
-     * Authorised Project Id
+     * Authorized Group Id
      */
-    authorised_project_id?: string | null;
+    authorized_group_id?: string | null;
     /**
      * Parent Id
      */
@@ -498,9 +498,9 @@ export type User = {
         [key: string]: Array<string>;
     };
     /**
-     * Authorised Project Ids
+     * Authorized Group Ids
      */
-    authorised_project_ids?: {
+    authorized_group_ids?: {
         [key: string]: Array<string>;
     };
     /**
@@ -674,8 +674,8 @@ export type GetNbsNbsIdGetResponses = {
 
 export type GetNbsNbsIdGetResponse = GetNbsNbsIdGetResponses[keyof GetNbsNbsIdGetResponses];
 
-export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutData = {
-    body: NbsAuthorisedProjectIdRequestModel;
+export type SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutData = {
+    body: NbsAuthorizedGroupIdRequestModel;
     path: {
         /**
          * Id
@@ -683,26 +683,26 @@ export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutData = {
         id: number;
     };
     query?: never;
-    url: '/nbs/{id}/authorised-project-id';
+    url: '/nbs/{id}/authorized-group-id';
 };
 
-export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors = {
+export type SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutErrors = {
     /**
      * Validation Error
      */
     422: HttpValidationError;
 };
 
-export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutError = SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors[keyof SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutErrors];
+export type SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutError = SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutErrors[keyof SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutErrors];
 
-export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses = {
+export type SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponses = {
     /**
      * Successful Response
      */
     200: NbsResponse;
 };
 
-export type SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponse = SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses[keyof SetAuthorisedProjectIdNbsIdAuthorisedProjectIdPutResponses];
+export type SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponse = SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponses[keyof SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponses];
 
 export type GetBetreiberstandorteGetData = {
     body?: never;

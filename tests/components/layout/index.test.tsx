@@ -41,7 +41,7 @@ it('resets temporary UI state when leaving the shared layout', () => {
       name: 'Main site',
       short_code: 'MAIN',
       id_for_cid: '01',
-      authorised_project_id: null,
+      authorized_group_id: null,
     })
     collapseStore.getState().toggle('site:1')
   })

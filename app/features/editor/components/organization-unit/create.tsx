@@ -21,7 +21,7 @@ export default function Create({ action }: { action: Editor }) {
             siteId: action.siteId,
             body: {
               ...values,
-              authorised_project_id: authorization_id || null,
+              authorized_group_id: authorization_id || null,
               parent_id: action.parentId,
             },
           },

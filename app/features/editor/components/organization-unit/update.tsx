@@ -13,7 +13,7 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
       values={{
         name: unit.name,
         short_code: unit.short_code,
-        authorization_id: unit.authorised_project_id ?? '',
+        authorization_id: unit.authorized_group_id ?? '',
       }}
       pending={mutation.isPending}
       onClose={close}
@@ -23,7 +23,7 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
             unit,
             body: {
               ...values,
-              authorised_project_id: authorization_id || null,
+              authorized_group_id: authorization_id || null,
               parent_id: unit.parent_id,
             },
           },

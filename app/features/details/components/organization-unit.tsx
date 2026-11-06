@@ -48,7 +48,7 @@ export default function OrganizationUnit({
         shortCode={unit.short_code}
         type="Organization unit"
       >
-        <Authorization value={unit.authorised_project_id} />
+        <Authorization value={unit.authorized_group_id} />
       </Overview>
       <Contingents unit={unit} ancestors={ancestors} />
       <Subunits siteId={unit.nbs_id} parentId={unit.id} />
