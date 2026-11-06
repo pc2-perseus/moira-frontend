@@ -17,6 +17,7 @@ export default function ResearchUnit({
     <Contingents siteId={unit.nbs_id}>
       {(data, now, provider) => (
         <Phases
+          key={`research-unit:${unit.id}`}
           siteId={unit.nbs_id}
           target={{ research_unit_id: unit.id }}
           data={data}

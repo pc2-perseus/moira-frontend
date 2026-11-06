@@ -13,6 +13,7 @@ export default function OrganizationUnit({
     <Contingents siteId={unit.nbs_id}>
       {(data, now) => (
         <Phases
+          key={`organization-unit:${unit.id}`}
           siteId={unit.nbs_id}
           target={{ org_unit_id: unit.id }}
           data={data}
