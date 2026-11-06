@@ -38,16 +38,26 @@ export default function Subunits({
       </div>
     )
   }
+  const organizationUnitIds = new Set(
+    organizationUnits.data.map((unit) => unit.id),
+  )
+  function matchesParent(parent: number | null) {
+    if (parentId !== null) {
+      return parent === parentId
+    }
+
+    return parent === null || !organizationUnitIds.has(parent)
+  }
   const entries = [
     ...organizationUnits.data
-      .filter((child) => child.parent_id === parentId)
+      .filter((child) => matchesParent(child.parent_id))
       .map((record) => ({
         record,
         to: '/organization-unit/' + record.id,
         icon: Building2,
       })),
     ...researchUnits.data
-      .filter((child) => child.parent_id === parentId)
+      .filter((child) => matchesParent(child.parent_id))
       .map((record) => ({
         record,
         to: '/research-unit/' + record.id,

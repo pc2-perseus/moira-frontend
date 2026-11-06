@@ -18,10 +18,20 @@ export default function Site({ site }: { site: NbsRead }) {
   useReveal(site.id, organizationUnitQuery.data, researchUnitQuery.data)
   const route = useSelection()
   const [isCollapsed, toggleCollapsed] = useCollapse('site:' + site.id)
+  const organizationUnitIds = new Set(
+    organizationUnitQuery.data?.map((unit) => unit.id),
+  )
+  function isRoot(parentId: number | null) {
+    return (
+      parentId === null ||
+      (organizationUnitQuery.data !== undefined &&
+        !organizationUnitIds.has(parentId))
+    )
+  }
   const organizationUnits =
-    organizationUnitQuery.data?.filter((unit) => unit.parent_id === null) ?? []
+    organizationUnitQuery.data?.filter((unit) => isRoot(unit.parent_id)) ?? []
   const researchUnits =
-    researchUnitQuery.data?.filter((unit) => unit.parent_id === null) ?? []
+    researchUnitQuery.data?.filter((unit) => isRoot(unit.parent_id)) ?? []
   const pending = organizationUnitQuery.isPending || researchUnitQuery.isPending
   const failed = organizationUnitQuery.isError || researchUnitQuery.isError
   const hasChildren =
