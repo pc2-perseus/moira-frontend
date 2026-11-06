@@ -81,12 +81,11 @@ export function getAllocations(
       )
       let value = allocation?.absolute_value ?? 0
       if (resource.type === 'cumulative') {
-        // A saved allocation may span several displayed timeline tables.
-        const period = allocation ?? budget
+        // absolute_value represents a share of the full budget.
         const days =
-          (Date.parse(period.end_date) - Date.parse(period.start_date)) /
+          (Date.parse(budget.end_date) - Date.parse(budget.start_date)) /
           86_400_000
-        value = (value / days) * 365
+        value = (value * 365) / days
       }
       const row: AllocationRow = {
         budget,
