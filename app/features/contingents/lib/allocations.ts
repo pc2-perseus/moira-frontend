@@ -16,6 +16,7 @@ export function getAllocations(
   selected: ContingentRead[],
   ancestors: OrganizationUnitRead[],
   now: number,
+  siblings?: ContingentRead[],
 ) {
   const phases: AllocationPhase[] = []
   const fields: AllocationField[] = []
@@ -87,12 +88,33 @@ export function getAllocations(
           86_400_000
         value = (value * 365) / days
       }
+      let percentage: number | undefined
+      if (siblings !== undefined) {
+        percentage = 0
+        if (allocation) {
+          // Match the backend's calculation at the saved phase's start.
+          const at = Date.parse(allocation.start_date)
+          let total = 0
+          for (const sibling of siblings) {
+            if (
+              sibling.nbs_contingent_id === budget.id &&
+              Date.parse(sibling.start_date) <= at &&
+              at < Date.parse(sibling.end_date)
+            ) {
+              total += sibling.relative_share
+            }
+          }
+          percentage =
+            total > 0 ? (allocation.relative_share * 100) / total : undefined
+        }
+      }
       const row: AllocationRow = {
         budget,
         resource,
         duplicate,
         weight: allocation?.relative_share ?? 0,
         value,
+        percentage,
       }
       if (row.weight > 0 && end > now) {
         const active = data.phases.filter(

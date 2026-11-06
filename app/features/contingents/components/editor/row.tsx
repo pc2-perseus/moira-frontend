@@ -1,17 +1,11 @@
 import { useFormContext } from 'react-hook-form'
 import { Input } from '@/components/ui/input.tsx'
-import { amount, date } from '@/features/contingents/lib/contingents.ts'
+import { date } from '@/features/contingents/lib/contingents.ts'
 import type { AllocationField } from '@/features/contingents/types/contingents.ts'
 import type { ContingentValues } from '@/features/contingents/types/forms'
 import { cn } from '@/lib/utils.ts'
 
-export default function Row({
-  field,
-  showDates,
-}: {
-  field: AllocationField
-  showDates: boolean
-}) {
+export default function Row({ field }: { field: AllocationField }) {
   const {
     register,
     formState: { errors },
@@ -28,11 +22,6 @@ export default function Row({
           <p className="text-muted-foreground mt-1 text-xs">
             {date(field.budget.start_date)} – {date(field.budget.end_date)} · #
             {field.budget.id}
-          </p>
-        )}
-        {showDates && field.start_date !== null && (
-          <p className="text-muted-foreground mt-1 text-xs">
-            Effective {date(field.start_date)} – {date(field.budget.end_date)}
           </p>
         )}
       </td>
@@ -55,9 +44,6 @@ export default function Row({
         {error && (
           <p className="text-destructive mt-1 text-xs">{error.message}</p>
         )}
-      </td>
-      <td className="px-5 py-4 text-right tabular-nums">
-        {editable ? '—' : amount(0, field.resource)}
       </td>
     </tr>
   )

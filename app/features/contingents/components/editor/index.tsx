@@ -6,7 +6,7 @@ import { Save, X } from 'lucide-react'
 import { Button } from '@/components/ui/button.tsx'
 import { Spinner } from '@/components/ui/spinner.tsx'
 import Row from '@/features/contingents/components/editor/row.tsx'
-import Table from '@/features/contingents/components/table.tsx'
+import Table from '@/features/contingents/components/editor/table.tsx'
 import Item from '@/features/contingents/components/timeline/item.tsx'
 import useContingentMutation from '@/features/contingents/hooks/useContingentMutation.ts'
 import { contingentSchema } from '@/features/contingents/schema/contingents.ts'
@@ -52,6 +52,7 @@ export default function Editor({
 
     return [{ field, share: Number(value) }]
   })
+
   const mutation = useContingentMutation(siteId, target, ({ field, share }) => {
     setDefaults((previous) => ({
       ...previous,
@@ -60,6 +61,7 @@ export default function Editor({
   })
   const pending =
     useIsMutating({ mutationKey: ['contingents', siteId, 'save'] }) > 0
+
   const editable = fields.filter((field) => field.start_date !== null)
   const first = editable[0]
   const period =
@@ -86,9 +88,9 @@ export default function Editor({
           })}
         >
           <fieldset disabled={pending} className="min-w-0">
-            <Table showWeight>
+            <Table>
               {fields.map((field) => (
-                <Row key={field.budget.id} field={field} showDates={!period} />
+                <Row key={field.budget.id} field={field} />
               ))}
             </Table>
           </fieldset>

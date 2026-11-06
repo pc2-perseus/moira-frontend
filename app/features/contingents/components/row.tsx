@@ -5,10 +5,20 @@ import type { AllocationRow } from '@/features/contingents/types/contingents.ts'
 export default function Row({
   row,
   showWeight,
+  showPercentage,
 }: {
   row: AllocationRow
   showWeight: boolean
+  showPercentage: boolean
 }) {
+  const percentage =
+    row.percentage === undefined
+      ? '—'
+      : new Intl.NumberFormat('en', {
+          style: 'percent',
+          maximumFractionDigits: 2,
+        }).format(row.percentage / 100)
+
   return (
     <tr>
       <td className="px-5 py-4">
@@ -33,6 +43,9 @@ export default function Row({
       <td className="px-5 py-4 text-right tabular-nums">
         {amount(row.value, row.resource)}
       </td>
+      {showPercentage && (
+        <td className="px-5 py-4 text-right tabular-nums">{percentage}</td>
+      )}
     </tr>
   )
 }

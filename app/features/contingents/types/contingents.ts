@@ -14,6 +14,8 @@ export type AllocationRow = {
   weight: number
   // Display amount: base units per year for cumulative resources, base units for snapshots.
   value: number
+  // Percentage of the immediate parent's allocation, unavailable until siblings load.
+  percentage?: number
   missing?: OrganizationUnitRead[]
 }
 

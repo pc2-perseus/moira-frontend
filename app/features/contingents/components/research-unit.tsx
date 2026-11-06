@@ -20,6 +20,7 @@ export default function ResearchUnit({
           key={`research-unit:${unit.id}`}
           siteId={unit.nbs_id}
           target={{ research_unit_id: unit.id }}
+          parentId={unit.parent_id}
           data={data}
           allocations={data.phases.filter(
             (phase) => phase.research_unit_id === unit.id,

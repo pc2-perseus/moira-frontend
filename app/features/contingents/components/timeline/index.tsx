@@ -9,11 +9,13 @@ export default function Timeline({
   phases,
   now,
   showWeight,
+  showPercentage = false,
   children,
 }: {
   phases: AllocationPhase[]
   now: number
   showWeight: boolean
+  showPercentage?: boolean
   children?: ReactNode
 }) {
   if (!phases.length && !children) {
@@ -29,9 +31,18 @@ export default function Timeline({
       {children}
       {phases.map((phase) => (
         <Item key={phase.start_date} period={phase} state={status(phase, now)}>
-          <Table showWeight={showWeight} muted={status(phase, now) === 'Past'}>
+          <Table
+            showWeight={showWeight}
+            showPercentage={showPercentage}
+            muted={status(phase, now) === 'Past'}
+          >
             {phase.rows.map((row) => (
-              <Row key={row.budget.id} row={row} showWeight={showWeight} />
+              <Row
+                key={row.budget.id}
+                row={row}
+                showWeight={showWeight}
+                showPercentage={showPercentage}
+              />
             ))}
           </Table>
         </Item>

@@ -16,6 +16,7 @@ export default function OrganizationUnit({
           key={`organization-unit:${unit.id}`}
           siteId={unit.nbs_id}
           target={{ org_unit_id: unit.id }}
+          parentId={unit.parent_id}
           data={data}
           allocations={data.phases.filter(
             (phase) => phase.org_unit_id === unit.id,
