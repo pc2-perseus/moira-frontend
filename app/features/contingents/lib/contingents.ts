@@ -23,7 +23,7 @@ export function date(value: string) {
 
 export function amount(value: number, resource: ResourceRead) {
   const formatted = new Intl.NumberFormat('en', {
-    maximumFractionDigits: 4,
+    maximumFractionDigits: 3,
   }).format(value / resource.unit_factor)
 
   return `${formatted} ${resource.unit}${resource.type === 'cumulative' ? ' / year' : ''}`
