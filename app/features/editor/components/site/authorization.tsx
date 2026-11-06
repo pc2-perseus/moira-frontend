@@ -5,23 +5,23 @@ import type { NbsRead } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import Dialog from '@/components/ui/dialog'
-import AuthorisationField from '@/features/editor/components/authorisation'
-import useAuthorisationStore from '@/features/editor/hooks/site/useAuthorisationStore'
-import { authorisationSchema } from '@/features/editor/schema/authorisation'
-import useUpdateAuthorisation from '@/hooks/mutation/useUpdateAuthorisation'
+import AuthorizationField from '@/features/editor/components/authorization'
+import useAuthorizationStore from '@/features/editor/hooks/site/useAuthorizationStore'
+import { authorizationSchema } from '@/features/editor/schema/authorization'
+import useUpdateAuthorization from '@/hooks/mutation/useUpdateAuthorization'
 
-export default function Authorisation({ site }: { site: NbsRead }) {
-  const mutation = useUpdateAuthorisation()
-  const close = useAuthorisationStore((state) => state.reset)
+export default function Authorization({ site }: { site: NbsRead }) {
+  const mutation = useUpdateAuthorization()
+  const close = useAuthorizationStore((state) => state.reset)
   const form = useForm({
-    resolver: yupResolver(authorisationSchema),
-    defaultValues: { authorisation_id: site.authorised_project_id ?? '' },
+    resolver: yupResolver(authorizationSchema),
+    defaultValues: { authorization_id: site.authorised_project_id ?? '' },
     mode: 'onChange',
   })
 
   return (
     <Dialog
-      title="Authorised project ID"
+      title="Authorized project ID"
       pending={mutation.isPending}
       isOpen
       onClose={close}
@@ -40,7 +40,7 @@ export default function Authorisation({ site }: { site: NbsRead }) {
           })}
         >
           <fieldset disabled={mutation.isPending}>
-            <AuthorisationField site />
+            <AuthorizationField site />
           </fieldset>
           <div className="flex justify-end gap-2">
             <Button

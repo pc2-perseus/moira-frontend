@@ -12,16 +12,16 @@ export default function Create({ action }: { action: Editor }) {
   return (
     <Form
       title="Create organization unit"
-      values={{ name: '', short_code: '', authorisation_id: '' }}
+      values={{ name: '', short_code: '', authorization_id: '' }}
       pending={mutation.isPending}
       onClose={close}
-      onSubmit={({ authorisation_id, ...values }) =>
+      onSubmit={({ authorization_id, ...values }) =>
         mutation.mutate(
           {
             siteId: action.siteId,
             body: {
               ...values,
-              authorised_project_id: authorisation_id || null,
+              authorised_project_id: authorization_id || null,
               parent_id: action.parentId,
             },
           },

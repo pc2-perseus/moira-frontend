@@ -13,17 +13,17 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
       values={{
         name: unit.name,
         short_code: unit.short_code,
-        authorisation_id: unit.authorised_project_id ?? '',
+        authorization_id: unit.authorised_project_id ?? '',
       }}
       pending={mutation.isPending}
       onClose={close}
-      onSubmit={({ authorisation_id, ...values }) =>
+      onSubmit={({ authorization_id, ...values }) =>
         mutation.mutate(
           {
             unit,
             body: {
               ...values,
-              authorised_project_id: authorisation_id || null,
+              authorised_project_id: authorization_id || null,
               parent_id: unit.parent_id,
             },
           },

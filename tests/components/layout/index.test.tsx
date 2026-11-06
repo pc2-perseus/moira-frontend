@@ -10,7 +10,7 @@ import { store as researchUnitCreateStore } from '@/features/editor/store/resear
 import { store as researchUnitUpdateStore } from '@/features/editor/store/research-unit/update'
 import { store as researchUnitDeleteStore } from '@/features/editor/store/research-unit/delete'
 import { store as collapseStore } from '@/features/tree/store/collapse'
-import { store as authorisationStore } from '@/features/editor/store/site/authorisation'
+import { store as authorizationStore } from '@/features/editor/store/site/authorization'
 
 vi.mock('@/features/sidebar/components', () => ({ default: () => null }))
 
@@ -21,7 +21,7 @@ const editorStores = [
   researchUnitCreateStore,
   researchUnitUpdateStore,
   researchUnitDeleteStore,
-  authorisationStore,
+  authorizationStore,
 ]
 const stores = [...editorStores, collapseStore]
 beforeEach(() => stores.forEach((store) => store.getState().reset()))
@@ -36,7 +36,7 @@ it('resets temporary UI state when leaving the shared layout', () => {
     </QueryClientProvider>,
   )
   act(() => {
-    authorisationStore.getState().setEditor({
+    authorizationStore.getState().setEditor({
       id: 1,
       name: 'Main site',
       short_code: 'MAIN',

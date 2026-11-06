@@ -1,21 +1,21 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut as updateAuthorisation } from '@/lib/api'
+import { setAuthorisedProjectIdNbsIdAuthorisedProjectIdPut as updateAuthorization } from '@/lib/api'
 
-export default function useUpdateAuthorisation() {
+export default function useUpdateAuthorization() {
   const client = useQueryClient()
 
   return useMutation({
-    meta: { successMessage: 'Authorisation updated' },
+    meta: { successMessage: 'Authorization updated' },
     mutationFn: async ({
       siteId,
-      authorisation_id,
+      authorization_id,
     }: {
       siteId: number
-      authorisation_id: string
+      authorization_id: string
     }) => {
-      const { data } = await updateAuthorisation({
+      const { data } = await updateAuthorization({
         path: { id: siteId },
-        body: { authorised_project_id: authorisation_id.trim() || null },
+        body: { authorised_project_id: authorization_id.trim() || null },
         throwOnError: true,
       })
 

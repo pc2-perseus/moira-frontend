@@ -83,9 +83,10 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
 - Keep reusable presentation components controlled through data, state, and callback props. Connect queries and shared
   state in the composing components or focused hooks. Components that own feature behavior can read shared state
   directly through hooks.
+- Use US English spelling in user-facing labels and text, for example "Authorization" and "Authorized".
 - The backend field `authorised_project_id` is the project part of the context ID, but the application uses it for
-  authorisation. The UI keeps the user-facing term "Authorised project ID". In our own code (file, component, hook,
-  editor mode and form value names) call it `authorisation` / `authorisation_id`, and map to `authorised_project_id` only
+  authorization. The UI keeps the user-facing term "Authorized project ID". In our own code (file, component, hook,
+  editor mode and form value names) call it `authorization` / `authorization_id`, and map to `authorised_project_id` only
   where the API request is built. Keep generated API names unchanged.
 - The application is not yet accessibility friendly, therefore no `aria-` attributes or anything like that.
 - Prefer named intermediate values and straightforward loops when they make several decisions easier to follow.

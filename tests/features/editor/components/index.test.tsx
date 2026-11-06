@@ -352,7 +352,7 @@ it.each([
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
     await fill(dialog, '  New unit  ', '  NEW  ')
     if (kind === 'Organization unit') {
-      const field = within(dialog).getByLabelText('Authorised project ID')
+      const field = within(dialog).getByLabelText('Authorized project ID')
       await userEvent.type(field, '123')
       expect(
         within(dialog).getByRole('button', { name: 'Save' }),
@@ -364,7 +364,7 @@ it.each([
       await userEvent.type(field, '000456')
     } else {
       expect(
-        within(dialog).queryByLabelText('Authorised project ID'),
+        within(dialog).queryByLabelText('Authorized project ID'),
       ).not.toBeInTheDocument()
     }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
@@ -438,11 +438,11 @@ it.each([
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
     if (kind === 'organization-unit') {
       expect(
-        within(dialog).getByLabelText('Authorised project ID'),
+        within(dialog).getByLabelText('Authorized project ID'),
       ).toHaveValue('000123')
     } else {
       expect(
-        within(dialog).queryByLabelText('Authorised project ID'),
+        within(dialog).queryByLabelText('Authorized project ID'),
       ).not.toBeInTheDocument()
     }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
@@ -471,7 +471,7 @@ it.each([
       await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
       const edit = await screen.findByRole('dialog', { name: title })
       await userEvent.clear(
-        within(edit).getByLabelText('Authorised project ID'),
+        within(edit).getByLabelText('Authorized project ID'),
       )
       await userEvent.click(within(edit).getByRole('button', { name: 'Save' }))
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())

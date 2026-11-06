@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import Dialog from '@/components/ui/dialog'
 import Fields from '@/features/editor/components/fields'
-import Authorisation from '@/features/editor/components/authorisation'
+import Authorization from '@/features/editor/components/authorization'
 import { organizationUnitSchema } from '@/features/editor/schema/organization-unit'
 import type { OrganizationUnitValues } from '@/features/editor/types/forms'
 
@@ -42,7 +42,7 @@ export default function Form({
         >
           <fieldset disabled={pending} className="space-y-4">
             <Fields />
-            <Authorisation />
+            <Authorization />
           </fieldset>
           <div className="flex justify-end gap-2">
             <Button

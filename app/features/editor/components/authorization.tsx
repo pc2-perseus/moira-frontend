@@ -7,20 +7,20 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
-import type { AuthorisationValues } from '@/features/editor/types/forms'
+import type { AuthorizationValues } from '@/features/editor/types/forms'
 import { cn } from '@/lib/utils'
 
-export default function Authorisation({ site = false }: { site?: boolean }) {
+export default function Authorization({ site = false }: { site?: boolean }) {
   const id = useId()
   const {
     register,
     formState: { errors },
-  } = useFormContext<AuthorisationValues>()
+  } = useFormContext<AuthorizationValues>()
 
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-1.5 text-sm font-medium">
-        <label htmlFor={id}>Authorised project ID</label>
+        <label htmlFor={id}>Authorized project ID</label>
         <Tooltip>
           <TooltipTrigger
             type="button"
@@ -44,12 +44,12 @@ export default function Authorisation({ site = false }: { site?: boolean }) {
         inputMode="numeric"
         maxLength={6}
         placeholder="6 digits (optional)"
-        {...register('authorisation_id')}
-        className={cn(errors.authorisation_id && 'border-destructive')}
+        {...register('authorization_id')}
+        className={cn(errors.authorization_id && 'border-destructive')}
       />
-      {errors.authorisation_id && (
+      {errors.authorization_id && (
         <p className="text-destructive text-xs">
-          {errors.authorisation_id.message}
+          {errors.authorization_id.message}
         </p>
       )}
     </div>

@@ -1,7 +1,7 @@
 import { object, string } from 'yup'
 
-export const authorisationSchema = object({
-  authorisation_id: string()
+export const authorizationSchema = object({
+  authorization_id: string()
     .trim()
     .defined()
     .matches(/^\d{6}$/, {
