@@ -33,7 +33,11 @@ export default function Fields({
           <Input
             {...register('short_code')}
             readOnly={shortCodeLocked}
-            className={cn(errors.short_code && 'border-destructive')}
+            className={cn(
+              errors.short_code && 'border-destructive',
+              shortCodeLocked &&
+                'bg-input/50 text-muted-foreground cursor-not-allowed focus-visible:ring-0',
+            )}
           />
         </label>
         {errors.short_code && (
