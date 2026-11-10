@@ -40,6 +40,10 @@ export default function Fields({
             )}
           />
         </label>
+        <p className="text-muted-foreground text-xs">
+          This field is used, for example, to create a group name on the
+          cluster.
+        </p>
         {errors.short_code && (
           <p className="text-destructive text-xs">
             {errors.short_code.message}
