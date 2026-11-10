@@ -1,30 +1,25 @@
-import { Landmark, Pencil } from 'lucide-react'
+import { Landmark } from 'lucide-react'
 import type { NbsRead } from '@/lib/api'
-import { Button } from '@/components/ui/button'
 import Layout from '@/features/details/components/layout'
 import Header from '@/features/details/components/header'
-import Overview from '@/features/details/components/overview'
+import Card from '@/features/details/components/card/site'
 import Contingents from '@/features/contingents/components/site'
 import Subunits from '@/features/details/components/subunits'
 import Providers from '@/features/details/components/providers'
-import Authorization from '@/features/details/components/authorization'
-import useAuthorizationStore from '@/features/editor/hooks/site/useAuthorizationStore'
+import ProviderTabs from '@/features/providers/components'
 
 export default function Site({ site }: { site: NbsRead }) {
-  const edit = useAuthorizationStore((state) => state.setEditor)
-
   return (
     <Layout>
       <Header name={site.name} shortCode={site.short_code} icon={Landmark} />
-      <Overview name={site.name} shortCode={site.short_code} type="Site">
-        <Authorization value={site.authorized_group_id}>
-          <Button variant="outline" size="xs" onClick={() => edit(site)}>
-            <Pencil />
-            {site.authorized_group_id ? 'Change' : 'Set'}
-          </Button>
-        </Authorization>
-      </Overview>
-      <Contingents site={site} />
+      <ProviderTabs key={site.id} siteId={site.id}>
+        {(provider) => (
+          <>
+            <Card site={site} />
+            {provider && <Contingents site={site} provider={provider} />}
+          </>
+        )}
+      </ProviderTabs>
       <Subunits siteId={site.id} parentId={null} />
       <Providers siteId={site.id} />
     </Layout>

@@ -1,5 +1,5 @@
 import type { OrgUnitRead as OrganizationUnitRead } from '@/lib/api'
-import Form from '@/features/editor/components/organization-unit/form'
+import Form from '@/features/editor/components/form'
 import useUpdateOrganizationUnit from '@/hooks/mutation/useUpdateOrganizationUnit'
 import useUpdateStore from '@/features/editor/hooks/organization-unit/useUpdateStore'
 
@@ -13,17 +13,16 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
       values={{
         name: unit.name,
         short_code: unit.short_code,
-        authorization_id: unit.authorized_group_id ?? '',
       }}
       pending={mutation.isPending}
       onClose={close}
-      onSubmit={({ authorization_id, ...values }) =>
+      onSubmit={(values) =>
         mutation.mutate(
           {
             unit,
             body: {
               ...values,
-              authorized_group_id: authorization_id || null,
+              authorized_group_id: unit.authorized_group_id,
               parent_id: unit.parent_id,
             },
           },
