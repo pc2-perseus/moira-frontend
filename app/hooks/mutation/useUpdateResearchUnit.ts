@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   updateResearchUnitResearchUnitIdPut,
   type ResearchUnitRead,
-  type ResearchUnitRequestModel,
+  type ResearchUnitUpdateModel,
 } from '@/lib/api'
 
 export default function useUpdateResearchUnit() {
@@ -15,7 +15,7 @@ export default function useUpdateResearchUnit() {
       body,
     }: {
       unit: ResearchUnitRead
-      body: ResearchUnitRequestModel
+      body: ResearchUnitUpdateModel
     }) => {
       const { data } = await updateResearchUnitResearchUnitIdPut({
         path: { id: unit.id },

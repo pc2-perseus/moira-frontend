@@ -3,7 +3,11 @@ import { Input } from '@/components/ui/input.tsx'
 import type { UnitValues } from '@/features/editor/types/forms'
 import { cn } from '@/lib/utils.ts'
 
-export default function Fields() {
+export default function Fields({
+  shortCodeLocked = false,
+}: {
+  shortCodeLocked?: boolean
+}) {
   const {
     register,
     formState: { errors },
@@ -28,6 +32,7 @@ export default function Fields() {
           <span>Short code</span>
           <Input
             {...register('short_code')}
+            readOnly={shortCodeLocked}
             className={cn(errors.short_code && 'border-destructive')}
           />
         </label>

@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import {
   updateOrgUnitOrgUnitIdPut as updateOrganizationUnit,
   type OrgUnitRead as OrganizationUnitRead,
-  type OrgUnitRequestModel as OrganizationUnitRequestModel,
+  type OrgUnitUpdateModel as OrganizationUnitUpdateModel,
 } from '@/lib/api'
 
 export default function useUpdateOrganizationUnit() {
@@ -15,7 +15,7 @@ export default function useUpdateOrganizationUnit() {
       body,
     }: {
       unit: OrganizationUnitRead
-      body: OrganizationUnitRequestModel
+      body: OrganizationUnitUpdateModel
     }) => {
       const { data } = await updateOrganizationUnit({
         path: { id: unit.id },

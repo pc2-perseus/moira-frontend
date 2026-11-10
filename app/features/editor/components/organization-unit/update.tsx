@@ -16,13 +16,14 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
         authorization_id: unit.authorized_group_id ?? '',
       }}
       pending={mutation.isPending}
+      shortCodeLocked
       onClose={close}
-      onSubmit={({ authorization_id, ...values }) =>
+      onSubmit={({ authorization_id, name }) =>
         mutation.mutate(
           {
             unit,
             body: {
-              ...values,
+              name,
               authorized_group_id: authorization_id || null,
               parent_id: unit.parent_id,
             },

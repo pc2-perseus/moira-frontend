@@ -12,10 +12,11 @@ export default function Update({ unit }: { unit: ResearchUnitRead }) {
       title="Edit research unit"
       values={{ name: unit.name, short_code: unit.short_code }}
       pending={mutation.isPending}
+      shortCodeLocked
       onClose={close}
-      onSubmit={(values) =>
+      onSubmit={({ name }) =>
         mutation.mutate(
-          { unit, body: { ...values, parent_id: unit.parent_id } },
+          { unit, body: { name, parent_id: unit.parent_id } },
           { onSuccess: close },
         )
       }

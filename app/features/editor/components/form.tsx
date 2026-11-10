@@ -12,12 +12,14 @@ export default function Form({
   title,
   values,
   pending,
+  shortCodeLocked,
   onSubmit,
   onClose,
 }: {
   title: string
   values: UnitValues
   pending: boolean
+  shortCodeLocked?: boolean
   onSubmit: (values: UnitValues) => void
   onClose: () => void
 }) {
@@ -40,7 +42,7 @@ export default function Form({
           })}
         >
           <fieldset disabled={pending} className="space-y-4">
-            <Fields />
+            <Fields shortCodeLocked={shortCodeLocked} />
           </fieldset>
           <div className="flex justify-end gap-2">
             <Button
