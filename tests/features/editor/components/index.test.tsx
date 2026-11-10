@@ -416,6 +416,7 @@ it.each([
     kind: 'organization-unit',
     title: 'Edit organization unit',
     parentId: 10,
+    shortCode: 'DEP',
   },
   {
     name: 'Root research',
@@ -423,10 +424,11 @@ it.each([
     kind: 'research-unit',
     title: 'Edit research unit',
     parentId: null,
+    shortCode: 'RR',
   },
 ])(
-  'edits $name without changing its type or parent',
-  async ({ name, id, kind, title, parentId }) => {
+  'edits $name without changing its short code, type, or parent',
+  async ({ name, id, kind, title, parentId, shortCode }) => {
     const { router } = renderApp('/' + kind + '/' + id)
     await screen.findByRole('heading', { name })
     expect(router.state.location.pathname).toBe('/' + kind + '/' + id)
@@ -437,12 +439,18 @@ it.each([
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
     expect(
+      within(dialog).queryByLabelText('Short code'),
+    ).not.toBeInTheDocument()
+    expect(
       within(dialog).queryByLabelText('Authorized group ID'),
     ).not.toBeInTheDocument()
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
-    await fill(dialog, 'Renamed', 'REN')
+    await userEvent.clear(within(dialog).getByLabelText('Name'))
+    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
+    await userEvent.type(within(dialog).getByLabelText('Name'), '  Renamed  ')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await screen.findByRole('heading', { name: 'Renamed' })
+    expect(screen.getAllByText(shortCode).length).toBeGreaterThan(0)
     const request =
       kind === 'organization-unit'
         ? updateOrganizationUnit
@@ -452,7 +460,6 @@ it.each([
       path: { id },
       body: {
         name: 'Renamed',
-        short_code: 'REN',
         parent_id: parentId,
         ...(kind === 'organization-unit' && {
           authorized_group_id: '000123',
@@ -481,7 +488,6 @@ it.each([
         path: { id },
         body: {
           name: 'Renamed',
-          short_code: 'REN',
           parent_id: parentId,
           authorized_group_id: null,
         },
@@ -506,7 +512,6 @@ it.each([
         path: { id },
         body: {
           name: 'Renamed',
-          short_code: 'REN',
           parent_id: parentId,
           authorized_group_id: '000456',
         },
