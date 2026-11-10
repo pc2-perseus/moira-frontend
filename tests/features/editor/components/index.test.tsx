@@ -436,15 +436,9 @@ it.each([
     })
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
-    if (kind === 'organization-unit') {
-      expect(within(dialog).getByLabelText('Authorized group ID')).toHaveValue(
-        '000123',
-      )
-    } else {
-      expect(
-        within(dialog).queryByLabelText('Authorized group ID'),
-      ).not.toBeInTheDocument()
-    }
+    expect(
+      within(dialog).queryByLabelText('Authorized group ID'),
+    ).not.toBeInTheDocument()
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Short code')).toHaveAttribute(
       'readonly',
@@ -471,8 +465,17 @@ it.each([
     })
     if (kind === 'organization-unit') {
       expect(await screen.findByText('000123')).toBeInTheDocument()
-      await userEvent.click(screen.getByRole('button', { name: 'Edit' }))
-      const edit = await screen.findByRole('dialog', { name: title })
+      await userEvent.click(screen.getByRole('button', { name: 'Change' }))
+      const edit = await screen.findByRole('dialog', {
+        name: 'Authorized group ID',
+      })
+      expect(within(edit).getByLabelText('Authorized group ID')).toHaveValue(
+        '000123',
+      )
+      expect(within(edit).queryByLabelText('Name')).not.toBeInTheDocument()
+      expect(
+        within(edit).queryByLabelText('Short code'),
+      ).not.toBeInTheDocument()
       await userEvent.clear(within(edit).getByLabelText('Authorized group ID'))
       await userEvent.click(within(edit).getByRole('button', { name: 'Save' }))
       await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
@@ -487,6 +490,29 @@ it.each([
         throwOnError: true,
       })
       expect(screen.queryByText('000123')).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Set' }))
+      const authorization = await screen.findByRole('dialog', {
+        name: 'Authorized group ID',
+      })
+      await userEvent.type(
+        within(authorization).getByLabelText('Authorized group ID'),
+        '000456',
+      )
+      await userEvent.click(
+        within(authorization).getByRole('button', { name: 'Save' }),
+      )
+      await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+      expect(screen.getByText('000456')).toBeInTheDocument()
+      expect(request).toHaveBeenLastCalledWith({
+        query: { nbs_id: 1 },
+        path: { id },
+        body: {
+          name: 'Renamed',
+          parent_id: parentId,
+          authorized_group_id: '000456',
+        },
+        throwOnError: true,
+      })
     }
   },
 )

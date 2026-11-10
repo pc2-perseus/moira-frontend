@@ -5,14 +5,14 @@ import useOrganizationUnits from '@/hooks/query/useOrganizationUnits'
 import { getAncestors } from '@/lib/ancestors'
 import Layout from '@/features/details/components/layout'
 import Header from '@/features/details/components/header'
-import Overview from '@/features/details/components/overview'
+import Card from '@/features/details/components/card/organization-unit'
 import Breadcrumbs from '@/features/details/components/breadcrumbs'
 import Error from '@/features/details/components/error'
 import Loading from '@/features/details/components/loading'
 import Actions from '@/features/editor/components/organization-unit/actions'
 import Contingents from '@/features/contingents/components/organization-unit'
 import Subunits from '@/features/details/components/subunits'
-import Authorization from '@/features/details/components/authorization'
+import ProviderTabs from '@/features/providers/components'
 
 export default function OrganizationUnit({
   unit,
@@ -43,14 +43,20 @@ export default function OrganizationUnit({
       <Header name={unit.name} shortCode={unit.short_code} icon={Building2}>
         <Actions unit={unit} />
       </Header>
-      <Overview
-        name={unit.name}
-        shortCode={unit.short_code}
-        type="Organization unit"
-      >
-        <Authorization value={unit.authorized_group_id} />
-      </Overview>
-      <Contingents unit={unit} ancestors={ancestors} />
+      <ProviderTabs key={unit.id} siteId={unit.nbs_id}>
+        {(provider) => (
+          <>
+            <Card unit={unit} />
+            {provider && (
+              <Contingents
+                unit={unit}
+                ancestors={ancestors}
+                provider={provider}
+              />
+            )}
+          </>
+        )}
+      </ProviderTabs>
       <Subunits siteId={unit.nbs_id} parentId={unit.id} />
     </Layout>
   )

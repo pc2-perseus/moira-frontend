@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { useIsMutating } from '@tanstack/react-query'
 import { Pencil, RefreshCw } from 'lucide-react'
 import type {
@@ -27,7 +27,6 @@ export default function Phases({
   allocations,
   ancestors,
   now,
-  actions,
 }: {
   siteId: number
   target: Target
@@ -36,7 +35,6 @@ export default function Phases({
   allocations: ContingentRead[]
   ancestors: OrganizationUnitRead[]
   now: number
-  actions?: ReactNode
 }) {
   const showPercentage =
     parentId !== null && ancestors.some((ancestor) => ancestor.id === parentId)
@@ -56,7 +54,7 @@ export default function Phases({
   const pending =
     useIsMutating({ mutationKey: ['contingents', siteId, 'save'] }) > 0
   const canChange = fields.some((field) => field.start_date !== null)
-  const showActions = !!actions || (!draft && canChange)
+  const showActions = !draft && canChange
 
   return (
     <div className="space-y-3">
@@ -93,7 +91,6 @@ export default function Phases({
                     <Pencil /> Change contingents
                   </Button>
                 )}
-                {actions}
               </Action>
             )}
             {draft && (

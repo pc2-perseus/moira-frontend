@@ -4,31 +4,27 @@ import { RefreshCw } from 'lucide-react'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import Providers from '@/features/contingents/components/providers'
+import Content from '@/features/contingents/components/content'
 import useContingents from '@/hooks/query/useContingents'
 import useNbsContingents from '@/hooks/query/useNbsContingents'
 import useResources from '@/hooks/query/useResources'
-import useProviders from '@/hooks/query/useProviders'
 import type { Data } from '@/features/contingents/types/contingents'
 
 export default function Contingents({
   siteId,
+  provider,
   title = 'Contingents',
   children,
 }: {
   siteId: number
+  provider: BetreiberStandortRead
   title?: string
-  children: (
-    data: Data,
-    now: number,
-    provider: BetreiberStandortRead,
-  ) => ReactNode
+  children: (data: Data, now: number) => ReactNode
 }) {
   const resources = useResources(siteId)
   const budgets = useNbsContingents(siteId)
   const phases = useContingents(siteId)
-  const providers = useProviders(siteId)
-  const queries = [resources, budgets, phases, providers]
+  const queries = [resources, budgets, phases]
   const fetching = queries.some((query) => query.isFetching)
   const failed = queries.some((query) => query.isError)
   const refetch = () => {
@@ -43,7 +39,7 @@ export default function Contingents({
       </section>
     )
   }
-  if (!resources.data || !budgets.data || !phases.data || !providers.data) {
+  if (!resources.data || !budgets.data || !phases.data) {
     return (
       <section className="space-y-3">
         <Alert variant="destructive">Unable to load contingents.</Alert>
@@ -64,9 +60,9 @@ export default function Contingents({
           </Button>
         </Alert>
       )}
-      <Providers
+      <Content
         title={title}
-        providers={providers.data}
+        providerId={provider.id}
         data={{
           resources: resources.data,
           budgets: budgets.data,
@@ -74,7 +70,7 @@ export default function Contingents({
         }}
       >
         {children}
-      </Providers>
+      </Content>
     </div>
   )
 }

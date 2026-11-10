@@ -5,12 +5,13 @@ import useOrganizationUnits from '@/hooks/query/useOrganizationUnits'
 import { getAncestors } from '@/lib/ancestors'
 import Layout from '@/features/details/components/layout'
 import Header from '@/features/details/components/header'
-import Overview from '@/features/details/components/overview'
+import Card from '@/features/details/components/card/research-unit'
 import Breadcrumbs from '@/features/details/components/breadcrumbs'
 import Error from '@/features/details/components/error'
 import Loading from '@/features/details/components/loading'
 import Actions from '@/features/editor/components/research-unit/actions'
 import Contingents from '@/features/contingents/components/research-unit'
+import ProviderTabs from '@/features/providers/components'
 
 export default function ResearchUnit({ unit }: { unit: ResearchUnitRead }) {
   const site = useSite(unit.nbs_id)
@@ -37,12 +38,20 @@ export default function ResearchUnit({ unit }: { unit: ResearchUnitRead }) {
       <Header name={unit.name} shortCode={unit.short_code} icon={UsersRound}>
         <Actions unit={unit} />
       </Header>
-      <Overview
-        name={unit.name}
-        shortCode={unit.short_code}
-        type="Research unit"
-      />
-      <Contingents unit={unit} ancestors={ancestors} />
+      <ProviderTabs key={unit.id} siteId={unit.nbs_id}>
+        {(provider) => (
+          <>
+            <Card unit={unit} provider={provider} />
+            {provider && (
+              <Contingents
+                unit={unit}
+                ancestors={ancestors}
+                provider={provider}
+              />
+            )}
+          </>
+        )}
+      </ProviderTabs>
     </Layout>
   )
 }
