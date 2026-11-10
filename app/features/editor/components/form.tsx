@@ -1,31 +1,30 @@
-import { FormProvider, useForm, type DefaultValues } from 'react-hook-form'
+import { FormProvider, useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
-import type { InferType, ObjectSchema } from 'yup'
 import { Save } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import Dialog from '@/components/ui/dialog'
 import Fields from '@/features/editor/components/fields'
+import { unitSchema } from '@/features/editor/schema/unit'
+import type { UnitValues } from '@/features/editor/types/forms'
 
-export default function Form<Values extends { name: string }>({
+export default function Form({
   title,
-  schema,
   values,
-  shortCode = false,
   pending,
+  shortCodeLocked,
   onSubmit,
   onClose,
 }: {
   title: string
-  schema: ObjectSchema<Values>
-  values: DefaultValues<InferType<ObjectSchema<Values>>>
-  shortCode?: boolean
+  values: UnitValues
   pending: boolean
-  onSubmit: (values: InferType<ObjectSchema<Values>>) => void
+  shortCodeLocked?: boolean
+  onSubmit: (values: UnitValues) => void
   onClose: () => void
 }) {
   const form = useForm({
-    resolver: yupResolver(schema),
+    resolver: yupResolver(unitSchema),
     defaultValues: values,
     mode: 'onChange',
   })
@@ -43,7 +42,7 @@ export default function Form<Values extends { name: string }>({
           })}
         >
           <fieldset disabled={pending} className="space-y-4">
-            <Fields shortCode={shortCode} />
+            <Fields shortCodeLocked={shortCodeLocked} />
           </fieldset>
           <div className="flex justify-end gap-2">
             <Button

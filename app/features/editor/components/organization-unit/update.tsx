@@ -1,6 +1,5 @@
 import type { OrgUnitRead as OrganizationUnitRead } from '@/lib/api'
 import Form from '@/features/editor/components/form'
-import { unitUpdateSchema } from '@/features/editor/schema/unit'
 import useUpdateOrganizationUnit from '@/hooks/mutation/useUpdateOrganizationUnit'
 import useUpdateStore from '@/features/editor/hooks/organization-unit/useUpdateStore'
 
@@ -11,8 +10,10 @@ export default function Update({ unit }: { unit: OrganizationUnitRead }) {
   return (
     <Form
       title="Edit organization unit"
-      schema={unitUpdateSchema}
-      values={{ name: unit.name }}
+      values={{
+        name: unit.name,
+        short_code: unit.short_code,
+      }}
       pending={mutation.isPending}
       shortCodeLocked
       onClose={close}

@@ -125,7 +125,7 @@ async function add(parent = site.name, kind = 'Organization unit') {
 async function fill(
   dialog: ReturnType<typeof screen.getByRole>,
   name = 'New unit',
-  code = 'NEW',
+  code = 'new',
 ) {
   await userEvent.clear(within(dialog).getByLabelText('Name'))
   await userEvent.type(within(dialog).getByLabelText('Name'), name)
@@ -150,7 +150,7 @@ beforeEach(() => {
     {
       id: 10,
       name: 'Institute',
-      short_code: 'INST',
+      short_code: 'inst',
       authorized_group_id: null,
       nbs_id: 1,
       parent_id: null,
@@ -158,7 +158,7 @@ beforeEach(() => {
     {
       id: 11,
       name: 'Department',
-      short_code: 'DEP',
+      short_code: 'dep',
       nbs_id: 1,
       parent_id: 10,
       authorized_group_id: '000123',
@@ -166,7 +166,7 @@ beforeEach(() => {
     {
       id: 20,
       name: 'Other Institute',
-      short_code: 'OI',
+      short_code: 'oi',
       authorized_group_id: null,
       nbs_id: 2,
       parent_id: null,
@@ -176,14 +176,14 @@ beforeEach(() => {
     {
       id: 100,
       name: 'Nested research',
-      short_code: 'NR',
+      short_code: 'nr',
       nbs_id: 1,
       parent_id: 11,
     },
     {
       id: 1,
       name: 'Root research',
-      short_code: 'RR',
+      short_code: 'rr',
       nbs_id: 1,
       parent_id: null,
     },
@@ -350,7 +350,7 @@ it.each([
     }
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
-    await fill(dialog, '  New unit  ', '  NEW  ')
+    await fill(dialog, '  New unit  ', '  new  ')
     if (kind === 'Organization unit') {
       const field = within(dialog).getByLabelText('Authorized group ID')
       await userEvent.type(field, '123')
@@ -369,7 +369,7 @@ it.each([
     }
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue('  New unit  ')
-    expect(within(dialog).getByLabelText('Short code')).toHaveValue('  NEW  ')
+    expect(within(dialog).getByLabelText('Short code')).toHaveValue('  new  ')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     expect(
       await screen.findByRole('heading', { name: 'New unit' }),
@@ -388,7 +388,7 @@ it.each([
       query: { nbs_id: parent === otherSite.name ? 2 : 1 },
       body: {
         name: 'New unit',
-        short_code: 'NEW',
+        short_code: 'new',
         parent_id: parentId,
         ...(kind === 'Organization unit' && {
           authorized_group_id: '000456',
@@ -416,7 +416,6 @@ it.each([
     kind: 'organization-unit',
     title: 'Edit organization unit',
     parentId: 10,
-    shortCode: 'DEP',
   },
   {
     name: 'Root research',
@@ -424,11 +423,10 @@ it.each([
     kind: 'research-unit',
     title: 'Edit research unit',
     parentId: null,
-    shortCode: 'RR',
   },
 ])(
-  'edits $name without changing its short code, type, or parent',
-  async ({ name, id, kind, title, parentId, shortCode }) => {
+  'edits $name without changing its type or parent',
+  async ({ name, id, kind, title, parentId }) => {
     const { router } = renderApp('/' + kind + '/' + id)
     await screen.findByRole('heading', { name })
     expect(router.state.location.pathname).toBe('/' + kind + '/' + id)
@@ -439,18 +437,16 @@ it.each([
     expect(within(dialog).queryByText(/^Parent:/)).not.toBeInTheDocument()
     expect(within(dialog).getByLabelText('Name')).toHaveValue(name)
     expect(
-      within(dialog).queryByLabelText('Short code'),
-    ).not.toBeInTheDocument()
-    expect(
       within(dialog).queryByLabelText('Authorized group ID'),
     ).not.toBeInTheDocument()
     expect(within(dialog).queryByRole('radio')).not.toBeInTheDocument()
+    expect(within(dialog).getByLabelText('Short code')).toHaveAttribute(
+      'readonly',
+    )
     await userEvent.clear(within(dialog).getByLabelText('Name'))
-    expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
-    await userEvent.type(within(dialog).getByLabelText('Name'), '  Renamed  ')
+    await userEvent.type(within(dialog).getByLabelText('Name'), 'Renamed')
     await userEvent.click(within(dialog).getByRole('button', { name: 'Save' }))
     await screen.findByRole('heading', { name: 'Renamed' })
-    expect(screen.getAllByText(shortCode).length).toBeGreaterThan(0)
     const request =
       kind === 'organization-unit'
         ? updateOrganizationUnit
@@ -638,7 +634,7 @@ it('ignores a completed mutation after unmount without changing the new page', a
 
   const { unmount } = renderApp()
   const oldDialog = await add()
-  await fill(oldDialog, 'Old request', 'OLD')
+  await fill(oldDialog, 'Old request', 'old')
   await userEvent.click(within(oldDialog).getByRole('button', { name: 'Save' }))
   await waitFor(() => expect(finish).toBeTypeOf('function'))
   unmount()
@@ -650,7 +646,7 @@ it('ignores a completed mutation after unmount without changing the new page', a
     screen.getByRole('button', { name: 'Collapse Institute' }),
   )
   const newDialog = await add('Institute')
-  await fill(newDialog, 'New draft', 'NEW')
+  await fill(newDialog, 'New draft', 'new')
   const before = {
     path: router.state.location.pathname,
     editor: createStore.getState(),

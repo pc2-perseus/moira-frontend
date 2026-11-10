@@ -11,5 +11,3 @@ export const unitSchema = object({
       'Short code may only contain lowercase letters (a-z).',
     ),
 })
-
-export const unitUpdateSchema = unitSchema.omit(['short_code'])
