@@ -41,7 +41,6 @@ export default function Authorization({
                   unit,
                   body: {
                     name: unit.name,
-                    short_code: unit.short_code,
                     parent_id: unit.parent_id,
                     authorized_group_id: authorization_id || null,
                   },
