@@ -13,7 +13,7 @@ export default function Actions({
       <Button variant="outline" onClick={onEdit}>
         <Pencil /> Edit
       </Button>
-      <Button variant="destructive" onClick={onDelete}>
+      <Button variant="destructive" onClick={onDelete} disabled>
         <Trash2 /> Delete
       </Button>
     </div>
