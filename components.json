@@ -6,9 +6,13 @@
   "tailwind": {
     "css": "app/app.css",
     "baseColor": "neutral",
-    "cssVariables": true
+    "cssVariables": true,
+    "config": ""
   },
   "iconLibrary": "lucide",
+  "registries": {
+    "@reui": "https://reui.io/r/{style}/{name}.json"
+  },
   "aliases": {
     "components": "@/components",
     "ui": "@/components/ui",

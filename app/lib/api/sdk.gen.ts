@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateOrgunitFrontendOrgDataOrgUnitsPostData, CreateOrgunitFrontendOrgDataOrgUnitsPostErrors, CreateOrgunitFrontendOrgDataOrgUnitsPostResponses, CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostData, CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostErrors, CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostResponses, GetBetreiberstandorteForUserFrontendOrgDataBetreiberstandorteGetData, GetBetreiberstandorteForUserFrontendOrgDataBetreiberstandorteGetResponses, GetNbsForUserFrontendOrgDataNbsGetData, GetNbsForUserFrontendOrgDataNbsGetResponses, GetOrgUnitsForNbsOfUserFrontendOrgDataOrgUnitsGetData, GetOrgUnitsForNbsOfUserFrontendOrgDataOrgUnitsGetResponses, GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginCallbackSecurityCallbackGetResponses, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LoginSecurityLoginGetResponses, LogoutSecurityLogoutGetData, LogoutSecurityLogoutGetResponses, LogoutSecurityLogoutPostData, LogoutSecurityLogoutPostResponses, MeSecurityMeGetData, MeSecurityMeGetResponses, ReadRootGetData, ReadRootGetResponses, UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutData, UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutErrors, UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutResponses, UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutData, UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutErrors, UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutResponses } from './types.gen';
+import type { CreateContingentContingentPostData, CreateContingentContingentPostErrors, CreateContingentContingentPostResponses, CreateNbsContingentNbsContingentPostData, CreateNbsContingentNbsContingentPostErrors, CreateNbsContingentNbsContingentPostResponses, CreateOrgunitOrgUnitPostData, CreateOrgunitOrgUnitPostErrors, CreateOrgunitOrgUnitPostResponses, CreateResearchUnitResearchUnitPostData, CreateResearchUnitResearchUnitPostErrors, CreateResearchUnitResearchUnitPostResponses, CreateResourceResourcePostData, CreateResourceResourcePostErrors, CreateResourceResourcePostResponses, DeleteContingentContingentDeleteData, DeleteContingentContingentDeleteErrors, DeleteContingentContingentDeleteResponses, DeleteOrgUnitOrgUnitIdDeleteData, DeleteOrgUnitOrgUnitIdDeleteErrors, DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteData, DeleteResearchUnitResearchUnitIdDeleteErrors, DeleteResearchUnitResearchUnitIdDeleteResponses, GetBetreiberstandorteGetData, GetBetreiberstandorteGetErrors, GetBetreiberstandorteGetResponses, GetContingentContingentIdGetData, GetContingentContingentIdGetErrors, GetContingentContingentIdGetResponses, GetContingentsContingentGetData, GetContingentsContingentGetErrors, GetContingentsContingentGetResponses, GetNbsContingentNbsContingentIdGetData, GetNbsContingentNbsContingentIdGetErrors, GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentsNbsContingentGetData, GetNbsContingentsNbsContingentGetErrors, GetNbsContingentsNbsContingentGetResponses, GetNbsGetData, GetNbsGetResponses, GetNbsNbsIdGetData, GetNbsNbsIdGetErrors, GetNbsNbsIdGetResponses, GetOrgUnitOrgUnitIdGetData, GetOrgUnitOrgUnitIdGetErrors, GetOrgUnitOrgUnitIdGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetData, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetResearchUnitCidResearchUnitIdCidGetData, GetResearchUnitCidResearchUnitIdCidGetErrors, GetResearchUnitCidResearchUnitIdCidGetResponses, GetResearchUnitResearchUnitIdGetData, GetResearchUnitResearchUnitIdGetErrors, GetResearchUnitResearchUnitIdGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetData, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResourceResourceIdGetData, GetResourceResourceIdGetErrors, GetResourceResourceIdGetResponses, GetResourcesResourceGetData, GetResourcesResourceGetErrors, GetResourcesResourceGetResponses, LoginCallbackSecurityCallbackGetData, LoginCallbackSecurityCallbackGetErrors, LoginSecurityLoginGetData, LoginSecurityLoginGetErrors, LogoutSecurityLogoutGetData, LogoutSecurityLogoutPostData, MeSecurityMeGetData, MeSecurityMeGetResponses, SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutData, SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutErrors, SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponses, SetResearchUnitCidResearchUnitIdCidPutData, SetResearchUnitCidResearchUnitIdCidPutErrors, SetResearchUnitCidResearchUnitIdCidPutResponses, UpdateNbsContingentNbsContingentIdPutData, UpdateNbsContingentNbsContingentIdPutErrors, UpdateNbsContingentNbsContingentIdPutResponses, UpdateOrgUnitOrgUnitIdPutData, UpdateOrgUnitOrgUnitIdPutErrors, UpdateOrgUnitOrgUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutData, UpdateResearchUnitResearchUnitIdPutErrors, UpdateResearchUnitResearchUnitIdPutResponses, UpdateResourceResourceIdPutData, UpdateResourceResourceIdPutErrors, UpdateResourceResourceIdPutResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -21,20 +21,12 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
 /**
  * Login
  */
-export const loginSecurityLoginGet = <ThrowOnError extends boolean = false>(options?: Options<LoginSecurityLoginGetData, ThrowOnError>): RequestResult<LoginSecurityLoginGetResponses, LoginSecurityLoginGetErrors, ThrowOnError> => (options?.client ?? client).get<LoginSecurityLoginGetResponses, LoginSecurityLoginGetErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/security/login',
-    ...options
-});
+export const loginSecurityLoginGet = <ThrowOnError extends boolean = false>(options?: Options<LoginSecurityLoginGetData, ThrowOnError>): RequestResult<unknown, LoginSecurityLoginGetErrors, ThrowOnError> => (options?.client ?? client).get<unknown, LoginSecurityLoginGetErrors, ThrowOnError>({ url: '/security/login', ...options });
 
 /**
  * Login Callback
  */
-export const loginCallbackSecurityCallbackGet = <ThrowOnError extends boolean = false>(options: Options<LoginCallbackSecurityCallbackGetData, ThrowOnError>): RequestResult<LoginCallbackSecurityCallbackGetResponses, LoginCallbackSecurityCallbackGetErrors, ThrowOnError> => (options.client ?? client).get<LoginCallbackSecurityCallbackGetResponses, LoginCallbackSecurityCallbackGetErrors, ThrowOnError>({
-    responseType: 'json',
-    url: '/security/callback',
-    ...options
-});
+export const loginCallbackSecurityCallbackGet = <ThrowOnError extends boolean = false>(options: Options<LoginCallbackSecurityCallbackGetData, ThrowOnError>): RequestResult<unknown, LoginCallbackSecurityCallbackGetErrors, ThrowOnError> => (options.client ?? client).get<unknown, LoginCallbackSecurityCallbackGetErrors, ThrowOnError>({ url: '/security/callback', ...options });
 
 /**
  * Me
@@ -48,54 +40,95 @@ export const meSecurityMeGet = <ThrowOnError extends boolean = false>(options?: 
 /**
  * Logout
  */
-export const logoutSecurityLogoutGet = <ThrowOnError extends boolean = false>(options?: Options<LogoutSecurityLogoutGetData, ThrowOnError>): RequestResult<LogoutSecurityLogoutGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<LogoutSecurityLogoutGetResponses, unknown, ThrowOnError>({
-    responseType: 'json',
-    url: '/security/logout',
-    ...options
-});
+export const logoutSecurityLogoutGet = <ThrowOnError extends boolean = false>(options?: Options<LogoutSecurityLogoutGetData, ThrowOnError>): RequestResult<unknown, unknown, ThrowOnError> => (options?.client ?? client).get<unknown, unknown, ThrowOnError>({ url: '/security/logout', ...options });
 
 /**
  * Logout
  */
-export const logoutSecurityLogoutPost = <ThrowOnError extends boolean = false>(options?: Options<LogoutSecurityLogoutPostData, ThrowOnError>): RequestResult<LogoutSecurityLogoutPostResponses, unknown, ThrowOnError> => (options?.client ?? client).post<LogoutSecurityLogoutPostResponses, unknown, ThrowOnError>({
+export const logoutSecurityLogoutPost = <ThrowOnError extends boolean = false>(options?: Options<LogoutSecurityLogoutPostData, ThrowOnError>): RequestResult<unknown, unknown, ThrowOnError> => (options?.client ?? client).post<unknown, unknown, ThrowOnError>({ url: '/security/logout', ...options });
+
+/**
+ * Get
+ */
+export const getNbsGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsGetData, ThrowOnError>): RequestResult<GetNbsGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetNbsGetResponses, unknown, ThrowOnError>({
     responseType: 'json',
-    url: '/security/logout',
+    url: '/nbs',
     ...options
 });
 
 /**
- * Get Betreiberstandorte For User
+ * Get Nbs
  */
-export const getBetreiberstandorteForUserFrontendOrgDataBetreiberstandorteGet = <ThrowOnError extends boolean = false>(options?: Options<GetBetreiberstandorteForUserFrontendOrgDataBetreiberstandorteGetData, ThrowOnError>): RequestResult<GetBetreiberstandorteForUserFrontendOrgDataBetreiberstandorteGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetBetreiberstandorteForUserFrontendOrgDataBetreiberstandorteGetResponses, unknown, ThrowOnError>({
+export const getNbsNbsIdGet = <ThrowOnError extends boolean = false>(options: Options<GetNbsNbsIdGetData, ThrowOnError>): RequestResult<GetNbsNbsIdGetResponses, GetNbsNbsIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetNbsNbsIdGetResponses, GetNbsNbsIdGetErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/betreiberstandorte',
+    url: '/nbs/{id}',
     ...options
 });
 
 /**
- * Get Nbs For User
+ * Set Authorized Group Id
  */
-export const getNbsForUserFrontendOrgDataNbsGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsForUserFrontendOrgDataNbsGetData, ThrowOnError>): RequestResult<GetNbsForUserFrontendOrgDataNbsGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetNbsForUserFrontendOrgDataNbsGetResponses, unknown, ThrowOnError>({
+export const setAuthorizedGroupIdNbsIdAuthorizedGroupIdPut = <ThrowOnError extends boolean = false>(options: Options<SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutData, ThrowOnError>): RequestResult<SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponses, SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutErrors, ThrowOnError> => (options.client ?? client).put<SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutResponses, SetAuthorizedGroupIdNbsIdAuthorizedGroupIdPutErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/nbs',
+    url: '/nbs/{id}/authorized-group-id',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get
+ */
+export const getBetreiberstandorteGet = <ThrowOnError extends boolean = false>(options: Options<GetBetreiberstandorteGetData, ThrowOnError>): RequestResult<GetBetreiberstandorteGetResponses, GetBetreiberstandorteGetErrors, ThrowOnError> => (options.client ?? client).get<GetBetreiberstandorteGetResponses, GetBetreiberstandorteGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/betreiberstandorte',
     ...options
 });
 
 /**
  * Get Org Units For Nbs Of User
  */
-export const getOrgUnitsForNbsOfUserFrontendOrgDataOrgUnitsGet = <ThrowOnError extends boolean = false>(options?: Options<GetOrgUnitsForNbsOfUserFrontendOrgDataOrgUnitsGetData, ThrowOnError>): RequestResult<GetOrgUnitsForNbsOfUserFrontendOrgDataOrgUnitsGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<GetOrgUnitsForNbsOfUserFrontendOrgDataOrgUnitsGetResponses, unknown, ThrowOnError>({
+export const getOrgUnitsForNbsOfUserOrgUnitGet = <ThrowOnError extends boolean = false>(options: Options<GetOrgUnitsForNbsOfUserOrgUnitGetData, ThrowOnError>): RequestResult<GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, ThrowOnError> => (options.client ?? client).get<GetOrgUnitsForNbsOfUserOrgUnitGetResponses, GetOrgUnitsForNbsOfUserOrgUnitGetErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/org_units',
+    url: '/org-unit',
     ...options
 });
 
 /**
  * Create Orgunit
  */
-export const createOrgunitFrontendOrgDataOrgUnitsPost = <ThrowOnError extends boolean = false>(options: Options<CreateOrgunitFrontendOrgDataOrgUnitsPostData, ThrowOnError>): RequestResult<CreateOrgunitFrontendOrgDataOrgUnitsPostResponses, CreateOrgunitFrontendOrgDataOrgUnitsPostErrors, ThrowOnError> => (options.client ?? client).post<CreateOrgunitFrontendOrgDataOrgUnitsPostResponses, CreateOrgunitFrontendOrgDataOrgUnitsPostErrors, ThrowOnError>({
+export const createOrgunitOrgUnitPost = <ThrowOnError extends boolean = false>(options: Options<CreateOrgunitOrgUnitPostData, ThrowOnError>): RequestResult<CreateOrgunitOrgUnitPostResponses, CreateOrgunitOrgUnitPostErrors, ThrowOnError> => (options.client ?? client).post<CreateOrgunitOrgUnitPostResponses, CreateOrgunitOrgUnitPostErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/org_units',
+    url: '/org-unit',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Org Unit
+ */
+export const deleteOrgUnitOrgUnitIdDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteOrgUnitOrgUnitIdDeleteData, ThrowOnError>): RequestResult<DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteOrgUnitOrgUnitIdDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteOrgUnitOrgUnitIdDeleteResponses, DeleteOrgUnitOrgUnitIdDeleteErrors, ThrowOnError>({ url: '/org-unit/{id}', ...options });
+
+/**
+ * Get Org Unit
+ */
+export const getOrgUnitOrgUnitIdGet = <ThrowOnError extends boolean = false>(options: Options<GetOrgUnitOrgUnitIdGetData, ThrowOnError>): RequestResult<GetOrgUnitOrgUnitIdGetResponses, GetOrgUnitOrgUnitIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetOrgUnitOrgUnitIdGetResponses, GetOrgUnitOrgUnitIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/org-unit/{id}',
+    ...options
+});
+
+/**
+ * Update Org Unit
+ */
+export const updateOrgUnitOrgUnitIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateOrgUnitOrgUnitIdPutData, ThrowOnError>): RequestResult<UpdateOrgUnitOrgUnitIdPutResponses, UpdateOrgUnitOrgUnitIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateOrgUnitOrgUnitIdPutResponses, UpdateOrgUnitOrgUnitIdPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/org-unit/{id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -106,18 +139,27 @@ export const createOrgunitFrontendOrgDataOrgUnitsPost = <ThrowOnError extends bo
 /**
  * Get Research Units For Org Unit
  */
-export const getResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetData, ThrowOnError>): RequestResult<GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdResearchUnitsGetErrors, ThrowOnError>({
+export const getResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetData, ThrowOnError>): RequestResult<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetResponses, GetResearchUnitsForOrgUnitOrgUnitIdResearchUnitsGetErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/org_units/{org_unit_id}/research_units',
+    url: '/org-unit/{id}/research-units',
+    ...options
+});
+
+/**
+ * Get Research Units For Nbs Of User
+ */
+export const getResearchUnitsForNbsOfUserResearchUnitGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitsForNbsOfUserResearchUnitGetData, ThrowOnError>): RequestResult<GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitsForNbsOfUserResearchUnitGetResponses, GetResearchUnitsForNbsOfUserResearchUnitGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/research-unit',
     ...options
 });
 
 /**
  * Create Research Unit
  */
-export const createResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPost = <ThrowOnError extends boolean = false>(options: Options<CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostData, ThrowOnError>): RequestResult<CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostResponses, CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostErrors, ThrowOnError> => (options.client ?? client).post<CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostResponses, CreateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPostErrors, ThrowOnError>({
+export const createResearchUnitResearchUnitPost = <ThrowOnError extends boolean = false>(options: Options<CreateResearchUnitResearchUnitPostData, ThrowOnError>): RequestResult<CreateResearchUnitResearchUnitPostResponses, CreateResearchUnitResearchUnitPostErrors, ThrowOnError> => (options.client ?? client).post<CreateResearchUnitResearchUnitPostResponses, CreateResearchUnitResearchUnitPostErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/org_units/research_units',
+    url: '/research-unit',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -126,24 +168,25 @@ export const createResearchUnitFrontendOrgDataOrgUnitsResearchUnitsPost = <Throw
 });
 
 /**
- * Update Org Unit
+ * Delete Research Unit
  */
-export const updateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutData, ThrowOnError>): RequestResult<UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutResponses, UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutResponses, UpdateOrgUnitFrontendOrgDataOrgUnitsOrgUnitIdPutErrors, ThrowOnError>({
+export const deleteResearchUnitResearchUnitIdDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteResearchUnitResearchUnitIdDeleteData, ThrowOnError>): RequestResult<DeleteResearchUnitResearchUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteResearchUnitResearchUnitIdDeleteResponses, DeleteResearchUnitResearchUnitIdDeleteErrors, ThrowOnError>({ url: '/research-unit/{id}', ...options });
+
+/**
+ * Get Research Unit
+ */
+export const getResearchUnitResearchUnitIdGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitResearchUnitIdGetData, ThrowOnError>): RequestResult<GetResearchUnitResearchUnitIdGetResponses, GetResearchUnitResearchUnitIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitResearchUnitIdGetResponses, GetResearchUnitResearchUnitIdGetErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/org_units/{org_unit_id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
+    url: '/research-unit/{id}',
+    ...options
 });
 
 /**
  * Update Research Unit
  */
-export const updateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutData, ThrowOnError>): RequestResult<UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutResponses, UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutResponses, UpdateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitIdPutErrors, ThrowOnError>({
+export const updateResearchUnitResearchUnitIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateResearchUnitResearchUnitIdPutData, ThrowOnError>): RequestResult<UpdateResearchUnitResearchUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateResearchUnitResearchUnitIdPutResponses, UpdateResearchUnitResearchUnitIdPutErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/frontend/org_data/org_units/research_units/{research_unit_id}',
+    url: '/research-unit/{id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -152,10 +195,147 @@ export const updateResearchUnitFrontendOrgDataOrgUnitsResearchUnitsResearchUnitI
 });
 
 /**
- * Read Root
+ * Get Research Unit Cid
  */
-export const readRootGet = <ThrowOnError extends boolean = false>(options?: Options<ReadRootGetData, ThrowOnError>): RequestResult<ReadRootGetResponses, unknown, ThrowOnError> => (options?.client ?? client).get<ReadRootGetResponses, unknown, ThrowOnError>({
+export const getResearchUnitCidResearchUnitIdCidGet = <ThrowOnError extends boolean = false>(options: Options<GetResearchUnitCidResearchUnitIdCidGetData, ThrowOnError>): RequestResult<GetResearchUnitCidResearchUnitIdCidGetResponses, GetResearchUnitCidResearchUnitIdCidGetErrors, ThrowOnError> => (options.client ?? client).get<GetResearchUnitCidResearchUnitIdCidGetResponses, GetResearchUnitCidResearchUnitIdCidGetErrors, ThrowOnError>({
     responseType: 'json',
-    url: '/',
+    url: '/research-unit/{id}/cid',
+    ...options
+});
+
+/**
+ * Set Research Unit Cid
+ */
+export const setResearchUnitCidResearchUnitIdCidPut = <ThrowOnError extends boolean = false>(options: Options<SetResearchUnitCidResearchUnitIdCidPutData, ThrowOnError>): RequestResult<SetResearchUnitCidResearchUnitIdCidPutResponses, SetResearchUnitCidResearchUnitIdCidPutErrors, ThrowOnError> => (options.client ?? client).put<SetResearchUnitCidResearchUnitIdCidPutResponses, SetResearchUnitCidResearchUnitIdCidPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/research-unit/{id}/cid',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Resources
+ */
+export const getResourcesResourceGet = <ThrowOnError extends boolean = false>(options?: Options<GetResourcesResourceGetData, ThrowOnError>): RequestResult<GetResourcesResourceGetResponses, GetResourcesResourceGetErrors, ThrowOnError> => (options?.client ?? client).get<GetResourcesResourceGetResponses, GetResourcesResourceGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource',
+    ...options
+});
+
+/**
+ * Create Resource
+ */
+export const createResourceResourcePost = <ThrowOnError extends boolean = false>(options: Options<CreateResourceResourcePostData, ThrowOnError>): RequestResult<CreateResourceResourcePostResponses, CreateResourceResourcePostErrors, ThrowOnError> => (options.client ?? client).post<CreateResourceResourcePostResponses, CreateResourceResourcePostErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Resource
+ */
+export const getResourceResourceIdGet = <ThrowOnError extends boolean = false>(options: Options<GetResourceResourceIdGetData, ThrowOnError>): RequestResult<GetResourceResourceIdGetResponses, GetResourceResourceIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetResourceResourceIdGetResponses, GetResourceResourceIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource/{id}',
+    ...options
+});
+
+/**
+ * Update Resource
+ */
+export const updateResourceResourceIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateResourceResourceIdPutData, ThrowOnError>): RequestResult<UpdateResourceResourceIdPutResponses, UpdateResourceResourceIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateResourceResourceIdPutResponses, UpdateResourceResourceIdPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/resource/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Nbs Contingents
+ */
+export const getNbsContingentsNbsContingentGet = <ThrowOnError extends boolean = false>(options?: Options<GetNbsContingentsNbsContingentGetData, ThrowOnError>): RequestResult<GetNbsContingentsNbsContingentGetResponses, GetNbsContingentsNbsContingentGetErrors, ThrowOnError> => (options?.client ?? client).get<GetNbsContingentsNbsContingentGetResponses, GetNbsContingentsNbsContingentGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent',
+    ...options
+});
+
+/**
+ * Create Nbs Contingent
+ */
+export const createNbsContingentNbsContingentPost = <ThrowOnError extends boolean = false>(options: Options<CreateNbsContingentNbsContingentPostData, ThrowOnError>): RequestResult<CreateNbsContingentNbsContingentPostResponses, CreateNbsContingentNbsContingentPostErrors, ThrowOnError> => (options.client ?? client).post<CreateNbsContingentNbsContingentPostResponses, CreateNbsContingentNbsContingentPostErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Nbs Contingent
+ */
+export const getNbsContingentNbsContingentIdGet = <ThrowOnError extends boolean = false>(options: Options<GetNbsContingentNbsContingentIdGetData, ThrowOnError>): RequestResult<GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentNbsContingentIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetNbsContingentNbsContingentIdGetResponses, GetNbsContingentNbsContingentIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent/{id}',
+    ...options
+});
+
+/**
+ * Update Nbs Contingent
+ */
+export const updateNbsContingentNbsContingentIdPut = <ThrowOnError extends boolean = false>(options: Options<UpdateNbsContingentNbsContingentIdPutData, ThrowOnError>): RequestResult<UpdateNbsContingentNbsContingentIdPutResponses, UpdateNbsContingentNbsContingentIdPutErrors, ThrowOnError> => (options.client ?? client).put<UpdateNbsContingentNbsContingentIdPutResponses, UpdateNbsContingentNbsContingentIdPutErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/nbs-contingent/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete Contingent
+ */
+export const deleteContingentContingentDelete = <ThrowOnError extends boolean = false>(options: Options<DeleteContingentContingentDeleteData, ThrowOnError>): RequestResult<DeleteContingentContingentDeleteResponses, DeleteContingentContingentDeleteErrors, ThrowOnError> => (options.client ?? client).delete<DeleteContingentContingentDeleteResponses, DeleteContingentContingentDeleteErrors, ThrowOnError>({ url: '/contingent', ...options });
+
+/**
+ * Get Contingents
+ */
+export const getContingentsContingentGet = <ThrowOnError extends boolean = false>(options?: Options<GetContingentsContingentGetData, ThrowOnError>): RequestResult<GetContingentsContingentGetResponses, GetContingentsContingentGetErrors, ThrowOnError> => (options?.client ?? client).get<GetContingentsContingentGetResponses, GetContingentsContingentGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/contingent',
+    ...options
+});
+
+/**
+ * Create Contingent
+ */
+export const createContingentContingentPost = <ThrowOnError extends boolean = false>(options: Options<CreateContingentContingentPostData, ThrowOnError>): RequestResult<CreateContingentContingentPostResponses, CreateContingentContingentPostErrors, ThrowOnError> => (options.client ?? client).post<CreateContingentContingentPostResponses, CreateContingentContingentPostErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/contingent',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Get Contingent
+ */
+export const getContingentContingentIdGet = <ThrowOnError extends boolean = false>(options: Options<GetContingentContingentIdGetData, ThrowOnError>): RequestResult<GetContingentContingentIdGetResponses, GetContingentContingentIdGetErrors, ThrowOnError> => (options.client ?? client).get<GetContingentContingentIdGetResponses, GetContingentContingentIdGetErrors, ThrowOnError>({
+    responseType: 'json',
+    url: '/contingent/{id}',
     ...options
 });

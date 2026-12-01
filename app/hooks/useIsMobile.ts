@@ -7,6 +7,7 @@ export default function useIsMobile() {
     (onChange) => {
       const media = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
       media.addEventListener('change', onChange)
+
       return () => media.removeEventListener('change', onChange)
     },
     () => window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`).matches,
