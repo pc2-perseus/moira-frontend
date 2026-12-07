@@ -1,5 +1,7 @@
 # Moira frontend
 
+![Moira UI](/docs/ui.png "Moira UI")
+
 Moira is a simple web application for managing computing resource distribution in universities. There are two types of
 universities: "Betreiberstandort" (provides resources) and "Nutzungsberechtigter Standort" (consumes resources, short
 NBS).
@@ -23,7 +25,7 @@ should roughly have twice the amount of resources compared to `mueller`. Everyth
 ```text
 University of Paderborn
 ├── Computer Science Department   0.5
-│   ├── meier                     0.25
+│   ├── meier                     2
 │   └── mueller                   1
 └── Physics Department            1
     └── mctc                      1
