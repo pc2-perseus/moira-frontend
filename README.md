@@ -48,7 +48,7 @@ because the absolute value is `weight / sum_of_weights`.
 ## Technologies used
 
 - Node and npm
-- React 
+- React
 - TypeScript SPA using React Router
 - Tailwind CSS
 - TanStack Query
@@ -85,7 +85,7 @@ The example assumes the backend is already reachable from your browser at `http:
 ## Commands
 
 | Task                             | Command                |
-|----------------------------------|------------------------|
+| -------------------------------- | ---------------------- |
 | Start dev server                 | `npm run dev`          |
 | Generate OpenAPI types and SDK   | `npm run api:generate` |
 | Check TypeScript                 | `npm run typecheck`    |
