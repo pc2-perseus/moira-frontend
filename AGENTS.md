@@ -126,7 +126,7 @@ Use npm and the committed `package-lock.json`. CI and the Docker build currently
   directory.
 - Do not hand-edit `app/lib/api/`. For contract changes, update the backend schema and regenerate with
   `npm run api:generate`. The generator reads `${VITE_API_URL}/openapi.json` and fails without `VITE_API_URL`; copy
-  `.env.example` to `.env` (local backend: `http://localhost:9090`). Review the generated diff and update consumers
+  `.env.dist` to `.env` (local backend: `http://localhost:9090`). Review the generated diff and update consumers
   together. ESLint and Prettier ignore `app/lib/api/`.
 
 ## API URL and deployment

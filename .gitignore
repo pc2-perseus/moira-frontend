@@ -8,6 +8,6 @@ openapi-ts-error-*.log
 .env
 .env.local
 .env.*.local
-!.env.example
+!.env.dist
 .gitlab-ci-local/
 .idea/
