@@ -24,7 +24,7 @@ should roughly have twice the amount of resources compared to `mueller`. Everyth
 
 ```text
 University of Paderborn
-├── Computer Science Department   0.5
+├── Computer Science Department   1
 │   ├── meier                     2
 │   └── mueller                   1
 └── Physics Department            1
