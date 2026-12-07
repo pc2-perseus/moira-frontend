@@ -1,6 +1,6 @@
 # Moira frontend
 
-![Moira UI](/docs/ui.png "Moira UI")
+![Moira UI](/docs/ui.png 'Moira UI')
 
 Moira is a simple web application for managing computing resource distribution in universities. There are two types of
 universities: "Betreiberstandort" (provides resources) and "Nutzungsberechtigter Standort" (consumes resources, short
