@@ -33,7 +33,7 @@ export default function Row({ field }: { field: AllocationField }) {
               {...register(name)}
               type="number"
               min={0}
-              max={1000}
+              max={100_000}
               step={1}
               className={cn('text-right', error && 'border-destructive')}
             />

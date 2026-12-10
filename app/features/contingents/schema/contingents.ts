@@ -5,14 +5,14 @@ export function contingentSchema(defaults: Record<string, string>) {
   for (const name of Object.keys(defaults)) {
     fields[name] = string()
       .trim()
-      .required('Enter a weight from 0 to 1000.')
+      .required('Enter a weight from 0 to 100000.')
       .test(
         'weight',
-        'Enter a whole-number weight from 0 to 1000.',
+        'Enter a whole-number weight from 0 to 100000.',
         (value) => {
           const weight = Number(value)
 
-          return Number.isInteger(weight) && weight >= 0 && weight <= 1000
+          return Number.isInteger(weight) && weight >= 0 && weight <= 100_000
         },
       )
   }
